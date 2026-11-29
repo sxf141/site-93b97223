@@ -7,6 +7,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { PageView } from "@/components/site/PageView";
 import {
   Rich,
+  inlineCopy,
   SectionBlock,
   FaqBlock,
   PageCss,
@@ -62,7 +63,7 @@ function PlansBlock({
           </article>
         ))}
       </div>
-      <p className="plans-note">{pausedNote}</p>
+      <p className="plans-note">{inlineCopy(pausedNote, "plans-note")}</p>
     </>
   );
 }
@@ -81,7 +82,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         <PageCss />
         <div className="container hero">
           <h1>{content.h1}</h1>
-          <p className="lede">{content.heroText}</p>
+          <p className="lede">{inlineCopy(content.heroText, "lede")}</p>
           {ctaFree && (
             <p className="cluster">
               <a className="btn btn-primary" href={ctaFree.href}>

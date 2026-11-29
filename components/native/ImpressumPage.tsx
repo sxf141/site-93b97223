@@ -2,7 +2,7 @@
 // sections follow in approved order.
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { PageView } from "@/components/site/PageView";
-import { LegalSections, PageCss } from "@/components/site/PageBits";
+import { LegalSections, PageCss, inlineCopy } from "@/components/site/PageBits";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
@@ -21,7 +21,7 @@ export default function ImpressumPage({ route, content, config }: NativeRoutePro
         <article>
         <div className="container page-head">
           <h1>{content.h1}</h1>
-          <p className="lede">{content.heroText}</p>
+          <p className="lede">{inlineCopy(content.heroText, "lede")}</p>
         </div>
         <div className="container reading-col stack-lg">
           {first && (

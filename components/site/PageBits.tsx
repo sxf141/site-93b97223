@@ -1,39 +1,15 @@
 // Shared page primitives: approved-copy rendering (inline links, bold),
 // section blocks, tables, FAQ, and the few page-level styles the recipe
 // doesn't carry. Server-side only; client tools never import this file.
-import type { ReactNode } from "react";
 import type { PageSection } from "@/lib/content";
+import { inlineCopy } from "./copy";
 
 export type { PageSection } from "@/lib/content";
+export { inlineCopy };
 
 type FaqEntry = { question: string; answer: string };
 type SectionItem = NonNullable<PageSection["items"]>[number];
 type SectionRow = NonNullable<PageSection["table"]>["rows"][number];
-
-// The approved copy uses exactly two inline marks: [text](href) and **bold**.
-// Everything else is plain text, so nothing in the page invents markup.
-export function inlineCopy(text: string, keyBase: string): ReactNode[] {
-  const out: ReactNode[] = [];
-  const re = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
-  let last = 0;
-  let m: RegExpExecArray | null;
-  let i = 0;
-  while ((m = re.exec(text)) !== null) {
-    if (m.index > last) out.push(text.slice(last, m.index));
-    if (m[1] !== undefined) {
-      out.push(
-        <a key={`${keyBase}-${i++}`} href={m[2]}>
-          {m[1]}
-        </a>,
-      );
-    } else {
-      out.push(<strong key={`${keyBase}-${i++}`}>{m[3]}</strong>);
-    }
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) out.push(text.slice(last));
-  return out;
-}
 
 export function Rich({ text, className }: { text?: string; className?: string }) {
   if (!text) return null;

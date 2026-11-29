@@ -9,6 +9,7 @@
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { inlineCopy } from "./copy";
 
 function isCurrent(href: string, path: string): boolean {
   if (href === "/") return path === "/";
@@ -96,7 +97,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         ))}
       </div>
       <div className="container footer-note">
-        {config.footerNote ? <p>{config.footerNote}</p> : null}
+        {config.footerNote ? <p>{inlineCopy(config.footerNote, "footer-note")}</p> : null}
         <p>© {new Date().getFullYear()} {config.brandName}</p>
       </div>
     </footer>

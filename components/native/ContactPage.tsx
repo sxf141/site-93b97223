@@ -2,7 +2,7 @@
 // topics as cards and the "not helped" note, in the approved order.
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { PageView } from "@/components/site/PageView";
-import { SectionBlock, PageCss } from "@/components/site/PageBits";
+import { SectionBlock, PageCss, inlineCopy } from "@/components/site/PageBits";
 import { ContactFormTool } from "@/components/tools/ContactFormTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -20,7 +20,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
         <PageCss />
         <div className="container page-head">
           <h1>{content.h1}</h1>
-          <p className="lede">{content.heroText}</p>
+          <p className="lede">{inlineCopy(content.heroText, "lede")}</p>
         </div>
         <div className="container tool-solo stack-lg">
           <ContactFormTool t={t} />

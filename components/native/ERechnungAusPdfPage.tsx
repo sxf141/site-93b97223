@@ -3,7 +3,7 @@
 // manual path stays a quiet link. Sections and FAQ follow in approved order.
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { PageView } from "@/components/site/PageView";
-import { SectionBlock, FaqBlock, PageCss } from "@/components/site/PageBits";
+import { SectionBlock, FaqBlock, PageCss, inlineCopy } from "@/components/site/PageBits";
 import { PdfImportTool } from "@/components/tools/PdfImportTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -22,7 +22,7 @@ export default function ERechnungAusPdfPage({ route, content, config }: NativeRo
         <PageCss />
         <div className="container page-head">
           <h1>{content.h1}</h1>
-          <p className="lede">{content.heroText}</p>
+          <p className="lede">{inlineCopy(content.heroText, "lede")}</p>
         </div>
         <div className="container tool-solo stack-lg">
           <PdfImportTool t={t} />

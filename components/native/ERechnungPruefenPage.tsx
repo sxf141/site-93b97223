@@ -2,7 +2,7 @@
 // three steps, the limits and the FAQ in the approved order.
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { PageView } from "@/components/site/PageView";
-import { SectionBlock, FaqBlock, PageCss } from "@/components/site/PageBits";
+import { SectionBlock, FaqBlock, PageCss, inlineCopy } from "@/components/site/PageBits";
 import { ValidatorTool } from "@/components/tools/ValidatorTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -20,7 +20,7 @@ export default function ERechnungPruefenPage({ route, content, config }: NativeR
         <PageCss />
         <div className="container page-head">
           <h1>{content.h1}</h1>
-          <p className="lede">{content.heroText}</p>
+          <p className="lede">{inlineCopy(content.heroText, "lede")}</p>
         </div>
         <div className="container tool-solo stack-lg">
           <ValidatorTool t={t} />

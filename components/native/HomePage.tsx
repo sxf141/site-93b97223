@@ -5,7 +5,7 @@
 // action sits in the upper half of the first screen.
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { PageView } from "@/components/site/PageView";
-import { SectionBlock, FaqBlock, PageCss, Rich } from "@/components/site/PageBits";
+import { SectionBlock, FaqBlock, PageCss, Rich, inlineCopy } from "@/components/site/PageBits";
 import { GeneratorTool } from "@/components/tools/GeneratorTool";
 import { ProfileCard } from "@/components/tools/ProfileCard";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
@@ -86,7 +86,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         <PageCss />
         <div className="container hero hero-flow">
           <h1>{content.h1}</h1>
-          <p className="lede">{content.heroText}</p>
+          <p className="lede">{inlineCopy(content.heroText, "lede")}</p>
           {(ctaMain || ctaSecond) && (
             <p className="cluster">
               {ctaMain && (
