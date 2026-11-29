@@ -164,6 +164,9 @@ export function LegalSections({ sections }: { sections?: PageSection[] }) {
     <div className="stack-lg">
       {(sections ?? []).map((s) => (
         <section className="section" key={s.id || s.title} id={s.id || undefined}>
+          {(s.anchorAliases ?? []).map((a) => (
+            <span key={a} id={a} />
+          ))}
           <div className="section-head">
             <h2>{s.title}</h2>
           </div>
@@ -190,6 +193,7 @@ const PAGE_CSS = `
 .impressum-card { background: #fff; border: 1px solid rgba(20,38,31,.14); border-radius: 6px; padding: 24px 28px; }
 .plans-3 { max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .plans-note { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+.page-updated { margin: 26px 0 0; font-size: 13px; color: var(--muted); }
 .plan-body p { margin: 12px 0 0; font-size: 14px; line-height: 1.55; color: rgba(20,38,31,.78); }
 .row-source { font-size: 12.5px; }
 @media (max-width: 980px) {
@@ -239,4 +243,17 @@ const PAGE_CSS = `
 
 export function PageCss() {
   return <style>{PAGE_CSS}</style>;
+}
+
+// The site's last content update, rendered as a visible marker on every page
+// that needs one (the strategy commits a freshness date per page). Bump both
+// strings together whenever the copy changes.
+const LAST_UPDATED = { iso: "2026-11-29", shown: "29.11.2026" };
+
+export function LastUpdated() {
+  return (
+    <p className="page-updated">
+      Stand: <time dateTime={LAST_UPDATED.iso}>{LAST_UPDATED.shown}</time>
+    </p>
+  );
 }

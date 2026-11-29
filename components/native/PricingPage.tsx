@@ -28,9 +28,9 @@ const PLAN_PRICES = [
     note: "Meistgewählt: für Neukunden; danach monatlich kündbar.",
   },
   {
-    big: "$7.50",
-    unit: "/Monat, jährlich abgerechnet",
-    note: "$90 pro Jahr — rund 17% günstiger als monatlich.",
+    big: "$90",
+    unit: "pro Jahr, jährlich abgerechnet",
+    note: "Entspricht $7.50 pro Monat — rund 17% günstiger als monatlich.",
   },
 ];
 

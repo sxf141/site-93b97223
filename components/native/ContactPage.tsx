@@ -3,6 +3,7 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { PageView } from "@/components/site/PageView";
 import { SectionBlock, PageCss, inlineCopy } from "@/components/site/PageBits";
+import { LastUpdated } from "@/components/site/PageBits";
 import { ContactFormTool } from "@/components/tools/ContactFormTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -28,6 +29,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
             <SectionBlock key={s.id} s={s} />
           ))}
         </div>
+        <LastUpdated />
       </main>
       <SiteFooter config={config} />
     </>

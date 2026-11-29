@@ -13,12 +13,24 @@
     {
       "id": "refunds-within-the-first-14-days",
       "title": "Refunds Within The First 14 Days",
-      "body": "If you have paid for Pro and the paid allowance does not work for you, write to us within 14 days of the payment and we refund the full amount. No reason is required. The refund goes back through the payment provider to the payment method used, usually within a few business days."
+      "body": "If you have paid for Pro and the paid allowance does not work for you, write to us within 14 days of the payment and we refund the full amount. No reason is required. The refund goes back through the payment provider to the payment method used, usually within a few business days.",
+      "anchorAliases": [
+        "refund-conditions-and-deadlines"
+      ]
     },
     {
       "id": "after-the-first-14-days",
       "title": "After The First 14 Days",
-      "body": "After 14 days there is no refund for time already used, because the tool and its paid allowance were available throughout the billing period. Cancelling stops all future charges at the end of the running period. If a payment was taken in error, or a paid feature was broken for a whole billing period, write to us: we check each case and refund what is fair."
+      "body": "After 14 days there is no refund for time already used, because the tool and its paid allowance were available throughout the billing period. Cancelling stops all future charges at the end of the running period. If a payment was taken in error, or a paid feature was broken for a whole billing period, write to us: we check each case and refund what is fair.",
+      "anchorAliases": [
+        "effect-on-the-billing-period-and-on-stored-archi",
+        "effect-on-the-billing-period-and-on-stored-archive-features"
+      ]
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "E Rechnung Erstellen is an independent tool service and is not affiliated with sevDesk, Lexware Office, PDF24, xrechnung-erstellen.com or any other invoicing or tax-software provider. Product and company names on this site belong to their owners and are used only for identification."
     },
     {
       "id": "how-to-reach-us",

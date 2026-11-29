@@ -3,6 +3,7 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { PageView } from "@/components/site/PageView";
 import { SectionBlock, FaqBlock, PageCss, inlineCopy } from "@/components/site/PageBits";
+import { LastUpdated } from "@/components/site/PageBits";
 import { ValidatorTool } from "@/components/tools/ValidatorTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -38,6 +39,7 @@ export default function ERechnungPruefenPage({ route, content, config }: NativeR
           <SectionBlock key={s.id} s={s} />
         ))}
         <FaqBlock faq={content.faq} label={t.faqTitle} />
+        <LastUpdated />
       </main>
       <SiteFooter config={config} />
     </>

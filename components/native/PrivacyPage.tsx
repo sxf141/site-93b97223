@@ -3,6 +3,7 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { PageView } from "@/components/site/PageView";
 import { LegalSections, PageCss, inlineCopy } from "@/components/site/PageBits";
+import { LastUpdated } from "@/components/site/PageBits";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
@@ -35,6 +36,7 @@ export default function PrivacyPage({ route, content, config }: NativeRouteProps
           )}
         </div>
         </article>
+        <LastUpdated />
       </main>
       <SiteFooter config={config} />
     </>

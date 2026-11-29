@@ -6,6 +6,7 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { PageView } from "@/components/site/PageView";
 import { SectionBlock, FaqBlock, PageCss, Rich, inlineCopy } from "@/components/site/PageBits";
+import { LastUpdated } from "@/components/site/PageBits";
 import { GeneratorTool } from "@/components/tools/GeneratorTool";
 import { ProfileCard } from "@/components/tools/ProfileCard";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
@@ -134,6 +135,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           )}
           <FaqBlock faq={content.faq} label={t.faqTitle} />
         </div>
+        <LastUpdated />
       </main>
       <SiteFooter config={config} />
     </>
