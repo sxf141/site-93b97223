@@ -117,6 +117,54 @@ const PLAN_LIMITS = {
   pro: { pdf_imports: { per_month: 20 } },
 };
 
+// The plans catalog mirrors the approved pricing contract exactly:
+// Free $0; Pro $9/month, first month $1; Pro $90/year (billed yearly).
+const PLAN_CATALOG = {
+  free: {
+    billing_period: "none",
+    price_usd: 0,
+    limits: { metered_units_per_month: 0, pdf_imports: PLAN_LIMITS.free.pdf_imports },
+    entitlements: [
+      "XRechnung-Erstellung im Browser — ohne Anmeldung, Daten verlassen das Gerät nicht",
+      "Zeilenweiser Validierungsbericht gegen EN 16931",
+    ],
+  },
+  pro: {
+    billing_period: "month",
+    price_usd: 9,
+    most_popular: true,
+    intro_offer: { first_period_price_usd: 1, first_time_customers_only: true, label: "Erster Monat $1 für Neukunden" },
+    limits: {
+      metered_units_per_month: 20,
+      batch_files_per_upload: 10,
+      cloud_archive_invoices: 200,
+      pdf_imports: PLAN_LIMITS.pro.pdf_imports,
+    },
+    entitlements: [
+      "20 Cloud-Konvertierungen pro Monat",
+      "Stapelupload von bis zu 10 PDFs auf einmal",
+      "Cloud-Archiv für 200 Rechnungen",
+    ],
+  },
+  "pro-annual": {
+    billing_period: "year",
+    price_usd: 90,
+    annual_of: "pro",
+    shown_as: "$7.50 pro Monat, rund 17% gespart",
+    limits: {
+      metered_units_per_month: 20,
+      batch_files_per_upload: 10,
+      cloud_archive_invoices: 200,
+      pdf_imports: PLAN_LIMITS.pro.pdf_imports,
+    },
+    entitlements: [
+      "20 Cloud-Konvertierungen pro Monat",
+      "Stapelupload von bis zu 10 PDFs auf einmal",
+      "Cloud-Archiv für 200 Rechnungen — $90 pro Jahr, jährlich abgerechnet",
+    ],
+  },
+};
+
 // --- handlers ------------------------------------------------------------
 
 async function handleHealth() {
@@ -267,7 +315,7 @@ async function handlePayPlan(request, env) {
     plan: session ? "free" : null,
     limits: PLAN_LIMITS.free,
     used: { pdf_imports: used },
-    plans: { free: { limits: PLAN_LIMITS.free }, pro: { limits: PLAN_LIMITS.pro } },
+    plans: PLAN_CATALOG,
   });
 }
 

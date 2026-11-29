@@ -20,17 +20,19 @@ import type { NativeRouteProps } from "./registry";
 // The figures mirror the approved copy exactly: Free $0; Pro $9/Monat with the
 // first month at $1 for new customers; yearly $90/Year ≈ $7.50/Monat, ~17%
 // below monthly. Sales are paused, so nothing here is struck through.
-const PLAN_PRICES = [
+const PLAN_PRICES: { big: string; unit: string; note: string; alt?: string }[] = [
   { big: "$0", unit: "dauerhaft", note: "Ohne Konto und ohne Zeitlimit nutzbar." },
   {
     big: "$1",
     unit: "erster Monat, danach $9/Monat",
     note: "Meistgewählt: für Neukunden; danach monatlich kündbar.",
+    alt: "Jährlich zahlen: $90 pro Jahr, jährlich abgerechnet — entspricht $7.50 pro Monat (rund 17% günstiger).",
   },
   {
     big: "$90",
     unit: "pro Jahr, jährlich abgerechnet",
     note: "Entspricht $7.50 pro Monat — rund 17% günstiger als monatlich.",
+    alt: "Alternativ monatlich: $9 pro Monat — erster Monat $1 für Neukunden.",
   },
 ];
 
@@ -54,6 +56,7 @@ function PlansBlock({
               <span className="price-unit">{PLAN_PRICES[i]?.unit ?? ""}</span>
             </p>
             {PLAN_PRICES[i]?.note && <p className="price-note">{PLAN_PRICES[i].note}</p>}
+            {PLAN_PRICES[i]?.alt && <p className="price-note">{PLAN_PRICES[i].alt}</p>}
             <Rich text={p.body} className="plan-body" />
             {i === 0 && ctaFree && (
               <a className="btn btn-primary btn-block" href={ctaFree.href}>
