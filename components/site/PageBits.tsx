@@ -238,5 +238,5 @@ const PAGE_CSS = `
 `;
 
 export function PageCss() {
-  return <style dangerouslySetInnerHTML={{ __html: PAGE_CSS }} />;
+  return <style>{PAGE_CSS}</style>;
 }
