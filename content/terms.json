@@ -1,0 +1,28 @@
+{
+  "title": "Nutzungsbedingungen – E Rechnung Erstellen",
+  "description": "Nutzungsbedingungen dieser Seite: Was das Werkzeug leistet, was es nicht leistet, und wie sich Free und Pro unterscheiden.",
+  "h1": "Nutzungsbedingungen",
+  "heroText": "Diese Bedingungen regeln die Nutzung von E Rechnung Erstellen in der Free- und der Pro-Stufe. Kurz gesagt: Sie prüfen jede erzeugte E-Rechnung, bevor sie Ihren Kunden erreicht.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "service",
+      "title": "Was der Dienst leistet",
+      "body": "E Rechnung Erstellen erzeugt auf Ihrem Gerät XRechnung-XML im UBL- oder CII-Format sowie ZUGFeRD als PDF/A-3 nach EN 16931 und validiert hochgeladene Dateien dagegen. Pro erlaubt zusätzlich den Import von PDF-Rechnungen über eine Cloud-Konvertierung, begrenzt auf 20 Konvertierungen pro Monat. Der Upload einer PDF erfolgt nur mit Ihrer ausdrücklichen Zustimmung."
+    },
+    {
+      "id": "responsibility",
+      "title": "Ihre Verantwortung",
+      "body": "Sie prüfen jede erzeugte E-Rechnung vor dem Versand an Ihren Kunden. Die inhaltlichen Angaben einer Rechnung, Beträge, Steuersätze und Pflichtangaben, bleiben Ihre Angabe. Stellen Sie sicher, dass Sie über die verarbeiteten Rechnungsdaten verfügen dürfen. Für Fehler aus ungeprüft übernommenen Feldern haften wir nicht."
+    },
+    {
+      "id": "availability",
+      "title": "Verfügbarkeit und Änderungen",
+      "body": "Der Dienst wird ohne Verfügbarkeitszusage angeboten; Wartungsarbeiten können den Zugriff kurz unterbrechen. Wir dürfen diese Bedingungen und den Funktionsumfang mit Wirkung für die Zukunft anpassen. Pro kündigen Sie jederzeit zum Laufzeitende, Erstattungen regelt die Seite [Widerruf und Erstattungen](/refund-policy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

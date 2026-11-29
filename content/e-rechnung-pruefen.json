@@ -1,0 +1,117 @@
+{
+  "title": "E Rechnung Erstellen – E-Rechnung prüfen, EN 16931 online",
+  "description": "E-Rechnung prüfen: XRechnung, ZUGFeRD und Factur-X direkt im Browser gegen EN 16931 validieren. Bericht mit Regelnummer und lesbarem Grund pro Prüfschritt.",
+  "h1": "E-Rechnung prüfen – EN 16931 Validierung online",
+  "heroText": "Ihre Datei muss den Empfänger überzeugen, bevor Sie sie senden: Laden Sie hier eine XRechnung oder ein ZUGFeRD-PDF hoch und lassen Sie sie im Browser gegen EN 16931 prüfen. Sie bekommen zeilenweise jede fehlgeschlagene Regel mit ihrer Nummer und einem lesbaren Grund.",
+  "ctas": [
+    {
+      "label": "Datei jetzt prüfen",
+      "href": "/e-rechnung-pruefen/",
+      "primary": true
+    },
+    {
+      "label": "E-Rechnung erstellen",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Validierungsformular",
+      "body": "Eine Datei auswählen, und der Bericht erscheint direkt unter dem Formular. Die Prüfung läuft in Ihrem Browser gegen EN 16931 und die veröffentlichten Geschäftsregeln – die Datei wird nicht an einen Server gesendet.",
+      "items": [
+        {
+          "title": "Zeilenweiser Bericht",
+          "body": "Jede fehlgeschlagene Prüfung erscheint mit ihrer Regelkennung (BR) und dem betreffenden Feld (BT), dazu ein Grund in normaler Sprache. Bestandene Prüfungen sind ebenfalls aufgeführt."
+        },
+        {
+          "title": "Formate",
+          "body": "XRechnung und andere E-Rechnungen als XML in UBL oder CII werden geprüft, ebenso ZUGFeRD- und Factur-X-PDFs, deren eingebettetes XML ausgelesen wird."
+        },
+        {
+          "title": "Wiederholen ohne Konto",
+          "body": "Korrigieren Sie Ihre Datei und laden Sie sie erneut hoch, so oft Sie wollen. Es gibt kein Limit und keine Anmeldung."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "So geht es",
+      "body": "Drei Schritte von der Datei bis zum Befund.",
+      "steps": [
+        {
+          "title": "Datei auswählen",
+          "body": "Die XRechnung-XML oder das ZUGFeRD- bzw. Factur-X-PDF auswählen. Die Datei bleibt auf Ihrem Gerät und wird dort geprüft."
+        },
+        {
+          "title": "Regeln durchlaufen lassen",
+          "body": "Das Tool prüft Pflichtfelder, Rechenwege und Formatregeln nach EN 16931 und den veröffentlichten Geschäftsregeln."
+        },
+        {
+          "title": "Befund lesen und korrigieren",
+          "body": "Der Bericht listet jede abgelehnte Regel mit Kennung und Grund. Verbessern Sie die Datei in Ihrem Erzeugungswerkzeug und prüfen Sie erneut."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "Was die Prüfung nicht tut",
+      "body": "Der Bericht sagt, ob die Datei dem Standard entspricht. Was er nicht sagt:",
+      "items": [
+        {
+          "title": "Keine inhaltliche Prüfung",
+          "body": "Ob der Rechnungsbetrag inhaltlich richtig ist oder die Lieferung stimmt, kann eine Formatprüfung nicht beurteilen. Sie sagt nur, ob die Datei regelkonform ist."
+        },
+        {
+          "title": "Kein Versand und keine Annahmegarantie",
+          "body": "Die Prüfung sagt nichts darüber, ob ein bestimmter Empfänger die Datei annimmt oder welche Transportroute er verlangt."
+        },
+        {
+          "title": "Kein Prüfen von Papier-PDFs",
+          "body": "Ein gewöhnliches PDF ohne eingebettetes E-Rechnungs-XML ist kein Prüfgegenstand. Aus einem PDF lassen Sie sich mit der [Pro-Version](/e-rechnung-aus-pdf/) eine echte E-Rechnung machen."
+        },
+        {
+          "title": "Keine Prüfung des Erzeugungsformulars",
+          "body": "Wer lieber prüft als erzeugt, erstellt die Rechnung mit dem [Formular auf der Startseite](/) und kommt hierher, wenn der Empfänger eine Datei zurückgegeben hat."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Kann ich auch eine Datei prüfen, die ich nicht hier erstellt habe?",
+      "answer": "Ja. Jede E-Rechnung, die ein anderes Programm erzeugt hat, kann hier validiert werden – das Format ist standardisiert, nicht werkzeugabhängig. Der Bericht hilft Ihnen, die Datei genau in dem Programm zu korrigieren, in dem sie entstanden ist: Befund abgleichen, Feld oder Rechnungsposten ändern, erneut exportieren und hier ein zweites Mal prüfen."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "E-Rechnung prüfen – E Rechnung Erstellen",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Validiert XRechnung, ZUGFeRD und Factur-X gegen EN 16931 direkt im Browser, mit Regelkennung und lesbarem Grund pro Befund.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Kann ich auch eine Datei prüfen, die ich nicht hier erstellt habe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja. Jede standardkonforme E-Rechnung eines anderen Programms kann hier validiert werden; der Bericht hilft, die Datei im erzeugenden Programm zu korrigieren."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
