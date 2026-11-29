@@ -7,10 +7,7 @@
     {
       "label": "PDF-Import freischalten – zu Pro",
       "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "primary": true
     },
     {
       "label": "Stattdessen Daten selbst eingeben",

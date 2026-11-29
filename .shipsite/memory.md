@@ -14,7 +14,7 @@ _(none yet)_
 - 2026-11-29 · Tool acceptance samples must be replayed straight from .shipsite/plan/tool-specs.json (decode file contentBase64 in a script) — never from a hand-copied transcription. — why: Turn 4 lost a round: minimal-ubl was hand-decoded as <CB>RE-100</CB> but the real file is <CB:>RE-100</CB:>, so a passing hand test hid the real failure (loose-scrape name "CB:" → empty → NotAnEInvoiceError). (from run_32fe4a26-b7c)
 
 ## Product decisions
-_(none yet)_
+- 2026-11-29 · Maker chose build_backend: The build passes the backend sandbox gate and deploys: backend-manifest.json must carry the field the deploy reads ("backendMode") set to "WORKER_REQUIRED" (not — why: The build failed at the deploy gate, not on product work: the engineer's backend-manifest.json wrote the deploy mode under a key the platform does not read. The approved backend contract (backend-contract.md line 15) already decides the cor (from run_32fe4a26-b7c)
 
 ## Open issues
 - 2026-11-29 · 本站首屏 render_draft 长期被 site_browser_busy:no_free_browser 挡住（设计阶段累计 10 次、竞品拆解约 25 次全败）。 — why: 站长 Cloudflare 浏览器池全天饱和，平台性故障；草稿 15604 字符已保留，repair/build 阶段以空 edits 重发 render_draft("/") 即可出图。 (from run_e340956c-60f-design)
