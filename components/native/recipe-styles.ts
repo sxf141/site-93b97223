@@ -784,13 +784,16 @@ textarea.field {
 .price-annual { border-top: 1px dashed var(--edge-soft); margin-top: var(--sp-3); padding-top: var(--sp-3); }
 .price-big-annual { font-size: 1.4rem; }
 
+.plans-grid.plans-3 { max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.plan-name .plan-tag { margin-left: 10px; vertical-align: middle; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 980px) {
   .page-grid { grid-template-columns: minmax(0, 1fr); }
   .aside { position: static; }
 }
 @media (max-width: 720px) {
-  .plans-grid, .cards-grid { grid-template-columns: minmax(0, 1fr); }
+  .plans-grid, .cards-grid, .plans-grid.plans-3 { grid-template-columns: minmax(0, 1fr); }
   .footer-grid { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
 }
 @media (max-width: 640px) {

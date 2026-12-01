@@ -13,8 +13,8 @@
   "sections": [
     {
       "id": "plans",
-      "title": "Ihre zwei Stufen",
-      "body": "Wählen Sie Free, wenn Sie Ihre Rechnungsdaten selbst eingeben. Wählen Sie Pro, wenn eine fertige PDF-Rechnung die Grundlage sein soll. Pro gibt es als Monatsabo und als Jahresabo; der Jahrespreis wird einmal jährlich abgerechnet.",
+      "title": "Free und Pro",
+      "body": "Wählen Sie Free, wenn Sie Ihre Rechnungsdaten selbst eingeben. Wählen Sie Pro, wenn eine fertige PDF-Rechnung die Grundlage sein soll. Pro gibt es als Monatsabo oder als Jahresabo.",
       "items": [
         {
           "title": "Free",
@@ -22,7 +22,11 @@
         },
                 {
           "title": "Pro",
-          "body": "Pro: $9 pro Monat, monatlich abgerechnet — oder $90 pro Jahr, jährlich abgerechnet. 20 Cloud-Konvertierungen pro Monat; für Neukunden kostet der erste Monat $1 statt $9. PDF hochladen, erkannte Felder prüfen, fertige E-Rechnung herunterladen. Bezahlung und Kündigung: siehe die Fragen unten."
+          "body": "Pro: $9 pro Monat, monatlich abgerechnet. Für Neukunden kostet der erste Monat $1 statt $9. 20 Cloud-Konvertierungen pro Monat: PDF hochladen, erkannte Felder prüfen, fertige E-Rechnung herunterladen."
+        },
+        {
+          "title": "Pro",
+          "body": "Pro: $90 pro Jahr, jährlich abgerechnet. Derselbe Umfang wie das Monatsabo: 20 Cloud-Konvertierungen pro Monat."
         }
       ]
     },
