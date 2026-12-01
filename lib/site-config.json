@@ -1279,6 +1279,7 @@
     "requiresAuth": true,
     "requiresBilling": false
   },
+  "contactEmail": "hello@einvoicecheck.com",
   "publicSalesAllowed": false,
   "runtimePrivacy": {
     "analytics": "aggregate",
@@ -1568,6 +1569,7 @@
     }
   ],
   "footerNote": "E Rechnung Erstellen ist ein unabhängiger Werkzeugdienst, ohne Verbindung zu sevdesk, Lexware Office, PDF24 oder xrechnung-erstellen.com. Prüfen Sie jede erzeugte Datei, bevor Sie sie senden.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1575,6 +1577,5 @@
       "google_sign_in",
       "payment_platform"
     ]
-  },
-  "attribution": false
+  }
 }

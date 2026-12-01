@@ -320,6 +320,9 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     name: config.brandName,
     url: homeUrl,
     ...(config.brandLogo ? { logo: absoluteSiteUrl(config.brandLogo) } : {}),
+    // The site's own contact mailbox (hello@einvoicecheck.com): answer
+    // engines and search engines see one reachable address for the brand.
+    ...(config.contactEmail ? { contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: config.contactEmail } } : {}),
   } : null;
   const websiteSchema = isHome ? {
     "@context": "https://schema.org",

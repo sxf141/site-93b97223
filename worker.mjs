@@ -103,6 +103,33 @@ export function permanentRedirectStatus(status) {
   return status === 307 ? 308 : status;
 }
 
+// - The site's public address is NEXT_PUBLIC_SITE_URL. In production the
+//   Worker answers requests on its workers.dev host with a 301 to the same
+//   path and query on that address, so connecting the owner's domain later
+//   moves visitors and search ranking to it. The preview never redirects
+//   (its environment is not "production"), and neither do the domain's own
+//   hosts once attached: a workers.dev hostname never equals the domain, so
+//   this cannot loop.
+export function canonicalHostRedirectFor(requestUrl, env) {
+  if (!env || env.SHIPSITE_ENVIRONMENT !== "production") return null;
+  const siteUrl = String(env.NEXT_PUBLIC_SITE_URL ?? "").trim();
+  let url;
+  let site;
+  try {
+    url = new URL(requestUrl);
+    site = new URL(siteUrl);
+  } catch {
+    return null;
+  }
+  if (site.protocol !== "https:" || !site.hostname) return null;
+  const host = url.hostname.toLowerCase();
+  if (!host.endsWith(".workers.dev")) return null;
+  if (host === site.hostname.toLowerCase()) return null;
+  url.protocol = site.protocol;
+  url.host = site.host;
+  return url.toString();
+}
+
 // - Next's hashed build output (/_next/static/), and the platform files
 //   emit-static-assets.mjs names by their hash (/__shipsite/static/), never
 //   change under their name, yet they were served max-age=0, so every page
@@ -117,6 +144,8 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const canonicalUrl = canonicalHostRedirectFor(request.url, env);
+    if (canonicalUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: canonicalUrl, "Cache-Control": "public, max-age=3600" } });
     // The site's own API answers before the asset fallback: the backend
     // smoke env binds only D1, so /api requests never touch env.ASSETS.
     const requestPath = new URL(request.url).pathname;

@@ -47,6 +47,16 @@ SHIPSITE_ENVIRONMENT = "preview"
 
 name = "shipsite-site-prj-2ff87fe8-688-site-93b97223"
 workers_dev = true
+# The owner's domain, prepared in their Cloudflare account (zone, HTTPS
+# settings, mailbox), but not attached: the site has not gone live yet, and
+# an attached domain would answer with error 1101 until then. The go-live
+# deploy (`npx wrangler deploy --env production`) attaches both custom
+# domains and creates their DNS records itself; until then nothing here
+# answers for the apex or www.
+routes = [
+  { pattern = "einvoicecheck.com", custom_domain = true },
+  { pattern = "www.einvoicecheck.com", custom_domain = true },
+]
 
 [env.production.assets]
 directory = "dist"
@@ -61,5 +71,5 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-2ff87fe8-688-site-93b97223.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://einvoicecheck.com"
 SHIPSITE_ENVIRONMENT = "production"

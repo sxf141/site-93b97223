@@ -18,7 +18,7 @@
     {
       "id": "server-logs",
       "title": "Serverprotokolle, Zahlung und Kontakt",
-      "body": "Unser Hosting protokolliert technische Zugriffsdaten wie IP-Adresse, Zeitpunkt und aufgerufene Seite, für den Betrieb und zur Sicherheit. Zahlungen laufen über unseren Zahlungsanbieter Stripe; von Stripe erhalten wir die für Rechnung und Kündigung nötigen Daten, keine Kreditkartendaten. Nachrichten über das Kontaktformular verwenden wir allein zur Beantwortung. Widerspruch und Löschung beantragen Sie über das [Kontaktformular](/contact/)."
+      "body": "Unser Hosting protokolliert technische Zugriffsdaten wie IP-Adresse, Zeitpunkt und aufgerufene Seite, für den Betrieb und zur Sicherheit. Zahlungen laufen über unseren Zahlungsanbieter Stripe; von Stripe erhalten wir die für Rechnung und Kündigung nötigen Daten, keine Kreditkartendaten. Nachrichten über das Kontaktformular und direkte E-Mails an hello@einvoicecheck.com verwenden wir allein zur Beantwortung. Widerspruch und Löschung beantragen Sie über das [Kontaktformular](/contact/)."
     }
   ],
   "schema": {

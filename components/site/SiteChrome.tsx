@@ -98,6 +98,11 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
       </div>
       <div className="container footer-note">
         {config.footerNote ? <p>{inlineCopy(config.footerNote, "footer-note")}</p> : null}
+        {config.contactEmail ? (
+          <p>
+            <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>
+          </p>
+        ) : null}
         <p>© {new Date().getFullYear()} {config.brandName}</p>
       </div>
     </footer>
