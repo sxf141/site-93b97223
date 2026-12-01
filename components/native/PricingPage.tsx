@@ -78,7 +78,7 @@ function PlansBlock({
                 <span className="price-unit">{price?.primary.unit ?? ""}</span>
               </p>
               )}
-              {price?.annual && (
+              {annualOnly && price?.annual && (
                 <p className="plan-price-line price-annual">
                   <span className="price-big price-big-annual">{price.annual.big}</span>
                   <span className="price-unit">{price.annual.unit}</span>
