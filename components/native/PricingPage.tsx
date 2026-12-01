@@ -1,6 +1,8 @@
 // Pricing: the plans side by side with the contract's facts (Pro monthly is
-// the contract's most_popular; the intro month is the headline figure on the
-// monthly card with the regular price beside it). Public sales are paused, so
+// the contract's most_popular). One card per contract plan: both billing
+// periods stand on the one Pro card, so the contract's yearly price sits
+// directly beside the monthly plan. The intro month is the headline figure on
+// the Pro card with the regular price beside it. Public sales are paused, so
 // there are no checkout links and no buy buttons: the paused note stands once
 // beside the plans. Comparison table and FAQ follow in the approved order.
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
@@ -17,24 +19,29 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageCta } from "@/lib/content";
 import type { NativeRouteProps } from "./registry";
 
-// The figures mirror the approved copy exactly: Free $0; Pro $9/Monat with the
-// first month at $1 for new customers; yearly $90/Year ≈ $7.50/Monat, ~17%
-// below monthly. Sales are paused, so nothing here is struck through.
-const PLAN_PRICES: { big: string; unit: string; note: string; alt?: string }[] = [
-  { big: "$0", unit: "dauerhaft", note: "Ohne Konto und ohne Zeitlimit nutzbar." },
-  {
-    big: "$1",
-    unit: "erster Monat, danach $9/Monat",
-    note: "Meistgewählt: für Neukunden; danach monatlich kündbar.",
-    alt: "Jährlich zahlen: $90 pro Jahr, jährlich abgerechnet — entspricht $7.50 pro Monat (rund 17% günstiger).",
+// The figures mirror the approved pricing contract exactly: Free $0; Pro
+// $9/Monat with the first month at $1 for new customers; Pro yearly $90/Jahr
+// billed yearly ≈ $7.50/Monat, ~17% below monthly. Keyed by the contract's
+// plan names; both billing periods render on the one Pro card.
+type PriceLine = { big: string; was?: string; unit: string; note?: string };
+const PLAN_PRICES: Record<string, { primary: PriceLine; annual?: PriceLine }> = {
+  Free: {
+    primary: { big: "$0", unit: "dauerhaft", note: "Ohne Konto und ohne Zeitlimit nutzbar." },
   },
-  {
-    big: "$90",
-    unit: "pro Jahr, jährlich abgerechnet",
-    note: "Entspricht $7.50 pro Monat — rund 17% günstiger als monatlich.",
-    alt: "Alternativ monatlich: $9 pro Monat — erster Monat $1 für Neukunden.",
+  Pro: {
+    primary: {
+      big: "$1",
+      was: "$9",
+      unit: "erster Monat für Neukunden, danach $9/Monat",
+      note: "Meistgewählt: für Neukunden; danach monatlich kündbar.",
+    },
+    annual: {
+      big: "$90/Jahr",
+      unit: "jährlich abgerechnet",
+      note: "Entspricht $7.50 pro Monat — rund 17% günstiger als monatlich.",
+    },
   },
-];
+};
 
 function PlansBlock({
   items,
@@ -47,24 +54,38 @@ function PlansBlock({
 }) {
   return (
     <>
-      <div className="plans-grid plans-3">
-        {items.map((p, i) => (
-          <article className={"plan-card" + (i === 1 ? " plan-featured" : "")} key={p.title}>
-            <h3 className="plan-name">{p.title}</h3>
-            <p className="plan-price-line">
-              <span className="price-big">{PLAN_PRICES[i]?.big ?? ""}</span>
-              <span className="price-unit">{PLAN_PRICES[i]?.unit ?? ""}</span>
-            </p>
-            {PLAN_PRICES[i]?.note && <p className="price-note">{PLAN_PRICES[i].note}</p>}
-            {PLAN_PRICES[i]?.alt && <p className="price-note">{PLAN_PRICES[i].alt}</p>}
-            <Rich text={p.body} className="plan-body" />
-            {i === 0 && ctaFree && (
-              <a className="btn btn-primary btn-block" href={ctaFree.href}>
-                {ctaFree.label}
-              </a>
-            )}
-          </article>
-        ))}
+      <div className="plans-grid">
+        {items.map((p, i) => {
+          const price = PLAN_PRICES[p.title.trim()];
+          return (
+            <article
+              className={"plan-card" + (i === 1 ? " plan-featured" : "")}
+              key={p.title}
+              data-plan={p.title.trim().toLowerCase()}
+            >
+              <h3 className="plan-name">{p.title}</h3>
+              <p className="plan-price-line">
+                <span className="price-big">{price?.primary.big ?? ""}</span>
+                {price?.primary.was && <span className="price-was">{price.primary.was}</span>}
+                <span className="price-unit">{price?.primary.unit ?? ""}</span>
+              </p>
+              {price?.annual && (
+                <p className="plan-price-line price-annual">
+                  <span className="price-big price-big-annual">{price.annual.big}</span>
+                  <span className="price-unit">{price.annual.unit}</span>
+                </p>
+              )}
+              {price?.primary.note && <p className="price-note">{price.primary.note}</p>}
+              {price?.annual?.note && <p className="price-note">{price.annual.note}</p>}
+              <Rich text={p.body} className="plan-body" />
+              {i === 0 && ctaFree && (
+                <a className="btn btn-primary btn-block" href={ctaFree.href}>
+                  {ctaFree.label}
+                </a>
+              )}
+            </article>
+          );
+        })}
       </div>
       <p className="plans-note">{inlineCopy(pausedNote, "plans-note")}</p>
     </>

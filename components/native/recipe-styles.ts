@@ -781,6 +781,9 @@ textarea.field {
   padding: 2px 0;
 }
 
+.price-annual { border-top: 1px dashed var(--edge-soft); margin-top: var(--sp-3); padding-top: var(--sp-3); }
+.price-big-annual { font-size: 1.4rem; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 980px) {
   .page-grid { grid-template-columns: minmax(0, 1fr); }

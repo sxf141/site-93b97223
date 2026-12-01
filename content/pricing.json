@@ -20,13 +20,9 @@
           "title": "Free",
           "body": "Free: $0, dauerhaft. XRechnung (UBL und CII) und ZUGFeRD PDF/A-3 werden direkt im Browser erzeugt — ohne Anmeldung, ohne Tageslimit. Alles bleibt auf Ihrem Gerät."
         },
-        {
-          "title": "Pro (monatlich)",
-          "body": "Pro: $9 pro Monat, monatlich abgerechnet. 20 Cloud-Konvertierungen pro Monat; für Neukunden kostet der erste Monat $1 statt $9. PDF hochladen, erkannte Felder prüfen, fertige E-Rechnung herunterladen. Jederzeit zum Monatsende kündbar."
-        },
-        {
-          "title": "Pro (jährlich)",
-          "body": "Pro: $90 pro Jahr, jährlich abgerechnet. Entspricht $7.50 pro Monat, rund 17 Prozent gespart gegenüber dem Monatspreis. Derselbe Umfang wie die Monatsstufe: 20 Cloud-Konvertierungen pro Monat."
+                {
+          "title": "Pro",
+          "body": "Pro: $9 pro Monat, monatlich abgerechnet — oder $90 pro Jahr, jährlich aberechnet; der Jahrespreis entspricht $7.50 pro Monat, rund 17 Prozent gespart gegenüber dem Monatspreis. 20 Cloud-Konvertierungen pro Monat; für Neukunden kostet der erste Monat $1 statt $9. PDF hochladen, erkannte Felder prüfen, fertige E-Rechnung herunterladen. Jederzeit zum Ende der bezahlten Laufzeit kündbar."
         }
       ]
     },
@@ -180,7 +176,7 @@
           },
           {
             "@type": "Offer",
-            "name": "Pro yearly",
+            "name": "Pro",
             "price": "90.00",
             "priceCurrency": "USD",
             "priceSpecification": {
