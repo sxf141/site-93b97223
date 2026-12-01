@@ -23,6 +23,7 @@ NEXT_PUBLIC_SITE_URL = "https://prj-2ff87fe8-688-site-93b97223.shipsite-preview.
 SHIPSITE_ENVIRONMENT = "production"
 
 [env.preview]
+d1_databases = [{ binding = "DB", database_name = "erech-preview", database_id = "36da3862-6fb4-4398-8d87-94a1980fe463", migrations_dir = "migrations" }]
 
 name = "shipsite-site-prj-2ff87fe8-688-site-93b97223-preview"
 workers_dev = true
@@ -44,6 +45,7 @@ NEXT_PUBLIC_SITE_URL = "https://prj-2ff87fe8-688-site-93b97223.shipsite-preview.
 SHIPSITE_ENVIRONMENT = "preview"
 
 [env.production]
+d1_databases = [{ binding = "DB", database_name = "erech-production", database_id = "a202f3e0-8114-4103-a70e-167affbe99de", migrations_dir = "migrations" }]
 
 name = "shipsite-site-prj-2ff87fe8-688-site-93b97223"
 workers_dev = true

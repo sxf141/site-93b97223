@@ -9,6 +9,9 @@ import { SectionBlock, FaqBlock, PageCss, Rich, inlineCopy } from "@/components/
 import { LastUpdated } from "@/components/site/PageBits";
 import { GeneratorTool } from "@/components/tools/GeneratorTool";
 import { ProfileCard } from "@/components/tools/ProfileCard";
+import { ValidatorTool } from "@/components/tools/ValidatorTool";
+import { PdfImportTool } from "@/components/tools/PdfImportTool";
+import { ContactFormTool } from "@/components/tools/ContactFormTool";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import type { PageSection } from "@/lib/content";
 import type { NativeRouteProps } from "./registry";
@@ -86,23 +89,11 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         <PageView />
         <PageCss />
         <div className="container hero hero-flow">
-          <h1>{content.h1}</h1>
-          <p className="lede">{inlineCopy(content.heroText, "lede")}</p>
-          {(ctaMain || ctaSecond) && (
-            <p className="cluster">
-              {ctaMain && (
-                <a className="quiet-link" href={ctaMain.href}>
-                  {ctaMain.label}
-                </a>
-              )}
-              {ctaSecond && (
-                <a className="quiet-link" href={ctaSecond.href}>
-                  {ctaSecond.label}
-                </a>
-              )}
-            </p>
-          )}
-          <div className="page-grid">
+          <div className="hero-head">
+            <h1>{content.h1}</h1>
+            <p className="lede">{inlineCopy(content.heroText, "lede")}</p>
+          </div>
+          <div className="page-grid home-grid">
             <div className="main-col stack-lg">
               <GeneratorTool t={t} />
               <ProfileCard t={t} />
@@ -129,6 +120,31 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             </aside>
           </div>
         </div>
+        <div className="container more-tools">
+          <h2>{t.homeMoreTools}</h2>
+          <p className="lede">{t.homeMoreToolsText}</p>
+          <div data-capability="e-rechnung-validator" data-operation="validate">
+            <ValidatorTool t={t} />
+          </div>
+          <div data-capability="pdf-import" data-operation="convert">
+            <PdfImportTool t={t} />
+          </div>
+          <div data-capability="contact-message" data-operation="send">
+            <ContactFormTool t={t} />
+          </div>
+        </div>
+        <p className="cluster hero-ctas">
+          {ctaMain && (
+            <a className="quiet-link" href={ctaMain.href}>
+              {ctaMain.label}
+            </a>
+          )}
+          {ctaSecond && (
+            <a className="quiet-link" href={ctaSecond.href}>
+              {ctaSecond.label}
+            </a>
+          )}
+        </p>
         <div className="container">
           {(content.sections ?? []).map((s) =>
             s.id === "tool" ? <BtMapSection key={s.id} s={s} t={t} /> : <SectionBlock key={s.id} s={s} />,

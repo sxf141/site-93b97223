@@ -46,6 +46,8 @@ export function ProfileCard({ t }: { t: UiStrings }) {
     <section
       className="profile-card"
       data-tool="seller-profile"
+      data-capability="seller-profile"
+      data-operation="save"
       data-state={saved ? "done" : "idle"}
       aria-label={t.profTitle}
     >
@@ -79,6 +81,7 @@ export function ProfileCard({ t }: { t: UiStrings }) {
           <input
             className="field"
             data-tool-input="company"
+            data-profile="company"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
             autoComplete="organization"
@@ -91,6 +94,7 @@ export function ProfileCard({ t }: { t: UiStrings }) {
           <input
             className="field"
             data-tool-input="vat-id"
+            data-profile="vat-id"
             value={vatId}
             onChange={(e) => setVatId(e.target.value)}
             autoComplete="off"

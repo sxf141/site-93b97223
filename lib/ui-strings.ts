@@ -115,6 +115,14 @@ export const UI_STRINGS = {
     piStageCheck: "Prüfen",
     piGatePro:
       "Der PDF-Import gehört zu Pro (20 Importe/Monat). Melden Sie sich an und buchen Sie Pro, um Rechnungs-PDFs zu importieren.",
+    piExample: "Beispielrechnung laden",
+    piExampleNote:
+      "Unsere eigene Beispielrechnung (eine Seite, PDF, frei verwendbar) — zum Ausprobieren.",
+    homeMoreTools: "Prüfen, importieren, nachfragen",
+    homeMoreToolsText:
+      "Drei weitere Wege zur E-Rechnung, ebenfalls ohne Anmeldung: eine fertige XML- oder PDF-Rechnung prüfen, ein Rechnungs-PDF importieren (Pro, 20 Importe im Monat) oder uns eine Frage stellen.",
+    piGateSoon:
+      "Der PDF-Import gehört zu Pro (20 Importe im Monat). Pro ist noch nicht freigeschaltet, deshalb ist der Import derzeit nicht möglich. Geben Sie die Rechnungsdaten bitte direkt in das Formular ein.",
     piMissingFile: "PDF fehlt — bitte wählen Sie eine Datei.",
     piConsentShort: "Zustimmung fehlt",
     piConsentRequired:

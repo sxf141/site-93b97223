@@ -32,7 +32,9 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function isBrowser(request) {
   const mode = request.headers.get("sec-fetch-mode") || "";
   const accept = request.headers.get("accept") || "";
-  return mode === "navigate" || accept.includes("text/html");
+  // only a browser navigation (a typed URL) is sent to the page; a fetch() from the page
+  // answers JSON
+  return request.method === "GET" && (mode === "navigate" || accept.includes("text/html"));
 }
 
 function originOf(request) {
@@ -348,7 +350,7 @@ async function handlePdfImport(request, env) {
     return json({ error: "invalid_body" }, 400);
   }
   if (form.get("consent") !== "true") return json({ error: "consent_required" }, 422);
-  const file = form.get("pdf");
+  const file = form.get("pdf") ?? form.get("file");
   if (!(file && typeof file === "object" && "arrayBuffer" in file)) return json({ error: "file_required" }, 422);
   if (file.size > PDF_MAX) return json({ error: "file_too_large" }, 413);
   if (file.size < PDF_MIN) return json({ error: "file_too_small" }, 413);

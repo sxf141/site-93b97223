@@ -232,7 +232,7 @@ export function GeneratorTool({ t }: { t: UiStrings }) {
 
   return (
     <section
-      className="tool-card generator-card"
+      className="tool-card generator-card gen-layout"
       data-tool="e-rechnung-generator"
       data-capability="e-rechnung-generator"
       data-operation="generate"
@@ -241,13 +241,12 @@ export function GeneratorTool({ t }: { t: UiStrings }) {
     >
       {draftInfo ? <p className="status-strip is-done">{draftInfo}</p> : null}
       <form
-        className="tool-grid"
+        className="tool-grid gen-form"
         onSubmit={(e) => {
           e.preventDefault();
           onGenerate();
         }}
       >
-        <h3 className="tool-section-title">{t.genSellerSection}</h3>
         <Fld label={t.fldInvoiceNumber} bt="BT-1">
           <input
             className="field"
@@ -286,7 +285,6 @@ export function GeneratorTool({ t }: { t: UiStrings }) {
             autoComplete="off"
           />
         </Fld>
-        <h3 className="tool-section-title">{t.genBuyerSection}</h3>
         <Fld label={t.fldBuyerName} bt="BT-44">
           <input
             className="field"
@@ -304,7 +302,6 @@ export function GeneratorTool({ t }: { t: UiStrings }) {
             autoComplete="off"
           />
         </Fld>
-        <h3 className="tool-section-title">{t.genItemSection}</h3>
         <div className="tool-span2">
           <Fld label={t.fldItemDescription} bt="BT-153">
             <input
@@ -375,7 +372,8 @@ export function GeneratorTool({ t }: { t: UiStrings }) {
           </button>
         </div>
       </form>
-      {resetMsg ? <p className="tool-hint" role="status">{resetMsg}</p> : null}
+      <div className="gen-result">
+{resetMsg ? <p className="tool-hint" role="status">{resetMsg}</p> : null}
       {phase === "error" ? (
         <div className="tool-output">
           <div className="error-card" role="alert" data-tool-output>
@@ -397,6 +395,7 @@ export function GeneratorTool({ t }: { t: UiStrings }) {
           }
         />
       ) : null}
+      </div>
     </section>
   );
 }

@@ -1,0 +1,64 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R /R 6 0 R /B 7 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 1091 >>
+stream
+BT /F1 11 Tf 50 780 Td 16 TL
+/B 20 Tf (RECHNUNG  R-2025-047) Tj T*
+/R 14 Tf (Ausgestellt am 14.11.2025) Tj T*
+/R 10 Tf () Tj T*
+/R 13 Tf (Musterbetrieb Holzbau GmbH) Tj T*
+/R 13 Tf (Werkstattweg 12, 20095 Hamburg) Tj T*
+/R 13 Tf (USt-IdNr. DE 123 456 789) Tj T*
+/R 10 Tf () Tj T*
+/R 13 Tf (An: Beispiel AG, Einkauf, Hauptstrasse 3, 10115 Berlin) Tj T*
+/R 13 Tf (Leitweg-ID: 991-12345-67890-12) Tj T*
+/R 10 Tf () Tj T*
+/R 13 Tf (Pos 1  Treppenhaus-Insteg, Buche, 12 Stueck) Tj T*
+/R 13 Tf (        Einzelpreis 84.50 EUR   Netto 1014.00 EUR) Tj T*
+/R 13 Tf (Pos 2  Montage vor Ort, 6.5 Stunden) Tj T*
+/R 13 Tf (        Einzelpreis 62.00 EUR   Netto 403.00 EUR) Tj T*
+/R 10 Tf () Tj T*
+/R 13 Tf (Nettobetrag                 1417.00 EUR) Tj T*
+/R 13 Tf (Umsatzsteuer 19 %            269.23 EUR) Tj T*
+/B 15 Tf (Gesamtbetrag                1686.23 EUR) Tj T*
+/R 10 Tf () Tj T*
+/R 13 Tf (Zahlbar bis 14.12.2025) Tj T*
+/R 13 Tf (IBAN DE89 3704 0044 0532 0130 00, Musterbank) Tj T*
+/R 11 Tf () Tj T*
+/R 9 Tf (Beispielrechnung von einvoicecheck.com - frei verwendbar, alle Angaben erfunden.) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000259 00000 n 
+0000001402 00000 n 
+0000001472 00000 n 
+0000001542 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+1617
+%%EOF

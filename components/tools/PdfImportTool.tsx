@@ -81,6 +81,22 @@ export function PdfImportTool({ t }: { t: UiStrings }) {
     setFileErr(false);
   }
 
+  // The site's own sample invoice (public/beispiele/rechnung.pdf): a real
+  // one-page PDF invoice, free to use, made for this tool.
+  async function loadExample() {
+    trackEvent("tool_started", { tool: "pdf-import", source: "example" });
+    try {
+      const res = await fetch("/beispiele/rechnung.pdf", { credentials: "same-origin" });
+      if (!res.ok) throw new Error(String(res.status));
+      const blob = await res.blob();
+      onPick(new File([blob], "rechnung.pdf", { type: "application/pdf" }));
+    } catch {
+      setPhase("error");
+      setErrMsg(t.piRequestFailed);
+      setActions("both");
+    }
+  }
+
   async function run() {
     setFileErr(false);
     setConsentErr(false);
@@ -124,6 +140,7 @@ export function PdfImportTool({ t }: { t: UiStrings }) {
         credentials: "same-origin",
       });
     } catch {
+      setStage("upload");
       setPhase("error");
       setErrMsg(t.piRequestFailed);
       setActions("both");
@@ -132,17 +149,19 @@ export function PdfImportTool({ t }: { t: UiStrings }) {
     setStage("read");
     if (res.status === 401 || res.status === 403) {
       setPhase("error");
-      setErrMsg(t.piGatePro);
+      setErrMsg(t.piGateSoon);
       setActions("manual");
       return;
     }
     if (res.status === 402) {
+      setStage("upload");
       setPhase("error");
       setErrMsg(t.piLimitReached);
       setActions("manual");
       return;
     }
     if (res.status === 503) {
+      setStage("upload");
       setPhase("error");
       setErrMsg(t.piKeyMissing);
       setActions("manual");
@@ -198,7 +217,7 @@ export function PdfImportTool({ t }: { t: UiStrings }) {
       const idx = order.indexOf(stage);
       const own = order.indexOf(key);
       if (own < idx) return "stage done";
-      if (own === idx) return phase === "error" ? "stage" : "stage current";
+      if (own === idx) return phase === "error" ? "stage failed" : "stage current";
       return "stage";
     }
     return "stage";
@@ -230,13 +249,12 @@ export function PdfImportTool({ t }: { t: UiStrings }) {
         <input
           ref={inputRef}
           type="file"
-          className="sr-only"
-          accept=".pdf,application/pdf"
+          className="file-native-input"
+          accept="application/pdf"
           data-tool-input="file"
           onChange={(e) => {
             const f = e.target.files?.[0];
             if (f) onPick(f);
-            e.target.value = "";
           }}
         />
         <span className="dz-title">{t.piDropTitle}</span>
@@ -251,6 +269,17 @@ export function PdfImportTool({ t }: { t: UiStrings }) {
           </span>
         ) : null}
       </label>
+      <p className="example-row">
+        <button
+          type="button"
+          className="btn btn-outline btn-sm"
+          data-shipsite-example
+          onClick={() => void loadExample()}
+        >
+          {t.piExample}
+        </button>
+        <span className="example-note">{t.piExampleNote}</span>
+      </p>
       <label className="chk-row">
         <input
           type="checkbox"

@@ -1,8 +1,8 @@
 {
   "title": "E-Rechnung Tool Kosten: Free und Pro – E Rechnung Erstellen",
-  "description": "Free erstellt E-Rechnungen im Browser, ohne Anmeldung. Pro importiert Rechnungen aus PDF: 20 Konvertierungen im Monat für $9. Alle Preise auf einen Blick.",
+  "description": "Free erstellt E-Rechnungen im Browser, ohne Anmeldung. Pro importiert Rechnungen aus PDF: 20 Konvertierungen im Monat für $9 pro Monat oder $90 pro Jahr. Alle Preise auf einen Blick.",
   "h1": "Preise: Free und Pro",
-  "heroText": "E Rechnung Erstellen kommt in zwei Stufen: Free erzeugt XRechnung und ZUGFeRD direkt in Ihrem Browser, ohne Anmeldung und ohne Kosten. Pro importiert bestehende PDF-Rechnungen und macht daraus prüffähige E-Rechnungen, mit 20 Konvertierungen im Monat.",
+  "heroText": "E Rechnung Erstellen kommt in zwei Stufen: Free erzeugt XRechnung und ZUGFeRD direkt in Ihrem Browser, ohne Anmeldung und ohne Kosten. Pro importiert bestehende PDF-Rechnungen und macht daraus prüffähige E-Rechnungen, mit 20 Konvertierungen im Monat — für $9 pro Monat oder $90 pro Jahr.",
   "ctas": [
     {
       "label": "Kostenlos E-Rechnung erstellen",
@@ -25,8 +25,8 @@
           "body": "Pro: $9 pro Monat, monatlich abgerechnet. Für Neukunden kostet der erste Monat $1 statt $9. 20 Cloud-Konvertierungen pro Monat: PDF hochladen, erkannte Felder prüfen, fertige E-Rechnung herunterladen."
         },
         {
-          "title": "Pro",
-          "body": "Pro: ein Preis für zwölf Monate, derselbe Umfang wie das Monatsabo."
+          "title": "Pro (jährlich)",
+          "body": "Pro: $90 pro Jahr, jährlich abgerechnet. Derselbe Umfang wie das Monatsabo, inklusive 20 Cloud-Konvertierungen pro Monat."
         }
       ]
     },

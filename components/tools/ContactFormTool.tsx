@@ -62,6 +62,8 @@ export function ContactFormTool({ t }: { t: UiStrings }) {
     <section
       className="tool-card contact-card"
       data-tool="contact-message"
+      data-capability="contact-message"
+      data-operation="send"
       data-state={
         state === "sent" ? "done" : state === "error" || state === "limited" ? "error" : "idle"
       }
@@ -76,6 +78,7 @@ export function ContactFormTool({ t }: { t: UiStrings }) {
             type="email"
             name="email"
             data-tool-input="email"
+            data-contact="email"
             autoComplete="email"
             placeholder={t.phEmail}
             value={email}
@@ -98,6 +101,7 @@ export function ContactFormTool({ t }: { t: UiStrings }) {
             name="message"
             rows={6}
             data-tool-input="message"
+            data-contact="message"
             placeholder={t.phMessage}
             value={message}
             onChange={(e) => {
@@ -125,6 +129,7 @@ export function ContactFormTool({ t }: { t: UiStrings }) {
         <p
           className={`status-strip${state === "sent" ? " is-done" : state === "error" || state === "limited" ? " is-error" : ""}`}
           data-shipsite-status
+          data-contact-status
           role="status"
           aria-live="polite"
         >
