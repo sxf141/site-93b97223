@@ -34,7 +34,11 @@ export function ValidatorTool({ t }: { t: UiStrings }) {
   }
 
   async function onRun() {
-    if (!pending) {
+    await runFile(pending);
+  }
+
+  async function runFile(target: File | null) {
+    if (!target) {
       setErrMsg(t.valNoFile);
       setPhase("error");
       return;
@@ -43,8 +47,8 @@ export function ValidatorTool({ t }: { t: UiStrings }) {
     setErrMsg(null);
     trackEvent("tool_started", { tool: "e-rechnung-validator" });
     try {
-      const bytes = new Uint8Array(await pending.arrayBuffer());
-      const p = await parseInvoiceFile({ name: pending.name, bytes });
+      const bytes = new Uint8Array(await target.arrayBuffer());
+      const p = await parseInvoiceFile({ name: target.name, bytes });
       const rep = validatorReport(p);
       setParsed(p);
       setReport(rep);
@@ -61,6 +65,28 @@ export function ValidatorTool({ t }: { t: UiStrings }) {
             : t.valReadError,
       );
       setPhase("error");
+    }
+  }
+
+  async function onLoadExample() {
+    trackEvent("tool_started", { tool: "e-rechnung-validator" });
+    try {
+      const res = await fetch("/beispiele/rechnung.pdf", { credentials: "same-origin" });
+      if (!res.ok) throw new Error(String(res.status));
+      const f = new File([await res.blob()], "rechnung.pdf", { type: "application/pdf" });
+      setPending(f);
+      setFileMeta({ name: f.name, size: f.size });
+      setPhase("idle");
+      setErrMsg(null);
+      if (inputRef.current) {
+        const dt = new DataTransfer();
+        dt.items.add(f);
+        inputRef.current.files = dt.files;
+      }
+      await runFile(f);
+    } catch {
+      setPhase("error");
+      setErrMsg(t.valReadError);
     }
   }
 
@@ -94,6 +120,7 @@ export function ValidatorTool({ t }: { t: UiStrings }) {
           type="file"
           className="sr-only"
           accept=".xml,.pdf,application/xml,text/xml,application/pdf"
+          id="file"
           data-tool-input="file"
           onChange={(e) => {
             const f = e.target.files?.[0];
@@ -116,8 +143,17 @@ export function ValidatorTool({ t }: { t: UiStrings }) {
       <div className="tool-actions">
         <button
           type="button"
+          className="btn btn-outline"
+          data-shipsite-example="true"
+          onClick={() => void onLoadExample()}
+        >
+          {t.valExample}
+        </button>
+        <button
+          type="button"
           className="btn btn-primary"
           data-tool-primary
+          data-primary="true"
           data-jtbd-action
           aria-disabled={!pending || phase === "working" ? true : undefined}
           onClick={() => void onRun()}
@@ -125,6 +161,9 @@ export function ValidatorTool({ t }: { t: UiStrings }) {
           {phase === "working" ? t.workingLabel : t.valPrimary}
         </button>
       </div>
+      <p className="example-credit" data-shipsite-example-credit>
+        {t.valExampleCredit}
+      </p>
       {phase === "error" && errMsg ? (
         <div className="tool-output">
           <div className="error-card" role="alert" data-tool-output>

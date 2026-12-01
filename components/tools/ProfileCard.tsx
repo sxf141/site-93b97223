@@ -103,8 +103,9 @@ export function ProfileCard({ t }: { t: UiStrings }) {
         <div className="tool-actions">
           <button
             type="submit"
-            className="btn btn-outline"
+            className="btn btn-primary"
             data-tool-primary
+            data-primary="true"
           >
             {t.profSave}
           </button>

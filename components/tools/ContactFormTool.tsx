@@ -121,6 +121,7 @@ export function ContactFormTool({ t }: { t: UiStrings }) {
             type="submit"
             className="btn btn-primary"
             data-tool-primary
+            data-primary="true"
             aria-disabled={state === "sending" ? true : undefined}
           >
             {state === "sending" ? t.ctSending : t.ctSend}

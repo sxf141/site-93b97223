@@ -22,7 +22,7 @@
         },
         {
           "title": "Pro",
-          "body": "Pro: $9 pro Monat, monatlich abgerechnet. Für Neukunden kostet der erste Monat $1 statt $9. 20 Cloud-Konvertierungen pro Monat: PDF hochladen, erkannte Felder prüfen, fertige E-Rechnung herunterladen."
+          "body": "Pro: $9 pro Monat, monatlich abrechnet — oder $90 pro Jahr (jährlich abgerechnet) als Alternative direkt daneben. Für Neukunden kostet der erste Monat $1 statt $9. 20 Cloud-Konvertierungen pro Monat: PDF hochladen, erkannte Felder prüfen, fertige E-Rechnung herunterladen."
         },
         {
           "title": "Pro (jährlich)",
@@ -115,7 +115,7 @@
   "faq": [
     {
       "question": "Wie zahle ich?",
-      "answer": "Über den gesicherten Checkout unseres Zahlungsanbieters Stripe. Ein Konto brauchen Sie erst beim Kauf; die Free-Stufe läuft ganz ohne Anmeldung."
+      "answer": "Über den gesicherten Checkout unseres Zahlungsanbieters Waffo. Ein Konto brauchen Sie erst beim Kauf; die Free-Stufe läuft ganz ohne Anmeldung."
     },
     {
       "question": "Was gilt nach dem ersten Monat für $1?",

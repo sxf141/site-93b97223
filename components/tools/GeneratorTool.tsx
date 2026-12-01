@@ -41,6 +41,20 @@ const EMPTY: Form = {
   klein: "no",
 };
 
+export const EXAMPLE_FORM: Form = {
+  invoiceNumber: "RE-2025-047",
+  invoiceDate: new Date().toISOString().slice(0, 10),
+  sellerName: "Musterbau GmbH",
+  sellerVatId: "DE123456789",
+  buyerName: "Beispielhandel GmbH",
+  leitwegId: "991-01234-56",
+  description: "Beratungsleistung",
+  quantity: "1",
+  unitPrice: "200",
+  vatRate: "19",
+  klein: "no",
+};
+
 function isoFrom(y: number, m: number, d: number): string | null {
   const dt = new Date(Date.UTC(y, m - 1, d));
   if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) {
@@ -215,6 +229,11 @@ export function GeneratorTool({ t }: { t: UiStrings }) {
     trackEvent("tool_completed", { tool: "e-rechnung-generator" });
   }
 
+  function onExample() {
+    trackEvent("tool_started", { tool: "e-rechnung-generator" });
+    setForm((f) => ({ ...EMPTY, ...draftToForm(EXAMPLE_FORM) }));
+  }
+
   function onReset() {
     setForm(EMPTY);
     setComputed(null);
@@ -360,13 +379,25 @@ export function GeneratorTool({ t }: { t: UiStrings }) {
         </Fld>
         <div className="tool-actions tool-span2">
           <button
+            type="button"
+            className="btn btn-outline"
+            data-shipsite-example="true"
+            onClick={onExample}
+          >
+            {t.genExample}
+          </button>
+          <button
             type="submit"
             className="btn btn-primary"
             data-tool-primary
+            data-primary="true"
             data-jtbd-action
           >
             {t.genPrimary}
           </button>
+          <p className="example-credit" data-shipsite-example-credit>
+            {t.genExampleCredit}
+          </p>
           <button type="button" className="btn btn-outline" onClick={onReset}>
             {t.genReset}
           </button>

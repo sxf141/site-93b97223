@@ -132,6 +132,7 @@ export function PdfImportTool({ t }: { t: UiStrings }) {
     trackEvent("tool_started", { tool: "pdf-import" });
     const fd = new FormData();
     fd.append("file", file);
+    fd.append("consent", "true");
     let res: Response;
     try {
       res = await fetch("/api/pdf-import", {
@@ -147,13 +148,14 @@ export function PdfImportTool({ t }: { t: UiStrings }) {
       return;
     }
     setStage("read");
+    const body = (await res.json().catch(() => null)) as { error?: string; fields?: unknown } | null;
     if (res.status === 401 || res.status === 403) {
       setPhase("error");
       setErrMsg(t.piGateSoon);
       setActions("manual");
       return;
     }
-    if (res.status === 402) {
+    if (res.status === 402 && body?.error !== "plan_required") {
       setStage("upload");
       setPhase("error");
       setErrMsg(t.piLimitReached);
@@ -161,21 +163,31 @@ export function PdfImportTool({ t }: { t: UiStrings }) {
       return;
     }
     if (res.status === 503) {
-      setStage("upload");
       setPhase("error");
       setErrMsg(t.piKeyMissing);
       setActions("manual");
       return;
     }
+    if (res.status === 402) {
+      setPhase("error");
+      setErrMsg(t.piGateSoon);
+      setActions("manual");
+      return;
+    }
     if (!res.ok) {
       setPhase("error");
-      setErrMsg(t.piRequestFailed);
+      setErrMsg(
+        body?.error === "not_a_pdf"
+          ? t.piNotPdf
+          : body?.error === "consent_required"
+          ? t.piConsentRequired
+          : t.piRequestFailed,
+      );
       setActions("both");
       return;
     }
-    const j = (await res.json().catch(() => null)) as Record<string, unknown> | null;
-    const fields = j && typeof j.fields === "object" && j.fields !== null
-      ? (j.fields as Record<string, unknown>)
+    const fields = body && typeof body.fields === "object" && body.fields !== null
+      ? (body.fields as Record<string, unknown>)
       : null;
     if (!fields) {
       setPhase("error");
@@ -200,13 +212,6 @@ export function PdfImportTool({ t }: { t: UiStrings }) {
     setStaged(next);
     setStage("check");
     setPhase("done");
-    if (
-      j &&
-      typeof j.used === "number" &&
-      typeof j.limit === "number"
-    ) {
-      setUsage({ used: j.used, limit: j.limit });
-    }
     trackEvent("tool_completed", { tool: "pdf-import" });
   }
 
@@ -251,7 +256,8 @@ export function PdfImportTool({ t }: { t: UiStrings }) {
           type="file"
           className="file-native-input"
           accept="application/pdf"
-          data-tool-input="file"
+          id="pdf"
+          data-tool-input="pdf"
           onChange={(e) => {
             const f = e.target.files?.[0];
             if (f) onPick(f);
@@ -273,12 +279,15 @@ export function PdfImportTool({ t }: { t: UiStrings }) {
         <button
           type="button"
           className="btn btn-outline btn-sm"
-          data-shipsite-example
+          data-shipsite-example="true"
           onClick={() => void loadExample()}
         >
           {t.piExample}
         </button>
         <span className="example-note">{t.piExampleNote}</span>
+      </p>
+      <p className="example-credit" data-shipsite-example-credit>
+        {t.piExampleCredit}
       </p>
       <label className="chk-row">
         <input
@@ -319,6 +328,7 @@ export function PdfImportTool({ t }: { t: UiStrings }) {
           type="button"
           className="btn btn-primary"
           data-tool-primary
+          data-primary="true"
           aria-disabled={!consent || !file || phase === "working" ? true : undefined}
           onClick={() => void run()}
         >

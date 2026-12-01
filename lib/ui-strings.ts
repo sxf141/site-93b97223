@@ -86,6 +86,11 @@ export const UI_STRINGS = {
     valDropTitle: "XML- oder PDF-Datei hierher ziehen",
     valDropHint: "Die Datei bleibt auf diesem Gerät — nichts wird hochgeladen.",
     valChoose: "Datei wählen",
+    genExample: "Beispielrechnung laden",
+    genExampleCredit: "Beispiel: eine eigene Beispielrechnung dieses Angebots (fiktive Firmen, fiktive USt-IdNr.). Lizenz: CC0 – frei verwendbar.",
+    valExample: "Beispielrechnung laden",
+    piExampleCredit: "Beispiel: eigene Beispielrechnung dieses Angebots (eine Seite, PDF, fiktive Firmen). Lizenz: CC0 – frei verwendbar.",
+    valExampleCredit: "Beispiel: eigene Beispielrechnung dieses Angebots (eine Seite, PDF mit eingebetteter XRechnung-XML). Lizenz: CC0 – frei verwendbar.",
     valFileSelected: "Datei geladen",
     valNotInvoice:
       "Das ist keine gültige E-Rechnung (EN 16931). Erwartet wird UBL- oder CII-XML, oder ein ZUGFeRD-/Factur-X-PDF mit eingebettetem Rechnungs-XML.",
@@ -123,6 +128,8 @@ export const UI_STRINGS = {
       "Drei weitere Wege zur E-Rechnung, ebenfalls ohne Anmeldung: eine fertige XML- oder PDF-Rechnung prüfen, ein Rechnungs-PDF importieren (Pro, 20 Importe im Monat) oder uns eine Frage stellen.",
     piGateSoon:
       "Der PDF-Import gehört zu Pro (20 Importe im Monat). Pro ist noch nicht freigeschaltet, deshalb ist der Import derzeit nicht möglich. Geben Sie die Rechnungsdaten bitte direkt in das Formular ein.",
+    piNotPdf:
+      "Das ist keine lesbare Rechnung im PDF-Format. Bitte wählen Sie eine PDF-Datei (Endung .pdf, mindestens 1 KB) oder geben Sie die Rechnungsdaten von Hand ein.",
     piMissingFile: "PDF fehlt — bitte wählen Sie eine Datei.",
     piConsentShort: "Zustimmung fehlt",
     piConsentRequired:
@@ -133,7 +140,7 @@ export const UI_STRINGS = {
       "Der PDF-Import gehört zu Pro. Die Anmeldung ist auf dieser Instanz noch nicht eingerichtet, deshalb kann der Import nicht starten. Bitte geben Sie die Rechnungsdaten von Hand ein.",
     piToManual: "Statt dessen manuell eingeben",
     piKeyMissing:
-      "Der Server-Import ist auf dieser Instanz noch nicht eingerichtet. Bitte geben Sie die Rechnungsdaten im Generator von Hand ein.",
+      "Der PDF-Import gehört zu Pro und ist auf dieser Instanz noch nicht mit der KI verbunden. Bitte geben Sie die Rechnungsdaten im Generator von Hand ein.",
     piLimitReached:
       "Ihr Monatskontingent von 20 Importen ist erreicht. Der Import ist nächsten Monat wieder verfügbar.",
     piRequestFailed:
