@@ -53,7 +53,16 @@ export function ProfileCard({ t }: { t: UiStrings }) {
     >
       <h2 className="card-title">{t.profTitle}</h2>
       <p className="card-hint">{t.profHint}</p>
-      <form
+      <p className="example-row">
+      <button type="button" className="btn btn-outline btn-sm" data-shipsite-example="true"
+        onClick={(e) => { e.preventDefault(); setCompany("Muster GmbH"); setVatId("DE123456789"); setStatus(""); setSaved(false); }}>
+        {t.profExample}
+      </button>
+    </p>
+    <p className="example-credit" data-shipsite-example-credit>
+      {t.profExampleCredit}
+    </p>
+    <form
         onSubmit={(e) => {
           e.preventDefault();
           if (!company.trim() && !vatId.trim()) {
@@ -80,7 +89,7 @@ export function ProfileCard({ t }: { t: UiStrings }) {
           </span>
           <input
             className="field"
-            data-tool-input="company"
+            data-tool-input="profile-company"
             data-profile="company"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
@@ -93,7 +102,7 @@ export function ProfileCard({ t }: { t: UiStrings }) {
           </span>
           <input
             className="field"
-            data-tool-input="vat-id"
+            data-tool-input="profile-vat-id"
             data-profile="vat-id"
             value={vatId}
             onChange={(e) => setVatId(e.target.value)}
@@ -103,8 +112,10 @@ export function ProfileCard({ t }: { t: UiStrings }) {
         <div className="tool-actions">
           <button
             type="submit"
-            className="btn btn-outline"
+            className="btn btn-primary"
             data-tool-primary
+            data-primary="true"
+            data-jtbd-action
           >
             {t.profSave}
           </button>

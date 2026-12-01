@@ -123,13 +123,13 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         <div className="container more-tools">
           <h2>{t.homeMoreTools}</h2>
           <p className="lede">{t.homeMoreToolsText}</p>
-          <div data-capability="e-rechnung-validator" data-operation="validate">
+          <div>
             <ValidatorTool t={t} />
           </div>
-          <div data-capability="pdf-import" data-operation="convert">
+          <div>
             <PdfImportTool t={t} />
           </div>
-          <div data-capability="contact-message" data-operation="send">
+          <div>
             <ContactFormTool t={t} />
           </div>
         </div>

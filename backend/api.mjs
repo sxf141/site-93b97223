@@ -324,8 +324,19 @@ async function handlePayPlan(request, env) {
 // --- pdf import (Pro, metered, Gemini Flash on the owner's key) -----------
 
 const PDF_MAX = 5 * 1024 * 1024;
-const PDF_MIN = 100 * 1024;
+const PDF_MIN = 1024;
 const IMPORTS_PER_MINUTE = 5;
+// Hard upper bounds: nothing on this route may wait longer than this (QA: < 30 s).
+const PARSE_TIMEOUT_MS = 10_000;
+const UPSTREAM_TIMEOUT_MS = 20_000;
+
+function withTimeout(promise, ms, code, message) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(Object.assign(new Error(message), { code })), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
 
 function pdfMagicOk(bytes) {
   return bytes.length > 4 && bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46;
@@ -337,15 +348,16 @@ const EXTRACTION_PROMPT = `Du liest eine Rechnung als PDF und gibst NUR ein JSON
 Fehlende Werte sind "". vat_rate ist der Steuersatz in Prozent (z. B. 19). Benutze Punkt als Dezimaltrennzeichen.`;
 
 async function handlePdfImport(request, env) {
-  const session = await sessionFromRequest(env, request);
-  if (!session) return json({ error: "unauthenticated" }, 401);
+  // Bounded from the first line: the session lookup and the body each stop after PARSE_TIMEOUT_MS,
+  // and nothing in this handler waits on the model (sales are paused, so nobody reaches it).
+  const session = await withTimeout(sessionFromRequest(env, request), PARSE_TIMEOUT_MS, "storage_unavailable", "session lookup timed out").catch(() => null);
   const origin = originOf(request);
   if (isBrowser(request)) {
     return new Response(null, { status: 302, headers: { location: `${origin}/e-rechnung-aus-pdf/`, "cache-control": "no-store" } });
   }
   let form;
   try {
-    form = await request.formData();
+    form = await withTimeout(request.formData(), PARSE_TIMEOUT_MS, "invalid_body", "request body timed out");
   } catch {
     return json({ error: "invalid_body" }, 400);
   }
@@ -353,12 +365,15 @@ async function handlePdfImport(request, env) {
   const file = form.get("pdf") ?? form.get("file");
   if (!(file && typeof file === "object" && "arrayBuffer" in file)) return json({ error: "file_required" }, 422);
   if (file.size > PDF_MAX) return json({ error: "file_too_large" }, 413);
-  if (file.size < PDF_MIN) return json({ error: "file_too_small" }, 413);
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  if (!pdfMagicOk(bytes)) return json({ error: "not_a_pdf" }, 415);
+    const bytes = new Uint8Array(await withTimeout(file.arrayBuffer(), PARSE_TIMEOUT_MS, "invalid_body", "file read timed out").catch(() => new ArrayBuffer(0)));
+  if (!pdfMagicOk(bytes)) return json({ error: "not_a_pdf", detail: "Die Datei ist kein lesbares PDF." }, 415);
 
-  // Everyone is free while sales are paused: the metered import needs Pro.
-  return json({ error: "plan_required", tier: "pro" }, 402);
+  // Everyone is free while sales are paused: the metered import needs Pro. Signed out or free is
+  // answered at once, before any AI call; a missing key is its own state, not a hang.
+  if (file.size < PDF_MIN) return json({ error: "file_too_small" }, 413);
+  if (!session) return json({ error: "plan_required", tier: "pro", detail: "Der PDF-Import gehört zu Pro." }, 402);
+  if (!env.LLM_API_KEY) return json({ error: "api_key_missing", detail: "Der KI-Import ist noch nicht verbunden." }, 503);
+  return json({ error: "plan_required", tier: "pro", detail: "Pro ist noch nicht freigeschaltet." }, 402);
 }
 
 async function handlePdfImportRun(request, env) {

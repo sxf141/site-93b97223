@@ -8,7 +8,7 @@
     {
       "id": "cancellation-of-paid-subscriptions",
       "title": "Cancellation Of Paid Subscriptions",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores card data. A paid subscription runs for the billing period you chose and renews until you cancel. You can cancel at any time in your payment provider's customer portal; cancellation takes effect at the end of the running billing period, and you keep access to paid features until then. No further charges are taken after cancellation."
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores card data. A paid subscription runs for the billing period you chose and renews until you cancel. You can cancel at any time in your payment provider's customer portal; cancellation takes effect immediately: your plan ends at once and you lose paid features at the end of the day you cancel. No further charges are taken after cancellation."
     },
     {
       "id": "refunds-within-the-first-14-days",
@@ -21,7 +21,7 @@
     {
       "id": "after-the-first-14-days",
       "title": "After The First 14 Days",
-      "body": "After 14 days there is no refund for time already used, because the tool and its paid allowance were available throughout the billing period. Cancelling stops all future charges at the end of the running period. If a payment was taken in error, or a paid feature was broken for a whole billing period, write to us: we check each case and refund what is fair.",
+      "body": "After 14 days there is no refund for time already used, because the tool and its paid allowance were available throughout the billing period. Cancelling takes effect immediately, so no further charge is taken. If a payment was taken in error, or a paid feature was broken for a whole billing period, write to us: we check each case and refund what is fair.",
       "anchorAliases": [
         "effect-on-the-billing-period-and-on-stored-archi",
         "effect-on-the-billing-period-and-on-stored-archive-features"
