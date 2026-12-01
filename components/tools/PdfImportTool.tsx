@@ -1,0 +1,411 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { UiStrings } from "@/lib/ui-strings";
+import { trackEvent } from "@/lib/analytics";
+
+const DRAFT_KEY = "erech-invoice-draft";
+const MAX_BYTES = 5 * 1024 * 1024;
+
+type Staged = Record<string, string>;
+
+function str(v: unknown): string {
+  if (typeof v === "string") return v;
+  if (typeof v === "number" && Number.isFinite(v)) return String(v);
+  return "";
+}
+
+function kb(size: number): string {
+  return `${Math.max(1, Math.round(size / 1024))} KB`;
+}
+
+function Fld({
+  label,
+  bt,
+  children,
+}: {
+  label: string;
+  bt?: string;
+  children: ReactNode;
+}) {
+  return (
+    <label className="fld">
+      <span className="fld-label-row">
+        <span className="fld-label">{label}</span>
+        {bt ? <span className="bt-note">{bt}</span> : null}
+      </span>
+      {children}
+    </label>
+  );
+}
+
+export function PdfImportTool({ t }: { t: UiStrings }) {
+  const [consent, setConsent] = useState(false);
+  const [consentErr, setConsentErr] = useState(false);
+  const [file, setFile] = useState<File | null>(null);
+  const [fileMeta, setFileMeta] = useState<{ name: string; size: number } | null>(null);
+  const [fileErr, setFileErr] = useState(false);
+  const [phase, setPhase] = useState<"idle" | "working" | "done" | "error">("idle");
+  const [stage, setStage] = useState<"upload" | "read" | "check">("upload");
+  const [errMsg, setErrMsg] = useState<string | null>(null);
+  const [actions, setActions] = useState<"none" | "retry" | "manual" | "both">("none");
+  const [staged, setStaged] = useState<Staged | null>(null);
+  const [usage, setUsage] = useState<{ used: number; limit: number } | null>(null);
+  const [drag, setDrag] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    fetch("/api/pdf-import/usage")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (
+          j &&
+          typeof j === "object" &&
+          typeof (j as Record<string, unknown>).used === "number" &&
+          typeof (j as Record<string, unknown>).limit === "number"
+        ) {
+          setUsage({
+            used: (j as Record<string, number>).used,
+            limit: (j as Record<string, number>).limit,
+          });
+        }
+      })
+      .catch(() => {
+        /* usage endpoint not reachable — no line shown */
+      });
+  }, []);
+
+  function onPick(f: File) {
+    setFile(f);
+    setFileMeta({ name: f.name, size: f.size });
+    setFileErr(false);
+  }
+
+  async function run() {
+    setFileErr(false);
+    setConsentErr(false);
+    setErrMsg(null);
+    setActions("none");
+    if (!consent && !file) {
+      setConsentErr(true);
+      setFileErr(true);
+      setErrMsg(t.piConsentRequired);
+      setPhase("error");
+      return;
+    }
+    if (!consent) {
+      setConsentErr(true);
+      setErrMsg(t.piConsentRequired);
+      setPhase("error");
+      return;
+    }
+    if (!file) {
+      setFileErr(true);
+      setErrMsg(t.piMissingFile);
+      setPhase("error");
+      return;
+    }
+    if (file.size > MAX_BYTES) {
+      setFileErr(true);
+      setErrMsg(t.piBadFile);
+      setPhase("error");
+      return;
+    }
+    setPhase("working");
+    setStage("upload");
+    trackEvent("tool_started", { tool: "pdf-import" });
+    const fd = new FormData();
+    fd.append("file", file);
+    let res: Response;
+    try {
+      res = await fetch("/api/pdf-import", {
+        method: "POST",
+        body: fd,
+        credentials: "same-origin",
+      });
+    } catch {
+      setPhase("error");
+      setErrMsg(t.piRequestFailed);
+      setActions("both");
+      return;
+    }
+    setStage("read");
+    if (res.status === 401 || res.status === 403) {
+      setPhase("error");
+      setErrMsg(t.piGatePro);
+      setActions("manual");
+      return;
+    }
+    if (res.status === 402) {
+      setPhase("error");
+      setErrMsg(t.piLimitReached);
+      setActions("manual");
+      return;
+    }
+    if (res.status === 503) {
+      setPhase("error");
+      setErrMsg(t.piKeyMissing);
+      setActions("manual");
+      return;
+    }
+    if (!res.ok) {
+      setPhase("error");
+      setErrMsg(t.piRequestFailed);
+      setActions("both");
+      return;
+    }
+    const j = (await res.json().catch(() => null)) as Record<string, unknown> | null;
+    const fields = j && typeof j.fields === "object" && j.fields !== null
+      ? (j.fields as Record<string, unknown>)
+      : null;
+    if (!fields) {
+      setPhase("error");
+      setErrMsg(t.piRequestFailed);
+      setActions("both");
+      return;
+    }
+    const vatRaw = str(fields.vatRate).replace(/[^\d]/g, "");
+    const next: Staged = {
+      invoiceNumber: str(fields.invoiceNumber),
+      invoiceDate: str(fields.invoiceDate),
+      sellerName: str(fields.sellerName),
+      sellerVatId: str(fields.sellerVatId),
+      buyerName: str(fields.buyerName),
+      leitwegId: str(fields.leitwegId),
+      description: str(fields.itemDescription),
+      quantity: str(fields.itemQuantity),
+      unitPrice: str(fields.itemUnitPrice),
+      vatRate: vatRaw === "19" || vatRaw === "7" || vatRaw === "0" ? vatRaw : "19",
+      klein: fields.kleinunternehmer === true ? "yes" : "no",
+    };
+    setStaged(next);
+    setStage("check");
+    setPhase("done");
+    if (
+      j &&
+      typeof j.used === "number" &&
+      typeof j.limit === "number"
+    ) {
+      setUsage({ used: j.used, limit: j.limit });
+    }
+    trackEvent("tool_completed", { tool: "pdf-import" });
+  }
+
+  function stageClass(key: "upload" | "read" | "check"): string {
+    if (phase === "done") return "stage done";
+    if (phase === "working" || phase === "error") {
+      const order = ["upload", "read", "check"];
+      const idx = order.indexOf(stage);
+      const own = order.indexOf(key);
+      if (own < idx) return "stage done";
+      if (own === idx) return phase === "error" ? "stage" : "stage current";
+      return "stage";
+    }
+    return "stage";
+  }
+
+  return (
+    <section
+      className="tool-card pdfimport-card"
+      data-tool="pdf-import"
+      data-capability="pdf-import"
+      data-operation="extract"
+      data-state={phase === "done" ? "done" : phase === "error" ? "error" : phase}
+      aria-label={t.piLabel}
+    >
+      <label
+        className={`dropzone ${drag ? "drag" : ""}`}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDrag(true);
+        }}
+        onDragLeave={() => setDrag(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDrag(false);
+          const f = e.dataTransfer.files[0];
+          if (f) onPick(f);
+        }}
+      >
+        <input
+          ref={inputRef}
+          type="file"
+          className="sr-only"
+          accept=".pdf,application/pdf"
+          data-tool-input="file"
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            if (f) onPick(f);
+            e.target.value = "";
+          }}
+        />
+        <span className="dz-title">{t.piDropTitle}</span>
+        <span className="dz-hint">{t.piDropHint}</span>
+        <span className="btn btn-outline btn-sm" aria-hidden="true">
+          {t.valChoose}
+        </span>
+        {fileMeta ? (
+          <span className="dz-file">
+            <span className="dz-name">{fileMeta.name}</span>
+            <span className="dz-meta">{kb(fileMeta.size)}</span>
+          </span>
+        ) : null}
+      </label>
+      <label className="chk-row">
+        <input
+          type="checkbox"
+          className="chk"
+          checked={consent}
+          onChange={(e) => {
+            setConsent(e.target.checked);
+            if (consentErr) setConsentErr(false);
+          }}
+          data-tool-input="consent"
+        />
+        <span className="chk-label">{t.piConsent}</span>
+      </label>
+      {consentErr ? <p className="fld-err">{t.piConsentRequired}</p> : null}
+      {fileErr ? <p className="fld-err">{t.piMissingFile}</p> : null}
+      <ol className="stage-strip" aria-hidden="false">
+        <li className={stageClass("upload")}>
+          <span className="stage-dot" aria-hidden="true" />
+          {t.piStageUpload}
+        </li>
+        <li className={stageClass("read")}>
+          <span className="stage-dot" aria-hidden="true" />
+          {t.piStageRead}
+        </li>
+        <li className={stageClass("check")}>
+          <span className="stage-dot" aria-hidden="true" />
+          {t.piStageCheck}
+        </li>
+      </ol>
+      {usage ? (
+        <p className="usage-line">
+          {t.piUsage}: {usage.used} / {usage.limit}
+        </p>
+      ) : null}
+      <div className="tool-actions">
+        <button
+          type="button"
+          className="btn btn-primary"
+          data-tool-primary
+          aria-disabled={!consent || !file || phase === "working" ? true : undefined}
+          onClick={() => void run()}
+        >
+          {phase === "working" ? t.workingLabel : t.piPrimary}
+        </button>
+      </div>
+      {phase === "error" && errMsg ? (
+        <div className="tool-output">
+          <div className="error-card" role="alert" data-tool-output>
+            <p>{errMsg}</p>
+            <div className="error-actions">
+              {actions === "retry" || actions === "both" ? (
+                <button type="button" className="btn btn-outline btn-sm" onClick={() => void run()}>
+                  {t.piRetry}
+                </button>
+              ) : null}
+              {actions === "manual" || actions === "both" ? (
+                <a className="quiet-link" href="/">
+                  {t.piToManual}
+                </a>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      ) : null}
+      {phase === "done" && staged ? (
+        <div className="tool-output">
+          <div className="result-in" data-tool-output>
+            <div className="result-head">
+              <h3 className="result-title">{t.piStagedTitle}</h3>
+            </div>
+            <p className="tool-hint">{t.piStagedHint}</p>
+            <div className="tool-grid">
+              <Fld label={t.fldInvoiceNumber} bt="BT-1">
+                <input
+                  className="field"
+                  data-tool-input="staged-invoice-number"
+                  value={staged.invoiceNumber}
+                  onChange={(e) => setStaged({ ...staged, invoiceNumber: e.target.value })}
+                />
+              </Fld>
+              <Fld label={t.fldInvoiceDate} bt="BT-2">
+                <input
+                  className="field"
+                  data-tool-input="staged-invoice-date"
+                  value={staged.invoiceDate}
+                  onChange={(e) => setStaged({ ...staged, invoiceDate: e.target.value })}
+                />
+              </Fld>
+              <Fld label={t.fldSellerName} bt="BT-27">
+                <input
+                  className="field"
+                  data-tool-input="staged-seller-name"
+                  value={staged.sellerName}
+                  onChange={(e) => setStaged({ ...staged, sellerName: e.target.value })}
+                />
+              </Fld>
+              <Fld label={t.fldSellerVatId} bt="BT-31">
+                <input
+                  className="field"
+                  data-tool-input="staged-seller-vat-id"
+                  value={staged.sellerVatId}
+                  onChange={(e) => setStaged({ ...staged, sellerVatId: e.target.value })}
+                />
+              </Fld>
+              <Fld label={t.fldBuyerName} bt="BT-44">
+                <input
+                  className="field"
+                  data-tool-input="staged-buyer-name"
+                  value={staged.buyerName}
+                  onChange={(e) => setStaged({ ...staged, buyerName: e.target.value })}
+                />
+              </Fld>
+              <Fld label={t.fldItemDescription} bt="BT-153">
+                <input
+                  className="field"
+                  data-tool-input="staged-item-description"
+                  value={staged.description}
+                  onChange={(e) => setStaged({ ...staged, description: e.target.value })}
+                />
+              </Fld>
+              <Fld label={t.fldItemQuantity} bt="BT-129">
+                <input
+                  className="field"
+                  data-tool-input="staged-item-quantity"
+                  value={staged.quantity}
+                  onChange={(e) => setStaged({ ...staged, quantity: e.target.value })}
+                />
+              </Fld>
+              <Fld label={t.fldItemUnitPrice} bt="BT-146">
+                <input
+                  className="field"
+                  data-tool-input="staged-item-unit-price"
+                  value={staged.unitPrice}
+                  onChange={(e) => setStaged({ ...staged, unitPrice: e.target.value })}
+                />
+              </Fld>
+            </div>
+            <div className="tool-actions">
+              <a
+                className="btn btn-primary"
+                href="/"
+                onClick={() => {
+                  try {
+                    window.localStorage.setItem(DRAFT_KEY, JSON.stringify(staged));
+                  } catch {
+                    /* storage unavailable — navigation still works */
+                  }
+                }}
+              >
+                {t.piThenGenerate}
+              </a>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </section>
+  );
+}

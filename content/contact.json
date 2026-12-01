@@ -1,0 +1,47 @@
+{
+  "title": "Kontakt – E Rechnung Erstellen",
+  "description": "Schreiben Sie uns über das Formular: ein falsches Ergebnis, ein fehlendes Detail oder eine Frage zu Pro. Wir antworten in der Regel innerhalb weniger Werktage.",
+  "h1": "Kontakt",
+  "heroText": "Schreiben Sie uns über das Formular auf dieser Seite. Wir lesen jede Nachricht und antworten in der Regel innerhalb weniger Werktage. Je konkreter Ihre Angabe, desto schneller können wir helfen.",
+  "ctas": [
+    {
+      "label": "Nachricht über das Formular senden",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "topics",
+      "title": "Worüber Sie uns schreiben",
+      "body": "Für jede Art von Nachricht hilft eine kleine Angabe zusätzlich, damit wir direkt prüfen können.",
+      "items": [
+        {
+          "title": "Falsches oder unerwartetes Ergebnis",
+          "body": "Nennen Sie die eingegebenen Daten, also Verkäufer, Käufer und Positionen, und das Ergebnis, das Sie erwartet hatten. Dann können wir den Fall nachvollziehen."
+        },
+        {
+          "title": "Fehlende Funktion",
+          "body": "Beschreiben Sie kurz, was Sie erreichen wollten und an welcher Stelle es hakte. Ein konkreter Wunsch hilft mehr als eine allgemeine Anmerkung."
+        },
+        {
+          "title": "Frage zu Pro, Zahlung oder Kündigung",
+          "body": "Nennen Sie den gebuchten Plan und bei Zahlungsfragen das Kaufdatum. Bitte senden Sie keine Kreditkartendaten; diese sehen wir ohnehin nie."
+        },
+        {
+          "title": "Datenschutz und Löschung",
+          "body": "Fragen zu Ihren Daten und Bitten um Löschung beantwortet die [Datenschutzerklärung](/privacy/) im Detail, und wir setzen Löschungen über das Formular um."
+        }
+      ]
+    },
+    {
+      "id": "not-helped",
+      "title": "Womit wir nicht helfen können",
+      "body": "Wir sind ein unabhängiger Werkzeugdienst, keine Steuerkanzlei. Fragen zu Ihrem Steuerstatus, etwa zur Kleinunternehmerregelung, beantwortet Ihr Steuerberater. Für die richtigen Pflichtangaben auf Ihren Rechnungen wenden Sie sich an Ihre beratende Stelle; wir prüfen die technische Form, nicht die steuerliche Richtigkeit."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

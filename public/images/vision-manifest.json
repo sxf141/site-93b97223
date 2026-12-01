@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-29T03:22:55.269Z",
+  "assets": {
+    "/images/home-desk-invoice.png": {
+      "path": "/images/home-desk-invoice.png",
+      "width": 1733,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Close-up of a hand with a pen filling out a printed invoice form on a clipboard, blurred background with furniture.",
+      "subjectTags": [
+        "hands",
+        "invoice",
+        "form",
+        "clipboard",
+        "paperwork",
+        "writing"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T03:22:55.269Z",
+      "sourceEtag": "6605a9bb7f56ed74601c2d2a325c30f6"
+    },
+    "/images/home-form-handwriting.png": {
+      "path": "/images/home-form-handwriting.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Close-up of a hand with a pen filling out a printed counseling form on a clipboard, with a sticky note and blurred background.",
+      "subjectTags": [
+        "hand",
+        "form",
+        "clipboard",
+        "writing",
+        "paperwork"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T03:22:55.269Z",
+      "sourceEtag": "6e930cd1637f45dedf5fb5ea1137444e"
+    },
+    "/images/home-how-paperwork.png": {
+      "path": "/images/home-how-paperwork.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "White desk with scattered printed invoices and receipts, orange receipts in a binder clip, pencil, pen, smartphone and blue notebook.",
+      "subjectTags": [
+        "desk",
+        "invoices",
+        "receipts",
+        "paperwork",
+        "office",
+        "stationery"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 84,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T03:22:55.269Z",
+      "sourceEtag": "9a0329503eecba5ddbbda69d0d871283"
+    },
+    "/images/home-limitations-archive.png": {
+      "path": "/images/home-limitations-archive.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Row of blue binders with CASSA labels, handwritten month names and barcodes stored on a dark shelf.",
+      "subjectTags": [
+        "binders",
+        "archive",
+        "shelf",
+        "records",
+        "organization"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T03:22:55.269Z",
+      "sourceEtag": "5d45ea56eab086e75be5a77a78be938d"
+    },
+    "/images/pruefen-report-desk.png": {
+      "path": "/images/pruefen-report-desk.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Person am hölzernen Schreibtisch neben ausgedruckten Dokumenten mit Text, zwei Stiften, einem Laptop und einer Tasse; die Hand ruht auf dem Tisch.",
+      "subjectTags": [
+        "schreibtisch",
+        "dokumente",
+        "laptop",
+        "stifte",
+        "person",
+        "büro"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T03:22:55.269Z",
+      "sourceEtag": "385c4cc5d8c5fbff89e73c0e4a270a6d"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-29T03:22:55.269Z"
+  }
+}

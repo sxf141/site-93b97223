@@ -1,0 +1,169 @@
+{
+  "title": "E-rechnung erstellen – E Rechnung Erstellen, kostenlos ohne Anmeldung",
+  "description": "E-Rechnung erstellen: XRechnung und ZUGFeRD direkt im Browser erzeugen, kostenlos und ohne Anmeldung. Ihre Rechnungsdaten verlassen Ihr Gerät nicht.",
+  "h1": "E-Rechnung erstellen – kostenlos, ohne Anmeldung",
+  "heroText": "Sie brauchen jetzt eine elektronische Rechnung, die der Kunde annimmt: Dieses Tool erzeugt eine E-Rechnung nach EN 16931 als XRechnung oder ZUGFeRD PDF, direkt im Browser. Keine Anmeldung, kein Limit, keine Kosten – und Ihre Rechnungsdaten verlassen Ihr Gerät nicht.",
+  "ctas": [
+    {
+      "label": "E-Rechnung jetzt erstellen",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Vorhandene Datei prüfen",
+      "href": "/e-rechnung-pruefen/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Rechnungsformular",
+      "body": "Füllen Sie das Formular aus und laden Sie die fertige Datei herunter. Der erste Schritt ist das Formular: Verkäufer, Käufer, Rechnungspositionen und Zahlungsinformationen werden auf die festen Feldnummern (BT) des Standards EN 16931 abgebildet.",
+      "items": [
+        {
+          "title": "Zwei Dateien, ein Durchlauf",
+          "body": "Sie erhalten eine XRechnung als XML (in UBL und in CII) und eine ZUGFeRD-Rechnung als PDF/A-3 mit eingebettetem XML. Jede Datei wird direkt zum Download erzeugt."
+        },
+        {
+          "title": "Firmenprofil auf Ihrem Gerät",
+          "body": "Speichern Sie Ihre Firmendaten einmal lokal im Browser. Das Formular ist beim nächsten Mal schon ausgefüllt – die Daten liegen auf Ihrem Gerät, nicht auf einem Server."
+        },
+        {
+          "title": "Ohne Anmeldung",
+          "body": "Kein Konto, keine E-Mail-Adresse, kein Kostenhinweis vor dem ersten Download. Das Formular arbeitet ab dem ersten Bildschirm."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "So geht es",
+      "body": "Vier Schritte von der leeren Seite bis zur fertigen Datei, ohne einen Server zu berühren.",
+      "steps": [
+        {
+          "title": "Firmendaten ausfüllen",
+          "body": "Name, Adresse, Steuernummer oder Umsatzsteuer-ID und Bankverbindung des Verkäufers eintragen. Speichern Sie das Profil, um es beim nächsten Mal wiederzuverwenden."
+        },
+        {
+          "title": "Käufer und Positionen erfassen",
+          "body": "Rechnungsnummer, Datum, Käuferdaten und die einzelnen Rechnungspositionen eintragen. Die Pflichtangaben des Standards sind als Felder vorgegeben."
+        },
+        {
+          "title": "Dateien erzeugen",
+          "body": "Das Tool prüft die Rechenwege und erzeugt die XRechnung als XML und die ZUGFeRD-Rechnung als PDF/A-3."
+        },
+        {
+          "title": "Herunterladen und senden",
+          "body": "Beide Dateien direkt herunterladen und an den Kunden senden. Nichts wird auf einem Server gespeichert."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "Was dieses Tool nicht tut",
+      "body": "Das Tool ist auf das Erzeugen einer einzelnen E-Rechnung ausgelegt. Diese drei Punkte bewusst ausgespart:",
+      "items": [
+        {
+          "title": "Kein Peppol-Versand",
+          "body": "Die Dateien werden zum Download erzeugt. Den Versand über ein Netzwerk wie Peppol übernimmt dieses Tool nicht."
+        },
+        {
+          "title": "Keine Archivierung",
+          "body": "Es gibt kein Server-Konto und kein Dokumentenarchiv. Verwahren Sie die heruntergeladenen Dateien selbst, so wie es Ihre Buchhaltung verlangt."
+        },
+        {
+          "title": "Kein PDF-Import im Gratisbereich",
+          "body": "Aus einer vorhandenen PDF-Rechnung eine E-Rechnung zu machen, gehört zur Pro-Version. [Mehr zum PDF-Import](/e-rechnung-aus-pdf/)."
+        },
+        {
+          "title": "Keine Buchhaltung",
+          "body": "Das Tool schreibt keine Rechnungen weg, mahnt nicht und führt keine Bücher. [Was die Pro-Version kostet](/pricing/) und was die Gratisversion dafür bleibt, steht auf der Preisseite."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Ab wann müssen B2B-E-Rechnungen in Deutschland erstellt werden?",
+      "answer": "Seit dem 1. Januar 2025 muss jedes Unternehmen E-Rechnungen empfangen können. Die Ausstellungspflicht kommt stufenweise: ab 2027 für Unternehmen ab 800.000 Euro Vorjahresumsatz, ab 2028 für alle übrigen B2B-Unternehmen. Details zur [elektronischen Rechnung](https://de.wikipedia.org/wiki/Elektronische_Rechnung) sind dort zusammengestellt. Wer jetzt schon elektronisch stellen will, kann es sofort mit diesem Tool tun."
+    },
+    {
+      "question": "Was ist der Unterschied zwischen XRechnung und ZUGFeRD?",
+      "answer": "Beide sind deutsche E-Rechnungsformate nach EN 16931. Die XRechnung ist eine reine XML-Datei für den Datenverkehr, etwa an Behörden. ZUGFeRD ist ein PDF/A-3, das dieselben Daten als XML eingebettet trägt – der Mensch liest das PDF, das System liest das XML. Für öffentliche Auftraggeber in Deutschland ist die XRechnung üblich, im privaten B2B oft ZUGFeRD. Dieses Tool erzeugt beide."
+    },
+    {
+      "question": "Welche Pflichtangaben muss eine elektronische Rechnung enthalten?",
+      "answer": "Zu den Pflichtangaben gehören Rechnungsnummer, Rechnungsdatum, Name und Adresse von Verkäufer und Käufer, Umsatzsteuer-Identifiknummer oder Steuernummer, Rechnungspositionen mit Menge und Preis, der Steuersatz und -betrag sowie der zu zahlende Gesamtbetrag. Das Formular fragt genau diese Felder ab und bildet sie auf die Standards ab."
+    },
+    {
+      "question": "Werden meine Rechnungsdaten auf einem Server gespeichert?",
+      "answer": "Nein. Beim Erzeugen läuft alles auf Ihrem Gerät: Die Rechnungsdaten werden im Browser verarbeitet, die Dateien dort erzeugt und Ihr Firmenprofil lokal gespeichert. Kein Formularfeld wird an einen Server gesendet. Nur die Pro-Version lässt ein Dokument zu – den PDF-Import –, und das nur nach Ihrer ausdrücklichen Zustimmung."
+    },
+    {
+      "question": "Mein Kunde lehnt die Datei ab – was jetzt?",
+      "answer": "Prüfen Sie die Datei zuerst mit dem [Online-Validator](/e-rechnung-pruefen/). Er zeigt jede abgelehnte Regel mit ihrer Nummer und einem lesbaren Grund, damit Sie das Formular gezielt korrigieren können."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "E Rechnung Erstellen",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Erzeugt E-Rechnungen nach EN 16931 als XRechnung (XML) und ZUGFeRD (PDF/A-3) direkt im Browser, kostenlos und ohne Anmeldung.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Ab wann müssen B2B-E-Rechnungen in Deutschland erstellt werden?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Seit dem 1. Januar 2025 muss jedes Unternehmen E-Rechnungen empfangen können; die Ausstellungspflicht kommt 2027 und 2028 stufenweise nach Umsatz."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Was ist der Unterschied zwischen XRechnung und ZUGFeRD?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "XRechnung ist eine reine XML-Datei, ZUGFeRD ein PDF/A-3 mit eingebettetem XML. Beide folgen EN 16931, und dieses Tool erzeugt beide."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Welche Pflichtangaben muss eine elektronische Rechnung enthalten?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Rechnungsnummer, Datum, Verkäufer- und Käuferdaten, Steuernummer oder USt-IdNr., Positionen mit Menge und Preis, Steuersatz, Steuerbetrag und Gesamtbetrag."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Werden meine Rechnungsdaten auf einem Server gespeichert?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nein, das Erzeugen läuft vollständig im Browser, das Firmenprofil wird lokal gespeichert."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Mein Kunde lehnt die Datei ab – was jetzt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Prüfen Sie die Datei mit dem Online-Validator; er zeigt jede abgelehnte Regel mit Nummer und Grund, damit Sie gezielt korrigieren können."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

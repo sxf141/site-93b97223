@@ -1,0 +1,28 @@
+{
+  "title": "Datenschutzerklärung – E Rechnung Erstellen",
+  "description": "Welche Daten diese Seite verarbeitet: Free läuft vollständig in Ihrem Browser, nur der PDF-Import von Pro übermittelt Inhalte an unseren Server.",
+  "h1": "Datenschutzerklärung",
+  "heroText": "Diese Seite hält Datenspeicherung so klein wie möglich. Die kostenlose E-Rechnungserstellung läuft vollständig in Ihrem Browser, und Ihr gespeichertes Verkäuferprofil bleibt auf Ihrem Gerät.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "browser",
+      "title": "Was auf Ihrem Gerät bleibt",
+      "body": "Beim Erstellen einer E-Rechnung verlässt keine Ihrer Rechnungsdaten Ihr Gerät: Formulardaten werden im Browser verarbeitet, die Datei direkt erzeugt und heruntergeladen. Ihr gespeichertes Verkäuferprofil liegt im lokalen Speicher Ihres Browsers und lässt sich dort jederzeit löschen."
+    },
+    {
+      "id": "cloud",
+      "title": "Was bei einer Cloud-Konvertierung übertragen wird",
+      "body": "Der PDF-Import von Pro ist der einzige Schritt, der Daten an unseren Server sendet: die Inhalte der hochgeladenen PDF werden zur Felderkennung verarbeitet, und Sie geben den Upload vorher ausdrücklich frei. Die erzeugte E-Rechnung selbst entsteht wieder in Ihrem Browser. Auf dem Server bleiben Dateien nur so lange, wie die Verarbeitung technisch nötig macht."
+    },
+    {
+      "id": "server-logs",
+      "title": "Serverprotokolle, Zahlung und Kontakt",
+      "body": "Unser Hosting protokolliert technische Zugriffsdaten wie IP-Adresse, Zeitpunkt und aufgerufene Seite, für den Betrieb und zur Sicherheit. Zahlungen laufen über unseren Zahlungsanbieter Stripe; von Stripe erhalten wir die für Rechnung und Kündigung nötigen Daten, keine Kreditkartendaten. Nachrichten über das Kontaktformular verwenden wir allein zur Beantwortung. Widerspruch und Löschung beantragen Sie über das [Kontaktformular](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

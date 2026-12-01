@@ -1,0 +1,46 @@
+{
+  "title": "Refund Policy — E Rechnung Erstellen",
+  "description": "Refund Policy for E Rechnung Erstellen: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for E Rechnung Erstellen. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancellation-of-paid-subscriptions",
+      "title": "Cancellation Of Paid Subscriptions",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores card data. A paid subscription runs for the billing period you chose and renews until you cancel. You can cancel at any time in your payment provider's customer portal; cancellation takes effect at the end of the running billing period, and you keep access to paid features until then. No further charges are taken after cancellation."
+    },
+    {
+      "id": "refunds-within-the-first-14-days",
+      "title": "Refunds Within The First 14 Days",
+      "body": "If you have paid for Pro and the paid allowance does not work for you, write to us within 14 days of the payment and we refund the full amount. No reason is required. The refund goes back through the payment provider to the payment method used, usually within a few business days.",
+      "anchorAliases": [
+        "refund-conditions-and-deadlines"
+      ]
+    },
+    {
+      "id": "after-the-first-14-days",
+      "title": "After The First 14 Days",
+      "body": "After 14 days there is no refund for time already used, because the tool and its paid allowance were available throughout the billing period. Cancelling stops all future charges at the end of the running period. If a payment was taken in error, or a paid feature was broken for a whole billing period, write to us: we check each case and refund what is fair.",
+      "anchorAliases": [
+        "effect-on-the-billing-period-and-on-stored-archi",
+        "effect-on-the-billing-period-and-on-stored-archive-features"
+      ]
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "E Rechnung Erstellen is an independent tool service and is not affiliated with sevDesk, Lexware Office, PDF24, xrechnung-erstellen.com or any other invoicing or tax-software provider. Product and company names on this site belong to their owners and are used only for identification."
+    },
+    {
+      "id": "how-to-reach-us",
+      "title": "How To Reach Us",
+      "body": "Refund requests go to the contact address on the contact page and to the address in the Impressum. Include the email address used for the payment and the date of the charge so the payment can be matched. You get a reply within two business days, before any refund is processed or declined."
+    }
+  ],
+  "faq": [],
+  "schema": {
+    "name": "Refund Policy",
+    "dateModified": "2026-11-29"
+  }
+}

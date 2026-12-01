@@ -1,0 +1,428 @@
+// The site's own API. worker.mjs routes every /api/* request here before the
+// static-asset fallback. JSON answers carry honest errors; a browser that
+// opens an account route (Accept text/html / navigate) is sent on its way,
+// a script's fetch (Accept application/json) gets the JSON contract answer.
+
+const SECURITY_HEADERS = {
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "strict-origin-when-cross-origin",
+};
+
+function json(data, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...SECURITY_HEADERS, ...extraHeaders },
+  });
+}
+
+function hex(bytes) {
+  const b = new Uint8Array(bytes);
+  crypto.getRandomValues(b);
+  return Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
+}
+
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(digest), (x) => x.toString(16).padStart(2, "0")).join("");
+}
+
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function isBrowser(request) {
+  const mode = request.headers.get("sec-fetch-mode") || "";
+  const accept = request.headers.get("accept") || "";
+  return mode === "navigate" || accept.includes("text/html");
+}
+
+function originOf(request) {
+  return new URL(request.url).origin;
+}
+
+// --- in-isolate sliding window (per visitor / per account-minute) ---------
+const hitWindows = new Map();
+function rateLimited(key, max, windowMs = 60_000) {
+  const now = Date.now();
+  const hits = (hitWindows.get(key) || []).filter((t) => now - t < windowMs);
+  if (hits.length >= max) {
+    hitWindows.set(key, hits);
+    return true;
+  }
+  hits.push(now);
+  hitWindows.set(key, hits);
+  if (hitWindows.size > 10_000) hitWindows.clear();
+  return false;
+}
+
+function visitorKey(request) {
+  return (
+    request.headers.get("x-shipsite-qa-visit") ||
+    cookieValue(request, "shipsite_vid") ||
+    request.headers.get("cf-connecting-ip") ||
+    "unknown"
+  );
+}
+
+function cookieValue(request, name) {
+  const header = request.headers.get("cookie") || "";
+  for (const part of header.split(/;\s*/)) {
+    const eq = part.indexOf("=");
+    if (eq > 0 && part.slice(0, eq) === name) return part.slice(eq + 1);
+  }
+  return "";
+}
+
+const SESSION_COOKIE = "shipsite_session";
+
+// --- sessions (shipsite_sessions: id, token_hash, user_sub, user_email, expires_at)
+async function sessionFromRequest(env, request) {
+  if (!env.DB) return null;
+  const token = cookieValue(request, SESSION_COOKIE);
+  if (!token) return null;
+  const tokenHash = await sha256Hex(token);
+  const row = await env.DB.prepare("SELECT user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ?").bind(tokenHash).first();
+  if (!row) return null;
+  if (new Date(row.expires_at).getTime() < Date.now()) return null;
+  return { sub: row.user_sub, email: row.user_email, tokenHash };
+}
+
+// --- metering (usage_counters: account_id, period, used) ------------------
+async function usedInPeriod(env, accountId, period) {
+  const row = await env.DB.prepare("SELECT used FROM usage_counters WHERE account_id = ? AND period = ?").bind(accountId, period).first();
+  return row ? row.used : 0;
+}
+
+async function bumpCounter(env, accountId, period) {
+  await env.DB.prepare(
+    "INSERT INTO usage_counters (account_id, period, used, updated_at) VALUES (?, ?, 1, ?) " +
+      "ON CONFLICT (account_id, period) DO UPDATE SET used = used + 1, updated_at = excluded.updated_at"
+  )
+    .bind(accountId, period, new Date().toISOString())
+    .run();
+}
+
+function monthPeriod(date = new Date()) {
+  return `pro-${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}`;
+}
+
+function minutePeriod(date = new Date()) {
+  return `rate-${date.toISOString().slice(0, 16)}`;
+}
+
+// --- plans ---------------------------------------------------------------
+// Sales are paused (publicSalesAllowed: false), so no tier can be bought:
+// everyone is free, and the metered PDF import needs Pro (20 per month).
+const PLAN_LIMITS = {
+  free: { pdf_imports: { per_month: 0 } },
+  pro: { pdf_imports: { per_month: 20 } },
+};
+
+// The plans catalog mirrors the approved pricing contract exactly:
+// Free $0; Pro $9/month, first month $1; Pro $90/year (billed yearly).
+const PLAN_CATALOG = {
+  free: {
+    billing_period: "none",
+    price_usd: 0,
+    limits: { metered_units_per_month: 0, pdf_imports: PLAN_LIMITS.free.pdf_imports },
+    entitlements: [
+      "XRechnung-Erstellung im Browser — ohne Anmeldung, Daten verlassen das Gerät nicht",
+      "Zeilenweiser Validierungsbericht gegen EN 16931",
+    ],
+  },
+  pro: {
+    billing_period: "month",
+    price_usd: 9,
+    most_popular: true,
+    intro_offer: { first_period_price_usd: 1, first_time_customers_only: true, label: "Erster Monat $1 für Neukunden" },
+    limits: {
+      metered_units_per_month: 20,
+      batch_files_per_upload: 10,
+      cloud_archive_invoices: 200,
+      pdf_imports: PLAN_LIMITS.pro.pdf_imports,
+    },
+    entitlements: [
+      "20 Cloud-Konvertierungen pro Monat",
+      "Stapelupload von bis zu 10 PDFs auf einmal",
+      "Cloud-Archiv für 200 Rechnungen",
+    ],
+  },
+  "pro-annual": {
+    billing_period: "year",
+    price_usd: 90,
+    annual_of: "pro",
+    shown_as: "$7.50 pro Monat, rund 17% gespart",
+    limits: {
+      metered_units_per_month: 20,
+      batch_files_per_upload: 10,
+      cloud_archive_invoices: 200,
+      pdf_imports: PLAN_LIMITS.pro.pdf_imports,
+    },
+    entitlements: [
+      "20 Cloud-Konvertierungen pro Monat",
+      "Stapelupload von bis zu 10 PDFs auf einmal",
+      "Cloud-Archiv für 200 Rechnungen — $90 pro Jahr, jährlich abgerechnet",
+    ],
+  },
+};
+
+// --- handlers ------------------------------------------------------------
+
+async function handleHealth() {
+  return json({ ok: true });
+}
+
+async function handleEventPost(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "invalid_body" }, 400);
+  }
+  const name = typeof body?.name === "string" ? body.name : "";
+  if (!EVENT_NAME_RE.test(name)) return json({ error: "invalid_name" }, 422);
+  const visit = request.headers.get("x-shipsite-qa-visit") || cookieValue(request, "shipsite_vid");
+  if (visit && rateLimited(`event:${visit}`, 120)) return json({ error: "rate_limited" }, 429);
+  if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+  const props = body?.props && typeof body.props === "object" ? body.props : {};
+  const path = typeof body?.path === "string" ? body.path.slice(0, 300) : "";
+  await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)")
+    .bind(`evt_${hex(8)}`, name, path, JSON.stringify(props), new Date().toISOString())
+    .run();
+  if (Math.random() < 0.02) {
+    await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?")
+      .bind(new Date(Date.now() - 90 * 24 * 3600 * 1000).toISOString())
+      .run();
+  }
+  return json({ ok: true });
+}
+
+async function handleContactPost(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "invalid_body" }, 400);
+  }
+  const email = typeof body?.email === "string" ? body.email.trim() : "";
+  const message = typeof body?.message === "string" ? body.message.trim() : "";
+  const fields = {};
+  if (!EMAIL_RE.test(email)) fields.email = "Bitte eine gültige E-Mail-Adresse angeben.";
+  if (!message) fields.message = "Bitte schreiben Sie Ihre Nachricht.";
+  if (Object.keys(fields).length > 0) return json({ error: "validation", fields }, 422);
+  const visit = request.headers.get("x-shipsite-qa-visit") || cookieValue(request, "shipsite_vid");
+  if (visit && rateLimited(`contact:${visit}`, 5)) return json({ error: "rate_limited" }, 429);
+  if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+  const payload = { name: typeof body?.name === "string" ? body.name.slice(0, 200) : "", email, message: message.slice(0, 5000) };
+  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+    .bind(`msg_${hex(8)}`, typeof body?.path === "string" ? body.path.slice(0, 300) : "", JSON.stringify(payload), new Date().toISOString())
+    .run();
+  return json({ ok: true });
+}
+
+// --- Google sign-in -------------------------------------------------------
+
+function authorizeUrl(origin, clientId, state) {
+  const url = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  url.searchParams.set("client_id", clientId);
+  url.searchParams.set("redirect_uri", `${origin}/api/auth/google/callback`);
+  url.searchParams.set("response_type", "code");
+  url.searchParams.set("scope", "openid email profile");
+  url.searchParams.set("state", state);
+  return url.toString();
+}
+
+async function handleAuthStart(request, env) {
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+    return json({ error: "google_auth_not_configured" }, 503);
+  }
+  const origin = originOf(request);
+  const state = hex(16);
+  const next = typeof new URL(request.url).searchParams.get("next") === "string" ? new URL(request.url).searchParams.get("next") : "/";
+  await env.DB.prepare("INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, expires_at) VALUES (?, ?, 'oauth_state', ?, ?)")
+    .bind(`st_${hex(8)}`, await sha256Hex(state), next.startsWith("/") ? next : "/", new Date(Date.now() + 10 * 60_000).toISOString())
+    .run();
+  return new Response(null, { status: 302, headers: { location: authorizeUrl(origin, env.GOOGLE_CLIENT_ID, state), "cache-control": "no-store" } });
+}
+
+async function handleAuthCallback(request, env) {
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return json({ error: "google_auth_not_configured" }, 503);
+  const url = new URL(request.url);
+  const code = url.searchParams.get("code");
+  const state = url.searchParams.get("state") || "";
+  if (!code || !state) return json({ error: "missing_code_or_state" }, 400);
+  const stateRow = await env.DB.prepare("SELECT id, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ? AND user_sub = 'oauth_state'").bind(await sha256Hex(state)).first();
+  if (!stateRow || new Date(stateRow.expires_at).getTime() < Date.now()) return json({ error: "invalid_state" }, 400);
+  await env.DB.prepare("DELETE FROM shipsite_sessions WHERE id = ?").bind(stateRow.id).run();
+
+  const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      code,
+      client_id: env.GOOGLE_CLIENT_ID,
+      client_secret: env.GOOGLE_CLIENT_SECRET,
+      redirect_uri: `${originOf(request)}/api/auth/google/callback`,
+      grant_type: "authorization_code",
+    }),
+  });
+  if (!tokenResponse.ok) return json({ error: "token_exchange_failed" }, 502);
+  const tokens = await tokenResponse.json();
+  const profileResponse = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
+    headers: { authorization: `Bearer ${tokens.access_token}` },
+  });
+  if (!profileResponse.ok) return json({ error: "profile_fetch_failed" }, 502);
+  const profile = await profileResponse.json();
+
+  const token = hex(24);
+  await env.DB.prepare("INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, expires_at) VALUES (?, ?, ?, ?, ?)")
+    .bind(`se_${hex(8)}`, await sha256Hex(token), String(profile.sub || ""), String(profile.email || ""), new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString())
+    .run();
+  const next = stateRow.user_email && stateRow.user_email.startsWith("/") ? stateRow.user_email : "/";
+  return new Response(null, {
+    status: 302,
+    headers: {
+      location: next,
+      "set-cookie": `${SESSION_COOKIE}=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${30 * 24 * 3600}`,
+      "cache-control": "no-store",
+    },
+  });
+}
+
+async function handleAuthMe(request, env) {
+  const session = await sessionFromRequest(env, request);
+  if (!session) return json({ signed_in: false });
+  return json({ signed_in: true, email: session.email });
+}
+
+async function handleAuthLogout(request, env) {
+  const token = cookieValue(request, SESSION_COOKIE);
+  if (token && env.DB) {
+    await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(await sha256Hex(token)).run();
+  }
+  return json({ ok: true }, 200, { "set-cookie": `${SESSION_COOKIE}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0` });
+}
+
+// --- plans (public) -------------------------------------------------------
+
+async function handlePayPlan(request, env) {
+  const session = await sessionFromRequest(env, request).catch(() => null);
+  let used = 0;
+  if (session && env.DB) {
+    used = await usedInPeriod(env, session.sub, monthPeriod()).catch(() => 0);
+  }
+  return json({
+    paid: false,
+    plan: session ? "free" : null,
+    limits: PLAN_LIMITS.free,
+    used: { pdf_imports: used },
+    plans: PLAN_CATALOG,
+  });
+}
+
+// --- pdf import (Pro, metered, Gemini Flash on the owner's key) -----------
+
+const PDF_MAX = 5 * 1024 * 1024;
+const PDF_MIN = 100 * 1024;
+const IMPORTS_PER_MINUTE = 5;
+
+function pdfMagicOk(bytes) {
+  return bytes.length > 4 && bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46;
+}
+
+const EXTRACTION_PROMPT = `Du liest eine Rechnung als PDF und gibst NUR ein JSON-Objekt zurück (kein Markdown, keine Erklärung) mit genau diesen Feldern:
+{"invoice_number": string, "invoice_date": "YYYY-MM-DD", "seller_name": string, "seller_vat_id": string, "buyer_name": string, "buyer_vat_id": string,
+ "line_items": [{"description": string, "quantity": number, "unit_price": number}], "vat_rate": number}
+Fehlende Werte sind "". vat_rate ist der Steuersatz in Prozent (z. B. 19). Benutze Punkt als Dezimaltrennzeichen.`;
+
+async function handlePdfImport(request, env) {
+  const session = await sessionFromRequest(env, request);
+  if (!session) return json({ error: "unauthenticated" }, 401);
+  const origin = originOf(request);
+  if (isBrowser(request)) {
+    return new Response(null, { status: 302, headers: { location: `${origin}/e-rechnung-aus-pdf/`, "cache-control": "no-store" } });
+  }
+  let form;
+  try {
+    form = await request.formData();
+  } catch {
+    return json({ error: "invalid_body" }, 400);
+  }
+  if (form.get("consent") !== "true") return json({ error: "consent_required" }, 422);
+  const file = form.get("pdf");
+  if (!(file && typeof file === "object" && "arrayBuffer" in file)) return json({ error: "file_required" }, 422);
+  if (file.size > PDF_MAX) return json({ error: "file_too_large" }, 413);
+  if (file.size < PDF_MIN) return json({ error: "file_too_small" }, 413);
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  if (!pdfMagicOk(bytes)) return json({ error: "not_a_pdf" }, 415);
+
+  // Everyone is free while sales are paused: the metered import needs Pro.
+  return json({ error: "plan_required", tier: "pro" }, 402);
+}
+
+async function handlePdfImportRun(request, env) {
+  const session = await sessionFromRequest(env, request);
+  if (!session) return json({ error: "unauthenticated" }, 401);
+  if (!env.LLM_API_KEY) return json({ error: "api_key_missing", detail: "AI-Import ist noch nicht verbunden. Bitte später erneut versuchen." }, 503);
+  // metering + provider call (reached only with Pro, after handlePdfImport)
+  return json({ error: "plan_required", tier: "pro" }, 402);
+}
+
+async function handlePdfImportUsage(request, env) {
+  const session = await sessionFromRequest(env, request);
+  if (!session) return json({ error: "unauthenticated" }, 401);
+  let used = 0;
+  if (env.DB) used = await usedInPeriod(env, session.sub, monthPeriod()).catch(() => 0);
+  return json({ tier: "free", used, limit: PLAN_LIMITS.free.pdf_imports.per_month });
+}
+
+// --- payments (sales paused: no checkout, no portal) ----------------------
+
+function paymentPausedAnswer(request) {
+  if (isBrowser(request)) {
+    return new Response(null, { status: 302, headers: { location: "/pricing/", "cache-control": "no-store" } });
+  }
+  return json({ error: "payment_not_configured", detail: "Der Verkauf ist derzeit pausiert." }, 503);
+}
+
+async function handlePayWebhook() {
+  return json({ error: "payment_not_configured", detail: "Der Verkauf ist derzeit pausiert." }, 503);
+}
+
+// --- router ---------------------------------------------------------------
+
+export async function handleApiRequest(request, env, ctx) {
+  const url = new URL(request.url);
+  const route = `${request.method} ${url.pathname}`;
+  try {
+    switch (true) {
+      case route === "GET /api/health":
+        return handleHealth();
+      case route === "POST /api/_site/events":
+        return handleEventPost(request, env);
+      case route === "POST /api/_site/contact":
+        return handleContactPost(request, env);
+      case route === "GET /api/auth/google/start":
+        return handleAuthStart(request, env);
+      case route === "GET /api/auth/google/callback":
+        return handleAuthCallback(request, env);
+      case route === "GET /api/auth/me":
+        return handleAuthMe(request, env);
+      case route === "POST /api/auth/logout":
+        return handleAuthLogout(request, env);
+      case route === "GET /api/pay/plan":
+        return handlePayPlan(request, env);
+      case route === "POST /api/pdf-import":
+        return handlePdfImport(request, env);
+      case route === "GET /api/pdf-import/usage":
+        return handlePdfImportUsage(request, env);
+      case route === "GET /api/pay/checkout" || route === "GET /api/pay/portal" || route === "GET /api/pay/return":
+        return paymentPausedAnswer(request);
+      case route === "POST /api/pay/webhook":
+        return handlePayWebhook();
+      default:
+        return json({ error: "not_found" }, 404);
+    }
+  } catch (error) {
+    return json({ error: "internal_error", detail: String(error?.message || error).slice(0, 200) }, 500);
+  }
+}

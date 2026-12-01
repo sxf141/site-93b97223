@@ -1,0 +1,17 @@
+{
+  "available": [
+    "/images/home-desk-invoice.png",
+    "/images/home-form-handwriting.png",
+    "/images/home-how-paperwork.png",
+    "/images/home-limitations-archive.png",
+    "/images/pruefen-report-desk.png",
+    "/images/vision-manifest.json",
+    "/images/entities/cmp-price.svg",
+    "/images/entities/cmp-browser.svg",
+    "/images/entities/cmp-validate.svg",
+    "/images/entities/cmp-profile.svg",
+    "/images/entities/cmp-pdfimport.svg",
+    "/images/entities/cmp-signin.svg"
+  ],
+  "missing": []
+}

@@ -1,0 +1,76 @@
+{
+  "contract": "shipsite.backend-manifest.v1",
+  "backendMode": "WORKER_REQUIRED",
+  "authEnabled": false,
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "implementation": "handler",
+      "samples": [{}],
+      "responseKeys": ["ok"]
+    },
+    {
+      "method": "POST",
+      "path": "/api/_site/events",
+      "implementation": "handler",
+      "samples": [
+        { "request": { "body": { "name": "tool_open", "path": "/" } } }
+      ],
+      "responseKeys": ["ok"]
+    },
+    {
+      "method": "POST",
+      "path": "/api/_site/contact",
+      "implementation": "handler",
+      "samples": [
+        {
+          "request": {
+            "body": {
+              "name": "Smoke Test",
+              "email": "smoke@example.com",
+              "message": "Testnachricht des Backend-Verhaltens-Smoke: bitte ignorieren.",
+              "path": "/contact/"
+            }
+          }
+        }
+      ],
+      "responseKeys": ["ok"]
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "implementation": "handler",
+      "samples": [{}],
+      "responseKeys": ["signed_in"]
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "implementation": "handler",
+      "samples": [{}],
+      "responseKeys": ["ok"]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/plan",
+      "implementation": "handler",
+      "samples": [{}],
+      "responseKeys": ["paid", "plan", "limits", "used", "plans"]
+    },
+    {
+      "method": "POST",
+      "path": "/api/pdf-import",
+      "implementation": "handler",
+      "samples": [{ "request": { "body": {} } }],
+      "responseKeys": ["error"]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pdf-import/usage",
+      "implementation": "handler",
+      "samples": [{}],
+      "responseKeys": ["error"]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Impressum – E Rechnung Erstellen",
+  "description": "Anbieterkennzeichnung von E Rechnung Erstellen, einem unabhängigen, vom Inhaber betriebenen Werkzeugdienst.",
+  "h1": "Impressum",
+  "heroText": "Anbieter dieser Seite ist E Rechnung Erstellen, ein unabhängiger Online-Werkzeugdienst, betrieben vom Seiteninhaber.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "provider",
+      "title": "Anbieter und Unabhängigkeit",
+      "body": "E Rechnung Erstellen ist ein unabhängiger, vom Inhaber selbst betriebener Dienst. Wir sind mit keinem der in Vergleichen genannten Anbieter verbunden oder von ihnen beauftragt, auch nicht mit easybill, sevdesk, Lexware Office oder PDF24. Genannte Produkt- und Markennamen gehören ihren jeweiligen Inhabern."
+    },
+    {
+      "id": "reach",
+      "title": "Erreichbarkeit",
+      "body": "Der schnellste Weg zu uns ist das [Kontaktformular](/contact/). Nennen Sie dort Ihr Anliegen und bei Ergebnisfragen die eingegebenen Daten. Geschäftliche Anfragen laufen ebenfalls über das Formular; eine Postanschrift oder Telefonnummer veröffentlichen wir auf dieser Seite nicht."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

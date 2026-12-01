@@ -1,0 +1,58 @@
+{
+  "title": "E-Rechnung aus PDF importieren (Pro) – E Rechnung Erstellen",
+  "description": "PDF-Rechnung hochladen, erkannte Felder prüfen, E-Rechnung herunterladen. Der Import läuft über die Cloud und gehört zu Pro.",
+  "h1": "E-Rechnung aus PDF importieren",
+  "heroText": "Sie haben die Rechnung schon als PDF, und daraus soll eine E-Rechnung werden. Laden Sie die Datei hoch, dazu geben Sie den Upload ausdrücklich frei, denn dieser eine Schritt läuft auf unserem Server. Danach prüfen Sie die erkannten Felder selbst und erzeugen die fertige Datei in Ihrem Browser. Der Import gehört zu Pro.",
+  "ctas": [
+    {
+      "label": "PDF-Import freischalten – zu Pro",
+      "href": "/pricing/",
+      "primary": true
+    },
+    {
+      "label": "Stattdessen Daten selbst eingeben",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Der Import in drei Schritten",
+      "body": "Ein Cloud-Schritt liest die PDF aus, alles Weitere läuft auf Ihrem Gerät. Ohne Ihre Bestätigung wird nichts erzeugt.",
+      "items": [
+        {
+          "title": "Hochladen und freigeben",
+          "body": "Sie wählen die PDF-Rechnung aus und bestätigen den Upload ausdrücklich. Ohne diese Freigabe startet nichts, und der Import benötigt Pro."
+        },
+        {
+          "title": "Felder prüfen",
+          "body": "Verkäufer, Käufer, Positionen und Zahlungsdaten erscheinen nach und nach in einer editierbaren Form. Korrigieren Sie jeden Wert direkt in der Form."
+        },
+        {
+          "title": "Erzeugen und herunterladen",
+          "body": "Erst nach Ihrer Bestätigung entsteht die Datei: XRechnung-XML im UBL- oder CII-Format und ZUGFeRD als PDF/A-3, beide sofort herunterladbar."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "Warum die Prüfung dazwischen liegt",
+      "body": "Kein automatischer Import ist fehlerfrei: Ein verrutschter Betrag oder ein falsch zugeordneter Steuersatz wird erst zum Problem, wenn er ungeprüft in der E-Rechnung landet. Deshalb erscheint jede erkannte Angabe einzeln, Sie korrigieren direkt, und die Erzeugung startet erst nach Ihrer Bestätigung. Die erzeugte Datei folgt der XRechnung-Spezifikation, die die KoSIT im Auftrag der öffentlichen Hand pflegt, und damit auch der [E-Rechnungspflicht ab 2027](/) im B2B-Bereich. Im Anschluss steht Ihnen die [Validierung gegen EN 16931](/e-rechnung-pruefen/) offen, dieselbe Prüfung gibt es auch separat."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Warum läuft der Import nicht im Browser?",
+      "answer": "Eine PDF zuverlässig in Rechnungsfelder zu zerlegen, übersteigt, was ein Browser allein leisten kann. Ein stärkeres Cloud-Modell liest die Struktur der Datei; alles danach, Prüfung und Erzeugung der E-Rechnung, übernimmt wieder Ihr Gerät."
+    },
+    {
+      "question": "Brauche ich für den Import ein Konto?",
+      "answer": "Ein Konto entsteht erst mit dem Kauf von Pro. Für die Free-Stufe, in der Sie alle Daten selbst eingeben, brauchen Sie keine Anmeldung."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

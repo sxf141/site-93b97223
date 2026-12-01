@@ -1,0 +1,1580 @@
+{
+  "title": "E-Rechnung erstellen – kostenlos, ohne Anmeldung, im Browser",
+  "description": "XRechnung und ZUGFeRD kostenlos online erstellen, nach EN 16931 prüfen, direkt herunterladen – ohne Registrierung; Ihre Daten bleiben im Browser.",
+  "brandName": "E Rechnung Erstellen",
+  "domain": "site-93b97223.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "E-rechnung erstellen – E Rechnung Erstellen, kostenlos ohne Anmeldung",
+      "description": "E-Rechnung erstellen: XRechnung und ZUGFeRD direkt im Browser erzeugen, kostenlos und ohne Anmeldung. Ihre Rechnungsdaten verlassen Ihr Gerät nicht.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "E-Rechnung erstellen",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "3e2c2be8bfaab7a258c2b28f5a9e4477c9f37f768e905dabc266c85016925ba6",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:382a9851e2fadf031a33f58dbd2d81daf6f09cbe3b286623cb2ee478081f0a87",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/e-rechnung-pruefen/",
+      "contentKey": "e-rechnung-pruefen",
+      "title": "E Rechnung Erstellen – E-Rechnung prüfen, EN 16931 online",
+      "description": "E-Rechnung prüfen: XRechnung, ZUGFeRD und Factur-X direkt im Browser gegen EN 16931 validieren. Bericht mit Regelnummer und lesbarem Grund pro Prüfschritt.",
+      "index": true,
+      "canonical": "/e-rechnung-pruefen/",
+      "navLabel": "E-Rechnung prüfen",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/e-rechnung-pruefen/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "3c478f9afa6261421c51ead3cb4ceced2092bcb0b52dc955ae9a97208f2f166c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:51235f8790e5b51d9cd4356b987b7771b29474d783b39dc50c4feea01623971b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/e-rechnung-aus-pdf/",
+      "contentKey": "e-rechnung-aus-pdf",
+      "title": "E-Rechnung aus PDF importieren (Pro) – E Rechnung Erstellen",
+      "description": "PDF-Rechnung hochladen, erkannte Felder prüfen, E-Rechnung herunterladen. Der Import läuft über die Cloud und gehört zu Pro.",
+      "index": false,
+      "canonical": "/e-rechnung-aus-pdf/",
+      "navLabel": "PDF importieren",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/e-rechnung-aus-pdf/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ba73bf017269e108784bdada3a617a633d5a526819bf0b0644bd6e8777249cd9",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:96b51ba51f7f6cf34ae5c31621a9ea3a3bb70bdb3eb7280e7add24be0fabc10a",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "E-Rechnung Tool Kosten: Free und Pro – E Rechnung Erstellen",
+      "description": "Free erstellt E-Rechnungen im Browser, ohne Anmeldung. Pro importiert Rechnungen aus PDF: 20 Konvertierungen im Monat für $9. Alle Preise auf einen Blick.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Preise",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "95f21ae0d603d9774a171b771f9b4a1cf36a6a88048f1b723b9a8796301ce016",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:2908b480356a1c5fe17c11929146bbaad28bbf552bbddb057b7cd8415db0ed1c",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Kontakt – E Rechnung Erstellen",
+      "description": "Schreiben Sie uns über das Formular: ein falsches Ergebnis, ein fehlendes Detail oder eine Frage zu Pro. Wir antworten in der Regel innerhalb weniger Werktage.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Kontakt",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f77c7dcc39663a4dad532f7a081e38823a651d11828c8be739ad3ebb71b63b62",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:ce8410f76e6f875f44ab2c3820f133adfd45f8feb880685d8afa75fbf5103d6f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Datenschutzerklärung – E Rechnung Erstellen",
+      "description": "Welche Daten diese Seite verarbeitet: Free läuft vollständig in Ihrem Browser, nur der PDF-Import von Pro übermittelt Inhalte an unseren Server.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Datenschutz",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "60d3101d428d34aed84127ac22cd9f966c25c336d1c67a0a8b0e227230f6f1db",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:474650891c0c37d028c28c9ab8c41c24ddf684058653f02eca17ff884a08b455",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Nutzungsbedingungen – E Rechnung Erstellen",
+      "description": "Nutzungsbedingungen dieser Seite: Was das Werkzeug leistet, was es nicht leistet, und wie sich Free und Pro unterscheiden.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Nutzungsbedingungen",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "520405363354c54c910d6d3fdadd70392323fa0b9cb03a17e3ceff581a8fe6aa",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:764fb6a4761e79f63c455571022766dcd2c6ffe9dad7451a6177868a43c14bb2",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/impressum/",
+      "contentKey": "impressum",
+      "title": "Impressum – E Rechnung Erstellen",
+      "description": "Anbieterkennzeichnung von E Rechnung Erstellen, einem unabhängigen, vom Inhaber betriebenen Werkzeugdienst.",
+      "index": true,
+      "canonical": "/impressum/",
+      "navLabel": "Impressum",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/impressum/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5f984303950518a769c208980739e80c0ab38983f918c3a252ca5841bf3f778b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:ff6d679e556e9cf3c85e8ab5bf98ca181db6af846e2d55d3d3222a1be0f512d8",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/refund-policy/",
+      "contentKey": "refund-policy",
+      "title": "Widerruf und Erstattungen – E Rechnung Erstellen",
+      "description": "Wie Sie Pro widerrufen: binnen 14 Tagen nach dem Kauf zum vollen Betrag, danach Kündigung zum Ende der Laufzeit ohne Folgekosten.",
+      "index": true,
+      "canonical": "/refund-policy/",
+      "navLabel": "Widerruf",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund-policy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "15e363142b152aa6acf33bf9a754d3c4d176a1a4b60a99b5911c9bb5b2f85a4b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:132d3c73465f98efaf2aa4ee9af837f6690d37e84b715d568c1d9013f0c6781e",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    }
+  ],
+  "nav": [
+    {
+      "label": "E-Rechnung erstellen",
+      "href": "/"
+    },
+    {
+      "label": "Preise",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "E-Rechnung prüfen",
+          "href": "/e-rechnung-pruefen/"
+        },
+        {
+          "label": "PDF importieren",
+          "href": "/e-rechnung-aus-pdf/"
+        }
+      ]
+    }
+  ],
+  "navMore": [],
+  "design": {
+    "background": "#f4f6f4",
+    "surface": "#ffffff",
+    "text": "#14261f",
+    "accent": "#0b6b4e",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "tool",
+      "how-it-works",
+      "limitations"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.3,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#f4f6f4",
+      "surface": "#ffffff",
+      "text": "#14261f",
+      "accent": "#0b6b4e",
+      "secondary": "#9a6a1f",
+      "gradient": {
+        "angle": 195,
+        "from": "#d8e5e0",
+        "to": "#aeccc2"
+      },
+      "font": "'Instrument Sans',system-ui,sans-serif",
+      "headingFont": "'Familjen Grotesk','Instrument Sans',system-ui,sans-serif"
+    },
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "statusStrip": ""
+    },
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1,
+        "section": 1.1
+      },
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 0.5,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Ihre Rechnungsdaten bleiben auf Ihrem Gerät.",
+      "lede": "XRechnung und ZUGFeRD direkt im Browser erzeugen, prüfen und herunterladen – ohne Anmeldung."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "表头式标题：一行 h1 与一句导语，无大图无眉行",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "tool",
+                  "variant": "整站唯一的表单卡：BT 编号作字段边注，实心绿主按钮；报告与三份下载出现在卡内下方",
+                  "source": "tool",
+                  "capability": "e-rechnung-generator"
+                }
+              ]
+            },
+            {
+              "type": "aside",
+              "span": 4,
+              "sticky": true,
+              "collapse": "stack",
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "安静的 Beleg 照片小图，证明表单文书世界",
+                  "source": "tool",
+                  "motion": "进入时 8px 上移淡入"
+                },
+                {
+                  "type": "statusStrip",
+                  "variant": "Datenspur：三行短句说明数据不出浏览器、无账号、点击即下载",
+                  "source": "tool",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "steps",
+              "variant": "四个编号步骤，步骤号与 BT 边注同一小字风格",
+              "source": "how-it-works",
+              "span": 7
+            },
+            {
+              "type": "cards",
+              "variant": "「不做什么」的朴素卡片，每张一句话，无图标",
+              "source": "limitations",
+              "span": 5
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/e-rechnung-pruefen/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "Dropzone mit sichtbarem Rand und Datei-wählen-Knopf, Bericht",
+                    "source": "tool",
+                    "capability": "e-rechnung-validator"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "sticky": true,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "statusStrip",
+                    "variant": "Datenspur: Datei bleibt auf dem Gerät",
+                    "source": "tool",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "steps",
+                "source": "how-it-works",
+                "span": 7
+              },
+              {
+                "type": "cards",
+                "source": "limitations",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/e-rechnung-aus-pdf/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "Einwilligung vor dem Upload, benannte Stufen (Hochladen, Les",
+                    "source": "tool",
+                    "capability": "pdf-import"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "sticky": true,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "statusStrip",
+                    "variant": "Datenspur: Nur dieser Schritt verlässt den Browser",
+                    "source": "tool",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "source": "how-it-works"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "Zwei Stufenkarten nebeneinander, Pro hervorgehoben, Monats-/",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "Eine Zeile pro Unterschied, Linie nur unter der Kopfzeile",
+            "source": "comparison"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "Kontaktformular als Werkzeugkarte: zwei Felder, ein Sendekno",
+                    "source": "topics",
+                    "capability": "contact-message"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "Vier kurze Karten: worüber Sie schreiben",
+                    "source": "topics"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "not-helped"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "browser"
+          },
+          {
+            "type": "prose",
+            "source": "cloud"
+          },
+          {
+            "type": "prose",
+            "source": "server-logs"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "service"
+          },
+          {
+            "type": "prose",
+            "source": "responsibility"
+          },
+          {
+            "type": "prose",
+            "source": "availability"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/impressum/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "provider"
+          },
+          {
+            "type": "prose",
+            "source": "reach"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund-policy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "withdrawal"
+          },
+          {
+            "type": "prose",
+            "source": "cancellation"
+          },
+          {
+            "type": "prose",
+            "source": "partial-use"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "表头式标题：一行 h1 与一句导语，无大图无眉行",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "整站唯一的表单卡：BT 编号作字段边注，实心绿主按钮；报告与三份下载出现在卡内下方",
+                    "source": "tool",
+                    "capability": "e-rechnung-generator"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "sticky": true,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "安静的 Beleg 照片小图，证明表单文书世界",
+                    "source": "tool",
+                    "motion": "进入时 8px 上移淡入"
+                  },
+                  {
+                    "type": "statusStrip",
+                    "variant": "Datenspur：三行短句说明数据不出浏览器、无账号、点击即下载",
+                    "source": "tool",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "steps",
+                "variant": "四个编号步骤，步骤号与 BT 边注同一小字风格",
+                "source": "how-it-works",
+                "span": 7
+              },
+              {
+                "type": "cards",
+                "variant": "「不做什么」的朴素卡片，每张一句话，无图标",
+                "source": "limitations",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "e-rechnung-generator",
+      "title": "E-Rechnung erstellen",
+      "jtbd": "Map the visitor's form fields (seller, buyer, line items, payment) to EN 16931 BT fields and generate an XRechnung XML (UBL and CII) and a ZUGFeRD PDF/A-3 embedding it, in the browser, each file directly downloadable.",
+      "inputs": [
+        {
+          "id": "invoice-number",
+          "kind": "text",
+          "label": "Rechnungsnummer (BT-1)",
+          "required": true
+        },
+        {
+          "id": "invoice-date",
+          "kind": "text",
+          "label": "Rechnungsdatum (BT-2)",
+          "required": true
+        },
+        {
+          "id": "seller-name",
+          "kind": "text",
+          "label": "Verkäufer Name (BT-27)",
+          "required": true
+        },
+        {
+          "id": "seller-vat-id",
+          "kind": "text",
+          "label": "USt-IdNr. des Verkäufers (BT-31)",
+          "required": true
+        },
+        {
+          "id": "buyer-name",
+          "kind": "text",
+          "label": "Käufer Name (BT-44)",
+          "required": true
+        },
+        {
+          "id": "item-description",
+          "kind": "text",
+          "label": "Position: Bezeichnung (BT-153)",
+          "required": true
+        },
+        {
+          "id": "item-quantity",
+          "kind": "number",
+          "label": "Menge (BT-129)",
+          "required": true
+        },
+        {
+          "id": "item-unit-price",
+          "kind": "number",
+          "label": "Einzelpreis netto (BT-146)",
+          "required": true
+        },
+        {
+          "id": "vat-rate",
+          "kind": "select",
+          "label": "Umsatzsteuersatz (BT-152)",
+          "required": true,
+          "options": [
+            {
+              "value": "19",
+              "label": "19 %"
+            },
+            {
+              "value": "7",
+              "label": "7 %"
+            },
+            {
+              "value": "0",
+              "label": "0 % (befreit)"
+            }
+          ]
+        },
+        {
+          "id": "kleinunternehmer",
+          "kind": "select",
+          "label": "Kleinunternehmer gemäß § 19 UStG",
+          "options": [
+            {
+              "value": "no",
+              "label": "Nein"
+            },
+            {
+              "value": "yes",
+              "label": "Ja – kein Umsatzsteuerausweis"
+            }
+          ]
+        },
+        {
+          "id": "leitweg-id",
+          "kind": "text",
+          "label": "Leitweg-ID (BT-10), nur öffentliche Auftraggeber"
+        }
+      ],
+      "output": {
+        "label": "Prüfbericht und drei Dateien",
+        "description": "Unter dem Formular erscheint ein regelweiser Bericht (BR-Kennung, BT-Feld, Klartext-Grund) und daneben drei Downloads: XRechnung UBL, XRechnung CII und ZUGFeRD PDF/A-3; jede Datei wird im Browser erze"
+      },
+      "acceptance": [
+        {
+          "id": "basic",
+          "given": {
+            "invoice-number": "RE-2026-001",
+            "invoice-date": "2026-11-29",
+            "seller-name": "Muster GmbH",
+            "seller-vat-id": "DE123456789",
+            "buyer-name": "Kunde AG",
+            "item-description": "Beratung",
+            "item-quantity": "2",
+            "item-unit-price": "100",
+            "vat-rate": "19",
+            "kleinunternehmer": "no"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "RE-2026-001"
+            },
+            {
+              "kind": "contains",
+              "value": "238"
+            },
+            {
+              "kind": "contains",
+              "value": "UBL"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        },
+        {
+          "id": "klein",
+          "given": {
+            "invoice-number": "RE-KU-1",
+            "invoice-date": "2026-11-29",
+            "seller-name": "Muster GmbH",
+            "seller-vat-id": "DE123456789",
+            "buyer-name": "Kunde AG",
+            "item-description": "Betreuung",
+            "item-quantity": "1",
+            "item-unit-price": "50",
+            "vat-rate": "0",
+            "kleinunternehmer": "yes"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "RE-KU-1"
+            },
+            {
+              "kind": "contains",
+              "value": "19 UStG"
+            },
+            {
+              "kind": "contains",
+              "value": "50"
+            }
+          ]
+        },
+        {
+          "id": "missing-number",
+          "given": {
+            "invoice-number": "",
+            "invoice-date": "2026-11-29",
+            "seller-name": "Muster GmbH",
+            "seller-vat-id": "DE123456789",
+            "buyer-name": "Kunde AG",
+            "item-description": "Beratung",
+            "item-quantity": "2",
+            "item-unit-price": "100",
+            "vat-rate": "19"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "BT-1"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Formulardaten werden im Browser verarbeitet und nie gesendet; das Firmenprofil liegt im lokalen Speicher des Geräts."
+    },
+    {
+      "id": "e-rechnung-validator",
+      "title": "E-Rechnung prüfen",
+      "jtbd": "Validate an uploaded XRechnung/ZUGFeRD file against EN 16931 and the published business rules in the browser, showing a line-by-line report with the BT/BR id and a readable reason for every failed check.",
+      "inputs": [
+        {
+          "id": "file",
+          "kind": "file",
+          "label": "E-Rechnung hochladen (XML oder PDF)",
+          "required": true,
+          "typical": {
+            "kind": "document",
+            "profile": "eine XRechnung-XML in UBL oder CII oder ein ZUGFeRD-PDF/A-3, unter 5 MB"
+          }
+        }
+      ],
+      "output": {
+        "label": "Zeilenweiser Prüfbericht",
+        "description": "Jede geprüfte Regel erscheint als Zeile mit BR-Kennung, betroffenem BT-Feld und lesbarem Grund; bestandene und abgelehnte Regeln werden getrennt gezählt."
+      },
+      "acceptance": [
+        {
+          "id": "minimal-ubl",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "RE-100"
+            },
+            {
+              "kind": "contains",
+              "value": "BR"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ],
+          "files": {
+            "file": {
+              "name": "rechnung-minimal.xml",
+              "mimeType": "application/xml",
+              "base64": "PGludm9pY2UgeG1sbnM9InVybjpvYXNpczpuYW1lczpzcGVjaWZpY2F0aW9uOnVibDpzY2hlbWE6eHNkOkRvY3VtZW50LTIiPjxDQjo+UkUtMTAwPC9DQjo+PC9Eb2N1bWVudD4="
+            }
+          }
+        },
+        {
+          "id": "not-a-file",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "keine gültige"
+            }
+          ],
+          "files": {
+            "file": {
+              "name": "lese-mich.txt",
+              "mimeType": "text/plain",
+              "base64": "a2VpbmUgcmVjaG51bmc="
+            }
+          },
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Die Datei wird im Browser geprüft und nie hochgeladen; der Bericht entsteht lokal."
+    },
+    {
+      "id": "pdf-import",
+      "title": "E-Rechnung aus PDF (Pro)",
+      "jtbd": "Convert a PDF invoice to an e-invoice: upload with explicit consent; the server extracts fields via Gemini Flash on the owner's key; fields appear stage by stage in the editable form and generation starts only after review.",
+      "inputs": [
+        {
+          "id": "pdf",
+          "kind": "file",
+          "label": "PDF-Rechnung hochladen (nur mit ausdrücklicher Zustimmung)",
+          "required": true,
+          "typical": {
+            "kind": "document",
+            "profile": "eine einseitige PDF-Rechnung, 100 KB bis 5 MB"
+          }
+        }
+      ],
+      "output": {
+        "label": "Vorausgefülltes Formular mit benannten Stufen",
+        "description": "Die benannten Stufen Hochladen, Lesen und Prüfen erscheinen mit je einem Balken; die erkannten Felder erscheinen Stufe für Stufe in der bearbeitbaren Form des Erzeugers, und die Erzeugung startet erst"
+      },
+      "acceptance": [
+        {
+          "id": "stages-shown",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Hochladen"
+            },
+            {
+              "kind": "contains",
+              "value": "Lesen"
+            },
+            {
+              "kind": "contains",
+              "value": "Prüfen"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ],
+          "files": {
+            "pdf": {
+              "name": "rechnung.pdf",
+              "mimeType": "application/pdf",
+              "base64": "JVBERi0xLjQK"
+            }
+          }
+        },
+        {
+          "id": "gate-without-pro",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Pro"
+            }
+          ],
+          "files": {
+            "pdf": {
+              "name": "rechnung-gast.pdf",
+              "mimeType": "application/pdf",
+              "base64": "JVBERi0xLjQK"
+            }
+          },
+          "expectedState": "error"
+        }
+      ],
+      "execution": "server",
+      "privacy": "upload-ephemeral",
+      "privacyNote": "Der Import ist der einzige Schritt, der Inhalte an unseren Server sendet; die Felderkennung läuft über Gemini Flash auf dem Schlüssel des Seitenbetreibers, die Erzeugung selbst bleibt im Browser."
+    },
+    {
+      "id": "seller-profile",
+      "title": "Firmenprofil speichern",
+      "jtbd": "Keep a local seller profile: the visitor saves company data once; the tool stores it in the browser's local storage, never on a server, and prefills the next invoice form from it.",
+      "inputs": [
+        {
+          "id": "profile-company",
+          "kind": "text",
+          "label": "Firma",
+          "required": true
+        },
+        {
+          "id": "profile-vat-id",
+          "kind": "text",
+          "label": "USt-IdNr. oder Steuernummer",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Gespeichertes Firmenprofil",
+        "description": "Nach dem Speichern bestätigt eine Statuszeile den Eintrag; beim nächsten Besuch füllt das Formular die Verkäuferfelder aus dem lokalen Speicher vor."
+      },
+      "acceptance": [
+        {
+          "id": "save-profile",
+          "given": {
+            "profile-company": "Muster GmbH",
+            "profile-vat-id": "DE123456789"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "type",
+              "target": "[data-profile=company]",
+              "text": "Muster GmbH"
+            },
+            {
+              "do": "type",
+              "target": "[data-profile=vat-id]",
+              "text": "DE123456789"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-profile-status]",
+              "contains": "Gespeichert"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Das Profil liegt ausschließlich im lokalen Speicher des Browsers und lässt sich dort jederzeit löschen."
+    },
+    {
+      "id": "contact-message",
+      "title": "Kontaktformular",
+      "jtbd": "Take the visitor's message and email address and deliver them to the site owner through the contact form, confirming with a status line.",
+      "inputs": [
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Ihre Nachricht",
+          "required": true,
+          "multiline": true
+        },
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Ihre E-Mail-Adresse",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Bestätigungszeile",
+        "description": "Nach dem Senden bestätigt eine Statuszeile den Eingang der Nachricht."
+      },
+      "acceptance": [
+        {
+          "id": "send-message",
+          "given": {
+            "message": "Feld BT-10 fehlt im Formular",
+            "email": "muster@example.de"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "type",
+              "target": "[data-contact=message]",
+              "text": "Feld BT-10 fehlt im Formular"
+            },
+            {
+              "do": "type",
+              "target": "[data-contact=email]",
+              "text": "muster@example.de"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-contact-status]",
+              "contains": "gesendet"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Die Nachricht wird nur zur Beantwortung verwendet."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Map the visitor's form fields (seller, buyer, line items, payment) to EN 16931 BT fields and generate an XRechnung XML (UBL and CII) and a ZUGFeRD PDF/A-3 embedding it, in the browser, each file directly downloadable.",
+      "Validate an uploaded XRechnung/ZUGFeRD file against EN 16931 and the published business rules in the browser, showing a line-by-line report with the BT/BR id and a readable reason for every failed check.",
+      "Keep a local seller profile: the visitor saves company data once; the tool stores it in the browser's local storage, never on a server, and prefills the next invoice form from it.",
+      "Convert a PDF invoice to an e-invoice: upload with explicit consent; the server extracts fields via Gemini Flash on the owner's key; fields appear stage by stage in the editable form and generation starts only after review."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "467e26b058d969616440406f46c8abaa6a03315ce2b4ff094285259d0ac97e2c",
+  "assetPlan": [
+    {
+      "path": "/images/home-desk-invoice.png",
+      "subject": "Hände füllen an einem Schreibtisch ein Papier-Rechnungsformular aus",
+      "purpose": "",
+      "alt": "Hände füllen ein Rechnungsformular auf einem Schreibtisch aus",
+      "source": "https://images.pexels.com/photos/7651555/pexels-photo-7651555.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-a-person-holding-a-clipboard-7651555/",
+      "license": "pexels-license",
+      "attribution": "Kindel Media via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "shape": ""
+    },
+    {
+      "path": "/images/home-how-paperwork.png",
+      "subject": "Schreibtisch mit ausgedruckten Rechnungen und einem Ordner",
+      "purpose": "",
+      "alt": "Schreibtisch mit ausgedruckten Rechnungen und einem Ordner",
+      "source": "https://images.pexels.com/photos/7680681/pexels-photo-7680681.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/receipts-and-documents-on-top-of-a-desk-7680681/",
+      "license": "pexels-license",
+      "attribution": "kaboompics via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "shape": ""
+    },
+    {
+      "path": "/images/home-limitations-archive.png",
+      "subject": "Ordner mit abgelegten Belegen in einem Regal",
+      "purpose": "",
+      "alt": "Ordner mit abgelegten Belegen in einem Regal",
+      "source": "https://images.pexels.com/photos/34293528/pexels-photo-34293528.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/organized-blue-office-binders-on-shelf-34293528/",
+      "license": "pexels-license",
+      "attribution": "Zulfugar Karimov via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "limitations",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "shape": ""
+    },
+    {
+      "path": "/images/home-form-handwriting.png",
+      "subject": "Nahaufnahme einer Hand, die ein Rechnungsformular ausfüllt",
+      "purpose": "",
+      "alt": "Nahaufnahme einer Hand, die ein Formular ausfüllt",
+      "source": "https://images.pexels.com/photos/9064799/pexels-photo-9064799.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/person-holding-a-pen-9064799/",
+      "license": "pexels-license",
+      "attribution": "RDNE Stock project via Pexels",
+      "kind": "decorative",
+      "role": "gallery-media",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/pruefen-report-desk.png",
+      "subject": "Laptop neben einem ausgedruckten Beleg auf einem Schreibtisch",
+      "purpose": "",
+      "alt": "Laptop neben einem ausgedruckten Beleg auf einem Schreibtisch",
+      "source": "https://images.pexels.com/photos/9869392/pexels-photo-9869392.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-high-angle-shot-at-documents-at-table-and-female-hands-9869392/",
+      "license": "pexels-license",
+      "attribution": "Ron Lach via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/e-rechnung-pruefen/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/entities/cmp-price.svg",
+      "subject": "Preis",
+      "purpose": "",
+      "alt": "Preis",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-browser.svg",
+      "subject": "XRechnung und ZUGFeRD im Browser erstellen",
+      "purpose": "",
+      "alt": "XRechnung und ZUGFeRD im Browser erstellen",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-browser",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-validate.svg",
+      "subject": "Datei gegen EN 16931 validieren",
+      "purpose": "",
+      "alt": "Datei gegen EN 16931 validieren",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-validate",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-profile.svg",
+      "subject": "Verkäuferprofil im Browser speichern",
+      "purpose": "",
+      "alt": "Verkäuferprofil im Browser speichern",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-profile",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-pdfimport.svg",
+      "subject": "PDF-Import über die Cloud",
+      "purpose": "",
+      "alt": "PDF-Import über die Cloud",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-pdfimport",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-signin.svg",
+      "subject": "Anmeldung nötig",
+      "purpose": "",
+      "alt": "Anmeldung nötig",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-signin",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#F4F6F4;--surface:#FFFFFF;--text:#14261F;--accent:#0B6B4E;--secondary:#9A6A1F;--edge:rgba(20,38,31,.28);--radius:6px;--space-related:12px;--space-group:32px;--space-section:80px;--measure:72ch;--max-width:1200px}html{background:var(--background);color:var(--text);font-family:'Instrument Sans',system-ui,sans-serif;font-size:17px;line-height:1.6}body{margin:0}h1,h2,h3{font-family:'Familjen Grotesk','Instrument Sans',sans-serif;font-weight:600;line-height:1.15;letter-spacing:-0.01em;text-wrap:balance}p,li,figcaption{text-wrap:pretty}.container{max-width:var(--max-width);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}a{color:var(--accent)}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 24px;border-radius:var(--radius);border:1px solid var(--accent);font-weight:600;transition:background .2s ease,color .2s ease}.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:#0D7D5B}.btn-primary:active{background:#095A41}.btn-primary[aria-disabled=true]{background:var(--surface);color:var(--accent);border-color:var(--edge)}.btn:focus-visible{outline:2px solid var(--secondary);outline-offset:2px}.field{display:block;width:100%;padding:10px 12px;border:1px solid var(--edge);border-radius:var(--radius);background:var(--surface);color:var(--text)}.field:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.bt-note{font-size:12px;color:var(--secondary)}table{border-collapse:collapse;width:100%}th{border-bottom:2px solid var(--edge);text-align:left}td{border-bottom:1px solid var(--edge);padding:8px 12px}.dropzone{border:1.5px dashed var(--edge);border-radius:var(--radius)}.dropzone.dragover{border-color:var(--accent);background:rgba(11,107,78,.06)}@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "e-rechnung-generator",
+      "e-rechnung-validator",
+      "pdf-import",
+      "seller-profile",
+      "contact-message"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [],
+  "ogImage": "/images/home-desk-invoice.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Produkt",
+      "links": [
+        {
+          "label": "E-Rechnung erstellen",
+          "href": "/"
+        },
+        {
+          "label": "E-Rechnung prüfen",
+          "href": "/e-rechnung-pruefen/"
+        },
+        {
+          "label": "PDF importieren",
+          "href": "/e-rechnung-aus-pdf/"
+        },
+        {
+          "label": "Preise",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Hilfe",
+      "links": [
+        {
+          "label": "Kontakt",
+          "href": "/contact/"
+        },
+        {
+          "label": "Widerruf und Erstattungen",
+          "href": "/refund-policy/"
+        },
+        {
+          "label": "Datenschutzerklärung",
+          "href": "/privacy/"
+        }
+      ]
+    },
+    {
+      "title": "Rechtliches",
+      "links": [
+        {
+          "label": "Nutzungsbedingungen",
+          "href": "/terms/"
+        },
+        {
+          "label": "Impressum",
+          "href": "/impressum/"
+        },
+        {
+          "label": "Datenschutzerklärung",
+          "href": "/privacy/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "E Rechnung Erstellen ist ein unabhängiger Werkzeugdienst, ohne Verbindung zu sevdesk, Lexware Office, PDF24 oder xrechnung-erstellen.com. Prüfen Sie jede erzeugte Datei, bevor Sie sie senden.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  },
+  "attribution": false
+}
