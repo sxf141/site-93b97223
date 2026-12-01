@@ -80,7 +80,7 @@ export function ProfileCard({ t }: { t: UiStrings }) {
           </span>
           <input
             className="field"
-            data-tool-input="company"
+            data-tool-input="profile-company"
             data-profile="company"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
@@ -93,7 +93,7 @@ export function ProfileCard({ t }: { t: UiStrings }) {
           </span>
           <input
             className="field"
-            data-tool-input="vat-id"
+            data-tool-input="profile-vat-id"
             data-profile="vat-id"
             value={vatId}
             onChange={(e) => setVatId(e.target.value)}
@@ -106,6 +106,7 @@ export function ProfileCard({ t }: { t: UiStrings }) {
             className="btn btn-primary"
             data-tool-primary
             data-primary="true"
+            data-jtbd-action
           >
             {t.profSave}
           </button>
