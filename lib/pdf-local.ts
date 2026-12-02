@@ -18,10 +18,21 @@ export async function readPdfLocally(bytes: Uint8Array): Promise<LocalPdfResult>
     for (let p = 1; p <= doc.numPages; p += 1) {
       const page = await doc.getPage(p);
       const content = await page.getTextContent();
-      text += content.items
-        .map((item) => ("str" in item ? item.str : ""))
-        .join(" ")
-        .concat("\n");
+      // One line per text row: pdf.js returns short fragments whose y position
+      // (transform[5]) tells which belong on the same printed line.
+      let lastY = null;
+      let line = "";
+      for (const item of content.items) {
+        if (!("str" in item)) continue;
+        const y = item.transform?.[5];
+        if (lastY !== null && y !== lastY && Math.abs((y ?? 0) - lastY) > 3) {
+          text += line + "\n";
+          line = "";
+        }
+        line += (line && !line.endsWith(" ") && !item.str.startsWith(" ") ? " " : "") + item.str;
+        lastY = y ?? lastY;
+      }
+      text += line + "\n";
       if (text.length > 200000) break;
     }
     const pages = doc.numPages;
@@ -85,7 +96,7 @@ export function extractInvoiceFields(raw: string): Fields {
     m(/(\d{1,2}\.\s?\d{1,2}\.\s?20\d{2})/);
   out.leitwegId = m(/Leitweg\s*-?\s*(?:ID|Kennung)?\s*[:#]?\s*([0-9A-Fa-f]{2}(?:[0-9A-Fa-f-]{6,})[0-9A-Fa-f])/);
   const vatIds = Array.from(
-    text.toUpperCase().matchAll(/(?:USt[\s-]*IdNr\.?|Umsatzsteuer[\s-]*Identifikationsnummer|VAT\s*(?:ID|No\.?))\s*[:.]?\s*([A-Z]{2}\s?[A-Z0-9]{6,14})/g),
+    text.toUpperCase().matchAll(/(?:USt[\s-]*IdNr\.?|Umsatzsteuer[\s-]*Identifikationsnummer|VAT\s*(?:ID|No\.?))\s*[:.]?\s*([A-Z]{2}[\s\u00a0]?[A-Z0-9][A-Z0-9\s\u00a0]{4,16}[A-Z0-9])/g),
     (x) => x[1].replace(/\s+/g, ""),
   );
   out.sellerVatId = vatIds[0] ?? "";
@@ -93,15 +104,30 @@ export function extractInvoiceFields(raw: string): Fields {
   out.kleinunternehmer = /\u00a7\s*19|Kleinunternehmer|no VAT|small business/i.test(flat);
   out.vatRate = m(/(\d{1,2})\s*%\s*(?:MwSt|USt|Umsatzsteuer|VAT)/i) || m(/(?:MwSt|USt|Umsatzsteuer|VAT)[^%]{0,20}?(\d{1,2})\s*%/i);
   out.itemUnitPrice =
+    m(/Einzelpreis\s*[:.]?\s*(\d{1,3}(?:[.\u00a0]\d{3})*[.,]\d{2})\s*(?:€|EUR)/i) ||
     m(/(?:Gesamt(?:betrag)?|Summe|Gesamtsumme|Rechnungsbetrag|Total|Amount due)[^0-9\n]{0,40}?(\d{1,3}(?:[.\u00a0]\d{3})*,\d{2})\s*(?:€|EUR)/i) ||
     m(/(?:€|EUR)\s?(\d{1,3}(?:[.\u00a0]\d{3})*,\d{2})/) ||
     m(/(\d{1,3}(?:[.\u00a0]\d{3})*,\d{2})\s*(?:€|EUR)/);
-  out.itemQuantity = m(/(?:Menge|Anzahl|Qty)\s*[:.]?\s*(\d+[.,]?\d*)/i);
-  out.itemDescription =
-    m(/(?:Leistung|Beschreibung|Position|Beschreibung der Leistung|Gegenstand)\s*[:\-]?\s*([^\n]{3,80})/i) ||
-    m(/\d+[.,]?\d*\s+(?:Stück|Std\.?|h|x)\s+([^\n]{3,80})/i);
+  out.itemQuantity =
+    m(/(?:Menge|Anzahl|Qty)\s*[:.]?\s*(\d+[.,]?\d*)/i) ||
+    m(/(\d+[.,]?\d*)\s*(?:Stück|Stueck|Std\.?|Stunden|h|x)\b/i) ||
+    m(/(?:Pos\.?|Position)\s*\d+\s+[^,\n]{3,60},\s*(?:[^,\n]{3,40},\s*)?(\d+[.,]?\d*)\s*(?:Stück|Stueck|Std|Stunden|h|x)\b/i);
+  const stop = /\b(?:Einzelpreis|Netto|Brutto|Gesamt|Menge|Anzahl|USt|MwSt|EUR|€)/i;
+  for (const l of lines) {
+    const d =
+      l.match(/(?:Leistung|Beschreibung der Leistung|Gegenstand)\s*[:\-]?\s*(.{3,80})/i)?.[1] ??
+      l.match(/\d+[.,]?\d*\s+(?:Stück|Stueck|Std\.?|Stunden|h|x)\s+(.{3,80})/i)?.[1] ??
+      l.match(/(?:Pos\.?|Position)\s*\d+\s*(.{3,80})/i)?.[1];
+    if (d) {
+      const c = clean(d.split(stop)[0]).replace(/[,\s]+$/, "");
+      if (c.length >= 3) {
+        out.itemDescription = c;
+        break;
+      }
+    }
+  }
   // Seller: the name in the first lines of the page (the letterhead); buyer: first line after "An"/"Kunde"/"Empfänger".
-  const head = lines.slice(0, 8).filter((l) => l.length > 2 && !/Rechnung|Invoice|Datum/i.test(l));
+  const head = lines.slice(0, 8).filter((l) => l.length > 2 && !/Rechnung|Invoice|Datum|Ausgestellt|Belegdatum|Erstellt am/i.test(l));
   out.sellerName = clean(head[0]);
   for (let i = 0; i < lines.length; i += 1) {
     if (/^(An|Kunde|Empfänger|Adressat|Bill to)\b/i.test(lines[i])) {

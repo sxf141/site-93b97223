@@ -25,6 +25,23 @@ type Form = {
   unitPrice: string;
   vatRate: string;
   klein: string;
+  sellerStreet: string;
+  sellerPostcode: string;
+  sellerCity: string;
+  sellerContactName: string;
+  sellerContactPhone: string;
+  sellerContactEmail: string;
+  buyerStreet: string;
+  buyerPostcode: string;
+  buyerCity: string;
+  buyerCountry: string;
+  buyerEndpoint: string;
+  buyerEndpointScheme: string;
+  paymentMeans: string;
+  paymentIban: string;
+  paymentReference: string;
+  dueDate: string;
+  paymentTerms: string;
 };
 
 const EMPTY: Form = {
@@ -39,6 +56,23 @@ const EMPTY: Form = {
   unitPrice: "",
   vatRate: "19",
   klein: "no",
+  sellerStreet: "",
+  sellerPostcode: "",
+  sellerCity: "",
+  sellerContactName: "",
+  sellerContactPhone: "",
+  sellerContactEmail: "",
+  buyerStreet: "",
+  buyerPostcode: "",
+  buyerCity: "",
+  paymentIban: "",
+  dueDate: "",
+  buyerCountry: "DE",
+  buyerEndpoint: "",
+  buyerEndpointScheme: "EM",
+  paymentMeans: "30",
+  paymentReference: "",
+  paymentTerms: "",
 };
 
 export const EXAMPLE_FORM: Form = {
@@ -53,6 +87,23 @@ export const EXAMPLE_FORM: Form = {
   unitPrice: "200",
   vatRate: "19",
   klein: "no",
+  sellerStreet: "Musterstraße 12",
+  sellerPostcode: "20095",
+  sellerCity: "Hamburg",
+  sellerContactName: "Erika Musterfrau",
+  sellerContactPhone: "+49 40 123456-0",
+  sellerContactEmail: "erika.musterfrau@example.org",
+  buyerStreet: "Beispielweg 8",
+  buyerPostcode: "10115",
+  buyerCity: "Berlin",
+  buyerCountry: "DE",
+  buyerEndpoint: "eingang@beispiel-kaeufer.de",
+  buyerEndpointScheme: "EM",
+  paymentMeans: "30",
+  paymentIban: "DE44 5001 0517 5407 3249 31",
+  paymentReference: "RE-2025-047",
+  dueDate: "",
+  paymentTerms: "Zahlbar innerhalb von 14 Tagen nach Rechnungsdatum."
 };
 
 function isoFrom(y: number, m: number, d: number): string | null {
@@ -130,6 +181,11 @@ export function GeneratorTool({ t }: { t: UiStrings }) {
         ...f,
         sellerName: f.sellerName || profile.company,
         sellerVatId: f.sellerVatId || profile.vatId,
+        sellerStreet: f.sellerStreet || profile.street || "",
+        sellerPostcode: f.sellerPostcode || profile.postcode || "",
+        sellerCity: f.sellerCity || profile.city || "",
+        sellerContactEmail: f.sellerContactEmail || profile.email || "",
+        sellerContactPhone: f.sellerContactPhone || profile.phone || "",
       }));
     }
     let raw: string | null = null;
@@ -158,6 +214,11 @@ export function GeneratorTool({ t }: { t: UiStrings }) {
         ...f,
         sellerName: f.sellerName || profile.company,
         sellerVatId: f.sellerVatId || profile.vatId,
+        sellerStreet: f.sellerStreet || profile.street || "",
+        sellerPostcode: f.sellerPostcode || profile.postcode || "",
+        sellerCity: f.sellerCity || profile.city || "",
+        sellerContactEmail: f.sellerContactEmail || profile.email || "",
+        sellerContactPhone: f.sellerContactPhone || profile.phone || "",
       }));
     }
     window.addEventListener(PROFILE_EVENT, onProfile);
@@ -179,6 +240,16 @@ export function GeneratorTool({ t }: { t: UiStrings }) {
       buyerName: form.buyerName.trim(),
       leitwegId: form.leitwegId.trim() || undefined,
       kleinunternehmer: form.klein === "yes",
+      sellerAddress: { street: form.sellerStreet.trim(), postcode: form.sellerPostcode.trim(), city: form.sellerCity.trim(), country: "DE" },
+      sellerContact: { name: form.sellerContactName.trim(), phone: form.sellerContactPhone.trim(), email: form.sellerContactEmail.trim() },
+      buyerAddress: { street: form.buyerStreet.trim(), postcode: form.buyerPostcode.trim(), city: form.buyerCity.trim(), country: form.buyerCountry.trim() || "DE" },
+      buyerEndpoint: form.buyerEndpoint.trim(),
+      buyerEndpointScheme: form.buyerEndpointScheme.trim() || "EM",
+      paymentMeans: form.paymentMeans,
+      paymentIban: form.paymentIban.trim(),
+      paymentReference: form.paymentReference.trim(),
+      dueDate: form.dueDate.trim(),
+      paymentTerms: form.paymentTerms.trim(),
       vatRate: Number(form.vatRate),
       item: {
         description: form.description.trim(),
@@ -200,6 +271,7 @@ export function GeneratorTool({ t }: { t: UiStrings }) {
       setComputed(null);
       setDownloads([]);
       setPhase("error");
+      document.getElementById("gen-more")?.setAttribute("open", "");
       trackEvent("task_error", { reason: "missing_fields" });
       return;
     }
@@ -224,7 +296,7 @@ export function GeneratorTool({ t }: { t: UiStrings }) {
       { href: urls[2], name: `${safe}-zugferd.pdf`, label: t.dlZugferd },
     ]);
     setComputed(c);
-    setReport(generatorReport(c));
+    setReport(generatorReport(c, ubl));
     setProblems([]);
     setPhase("done");
     trackEvent("tool_completed", { tool: "e-rechnung-generator" });
@@ -378,6 +450,70 @@ export function GeneratorTool({ t }: { t: UiStrings }) {
             <option value="yes">{t.kleinYes}</option>
           </select>
         </Fld>
+        <details id="gen-more" className="gen-more tool-span2">
+          <summary>Weitere Pflichtangaben für die XRechnung (Anschrift, Kontakt, Zahlung)</summary>
+          <div className="tool-grid gen-more-grid">
+            <Fld label="Straße und Hausnummer des Verkäufers" bt="BT-35">
+              <input className="field" type="text" data-tool-input="seller-street" value={form.sellerStreet} onChange={(e) => set("sellerStreet", e.target.value)} placeholder="Musterstraße 12" autoComplete="off" />
+            </Fld>
+            <Fld label="Postleitzahl" bt="BT-38">
+              <input className="field" type="text" data-tool-input="seller-postcode" value={form.sellerPostcode} onChange={(e) => set("sellerPostcode", e.target.value)} placeholder="20095" autoComplete="off" />
+            </Fld>
+            <Fld label="Ort" bt="BT-37">
+              <input className="field" type="text" data-tool-input="seller-city" value={form.sellerCity} onChange={(e) => set("sellerCity", e.target.value)} placeholder="Hamburg" autoComplete="off" />
+            </Fld>
+            <Fld label="Ansprechpartner" bt="BT-41">
+              <input className="field" type="text" data-tool-input="seller-contact-name" value={form.sellerContactName} onChange={(e) => set("sellerContactName", e.target.value)} placeholder="Erika Musterfrau" autoComplete="off" />
+            </Fld>
+            <Fld label="Telefon" bt="BT-42">
+              <input className="field" type="tel" data-tool-input="seller-contact-phone" value={form.sellerContactPhone} onChange={(e) => set("sellerContactPhone", e.target.value)} placeholder="+49 40 123456-0" autoComplete="off" />
+            </Fld>
+            <Fld label="E-Mail des Verkäufers" bt="BT-43">
+              <input className="field" type="email" data-tool-input="seller-contact-email" value={form.sellerContactEmail} onChange={(e) => set("sellerContactEmail", e.target.value)} placeholder="erika.musterfrau@example.org" autoComplete="off" />
+            </Fld>
+            <Fld label="Straße und Hausnummer des Käufers" bt="BT-50">
+              <input className="field" type="text" data-tool-input="buyer-street" value={form.buyerStreet} onChange={(e) => set("buyerStreet", e.target.value)} placeholder="Beispielweg 8" autoComplete="off" />
+            </Fld>
+            <Fld label="Postleitzahl des Käufers" bt="BT-53">
+              <input className="field" type="text" data-tool-input="buyer-postcode" value={form.buyerPostcode} onChange={(e) => set("buyerPostcode", e.target.value)} placeholder="10115" autoComplete="off" />
+            </Fld>
+            <Fld label="Ort des Käufers" bt="BT-52">
+              <input className="field" type="text" data-tool-input="buyer-city" value={form.buyerCity} onChange={(e) => set("buyerCity", e.target.value)} placeholder="Berlin" autoComplete="off" />
+            </Fld>
+            <Fld label="Land des Käufers (ISO-Code)" bt="BT-54">
+              <input className="field" type="text" data-tool-input="buyer-country" value={form.buyerCountry} onChange={(e) => set("buyerCountry", e.target.value)} placeholder="DE" autoComplete="off" />
+            </Fld>
+            <Fld label="Elektronische Adresse des Käufers" bt="BT-49">
+              <input className="field" type="email" data-tool-input="buyer-endpoint" value={form.buyerEndpoint} onChange={(e) => set("buyerEndpoint", e.target.value)} placeholder="eingang@beispiel-kaeufer.de" autoComplete="off" />
+            </Fld>
+            <Fld label="Schema der elektronischen Adresse (BT-49)" bt="EM / 9938">
+              <select className="field" data-tool-input="buyer-endpoint-scheme" value={form.buyerEndpointScheme} onChange={(e) => set("buyerEndpointScheme", e.target.value)}>
+                <option value="EM">EM — E-Mail</option>
+                <option value="9938">9938 — Leitweg-ID</option>
+              </select>
+            </Fld>
+            <Fld label="Zahlungsart (Code UNECE 4461)" bt="BT-81">
+              <select className="field" data-tool-input="payment-means" value={form.paymentMeans} onChange={(e) => set("paymentMeans", e.target.value)}>
+                <option value="30">30 — Überweisung</option>
+                <option value="58">58 — SEPA-Lastschrift</option>
+                <option value="59">59 — SEPA-Kreditüberweisung</option>
+                <option value="97">97 — Ausgleich über Verrechnungskonto</option>
+              </select>
+            </Fld>
+            <Fld label="IBAN des Kontos" bt="BT-84">
+              <input className="field" type="text" data-tool-input="payment-iban" value={form.paymentIban} onChange={(e) => set("paymentIban", e.target.value)} placeholder="DE44 5001 0517 5407 3249 31" autoComplete="off" />
+            </Fld>
+            <Fld label="Verwendungszweck" bt="BT-83">
+              <input className="field" type="text" data-tool-input="payment-reference" value={form.paymentReference} onChange={(e) => set("paymentReference", e.target.value)} placeholder="Rechnungsnummer" autoComplete="off" />
+            </Fld>
+            <Fld label="Fälligkeitsdatum" bt="BT-9">
+              <input className="field" type="date" data-tool-input="due-date" value={form.dueDate} onChange={(e) => set("dueDate", e.target.value)} placeholder="TT.MM.JJJJ" autoComplete="off" />
+            </Fld>
+            <Fld label="Zahlungsbedingungen" bt="BT-20">
+              <input className="field" type="text" data-tool-input="payment-terms" value={form.paymentTerms} onChange={(e) => set("paymentTerms", e.target.value)} placeholder="Zahlbar innerhalb von 14 Tagen nach Rechnungsdatum." autoComplete="off" />
+            </Fld>
+          </div>
+        </details>
         <div className="tool-actions tool-span2">
           <button
             type="button"
