@@ -36,9 +36,9 @@ const PLAN_PRICES: Record<string, { primary: PriceLine; annual?: PriceLine }> = 
       note: "Meistgewählt: Neukunden zahlen $1 statt $9.",
     },
     annual: {
-      big: "$90",
-      unit: "pro Jahr, jährlich abgerechnet",
-      note: "Entspricht $7.50 pro Monat — rund 17% günstiger als monatlich.",
+      big: "$7.50",
+      unit: "pro Monat, rund 17% gespart",
+      note: "Pro-Jahresabo: $90 pro Jahr, jährlich abgerechnet (billed yearly).",
     },
   },
 };
@@ -66,10 +66,14 @@ function PlansBlock({
               className={"plan-card" + (i === 1 ? " plan-featured" : "")}
               key={i}
               data-plan={p.title.trim().toLowerCase()}
+              data-plan-id={annualOnly ? "pro-annual" : p.title.trim().toLowerCase()}
+              data-billing-period={annualOnly ? "year" : price?.primary.unit === "dauerhaft" ? "none" : "month"}
+              data-price-usd={annualOnly ? "90" : p.title.trim().toLowerCase() === "pro" ? "9" : "0"}
+              data-annual-of={annualOnly ? "pro" : undefined}
             >
               <h3 className="plan-name">
                 {p.title}
-                {annualOnly && <span className="plan-tag">Jahresabo</span>}
+                {annualOnly && <span className="plan-tag">jährlich · billed yearly</span>}
               </h3>
               {!annualOnly && (
               <p className="plan-price-line">

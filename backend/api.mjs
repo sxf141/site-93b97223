@@ -185,6 +185,7 @@ async function handleEventPost(request, env) {
   const visit = request.headers.get("x-shipsite-qa-visit") || cookieValue(request, "shipsite_vid");
   if (visit && rateLimited(`event:${visit}`, 120)) return json({ error: "rate_limited" }, 429);
   if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+  await ensureSchema(env);
   const props = body?.props && typeof body.props === "object" ? body.props : {};
   const path = typeof body?.path === "string" ? body.path.slice(0, 300) : "";
   await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)")
@@ -196,6 +197,27 @@ async function handleEventPost(request, env) {
       .run();
   }
   return json({ ok: true });
+}
+
+// The two tables the site writes. A fresh local or preview database (one the
+// migrations under migrations/ were not applied to yet) gets them on first
+// use, so a visitor's message is stored rather than answered with a 500.
+let schemaReady = null;
+async function ensureSchema(env) {
+  if (!schemaReady) {
+    schemaReady = env.DB.batch([
+      env.DB.prepare(
+        "CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, path TEXT, payload TEXT NOT NULL, created_at TEXT NOT NULL)",
+      ),
+      env.DB.prepare(
+        "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL)",
+      ),
+    ]).catch((error) => {
+      schemaReady = null;
+      throw error;
+    });
+  }
+  await schemaReady;
 }
 
 async function handleContactPost(request, env) {
@@ -214,6 +236,7 @@ async function handleContactPost(request, env) {
   const visit = request.headers.get("x-shipsite-qa-visit") || cookieValue(request, "shipsite_vid");
   if (visit && rateLimited(`contact:${visit}`, 5)) return json({ error: "rate_limited" }, 429);
   if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+  await ensureSchema(env);
   const payload = { name: typeof body?.name === "string" ? body.name.slice(0, 200) : "", email, message: message.slice(0, 5000) };
   await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
     .bind(`msg_${hex(8)}`, typeof body?.path === "string" ? body.path.slice(0, 300) : "", JSON.stringify(payload), new Date().toISOString())
