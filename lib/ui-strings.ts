@@ -170,6 +170,8 @@ export const UI_STRINGS = {
     ctSending: "Senden …",
     ctSent:
       "Ihre Nachricht wurde gesendet. Wir antworten innerhalb von zwei Werktagen.",
+    ctInvalid:
+      "Bitte prüfen Sie beide Felder: eine gültige E-Mail-Adresse und eine Nachricht sind nötig.",
     ctError: "Senden fehlgeschlagen. Bitte erneut versuchen.",
     ctRateLimited:
       "Zu viele Nachrichten in kurzer Zeit. Bitte versuchen Sie es später erneut.",

@@ -200,6 +200,7 @@ export function GeneratorTool({ t }: { t: UiStrings }) {
       setComputed(null);
       setDownloads([]);
       setPhase("error");
+      trackEvent("task_error", { reason: "missing_fields" });
       return;
     }
     const c = computeInvoice(input);
@@ -398,7 +399,7 @@ export function GeneratorTool({ t }: { t: UiStrings }) {
           <p className="example-credit" data-shipsite-example-credit>
             {t.genExampleCredit}
           </p>
-          <button type="button" className="btn btn-outline" onClick={onReset}>
+          <button type="button" className="quiet-link" onClick={onReset}>
             {t.genReset}
           </button>
         </div>
@@ -421,9 +422,10 @@ export function GeneratorTool({ t }: { t: UiStrings }) {
           invoiceNumber={form.invoiceNumber.trim()}
           invoiceDate={parseDateInput(form.invoiceDate) ?? form.invoiceDate}
           leitwegId={form.leitwegId.trim() || undefined}
-          onDownload={(format) =>
-            trackEvent("file_downloaded", { tool: "e-rechnung-generator", format })
-          }
+          onDownload={(format) => {
+            trackEvent("file_downloaded", { tool: "e-rechnung-generator", format });
+            trackEvent("tool_job", { outcome: "success", next: "download", fmt: format });
+          }}
         />
       ) : null}
       </div>

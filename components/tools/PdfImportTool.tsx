@@ -330,7 +330,7 @@ export function PdfImportTool({ t }: { t: UiStrings }) {
           data-tool-primary
           data-primary="true"
           data-jtbd-action
-          aria-disabled={!consent || !file || phase === "working" ? true : undefined}
+          aria-disabled={!file || phase === "working" ? true : undefined}
           onClick={() => void run()}
         >
           {phase === "working" ? t.workingLabel : t.piPrimary}

@@ -10,7 +10,9 @@ export type SiteEventName =
   | "file_downloaded"
   | "checkout"
   | "purchase"
-  | "cancel_reason";
+  | "cancel_reason"
+  | "task_error"
+  | "tool_job";
 
 const ENTRY_FLAG = "sv_page_viewed";
 const LAST_VISIT = "sv_last_visit";
