@@ -129,7 +129,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           <div>
             <PdfImportTool t={t} />
           </div>
-          <div data-capability="contact-message" data-operation="send">
+          <div>
             <ContactFormTool t={t} />
           </div>
         </div>

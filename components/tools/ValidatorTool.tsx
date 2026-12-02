@@ -71,9 +71,9 @@ export function ValidatorTool({ t }: { t: UiStrings }) {
   async function onLoadExample() {
     trackEvent("tool_started", { tool: "e-rechnung-validator" });
     try {
-      const res = await fetch("/beispiele/rechnung.pdf", { credentials: "same-origin" });
+      const res = await fetch("/beispiele/xrechnung-ubl.xml", { credentials: "same-origin" });
       if (!res.ok) throw new Error(String(res.status));
-      const f = new File([await res.blob()], "rechnung.pdf", { type: "application/pdf" });
+      const f = new File([await res.blob()], "xrechnung-ubl.xml", { type: "application/xml" });
       setPending(f);
       setFileMeta({ name: f.name, size: f.size });
       setPhase("idle");

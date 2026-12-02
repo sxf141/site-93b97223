@@ -90,7 +90,7 @@ export const UI_STRINGS = {
     genExampleCredit: "Beispiel: eine eigene Beispielrechnung dieses Angebots (fiktive Firmen, fiktive USt-IdNr.). Lizenz: CC0 – frei verwendbar.",
     valExample: "Beispielrechnung laden",
     piExampleCredit: "Beispiel: eigene Beispielrechnung dieses Angebots (eine Seite, PDF, fiktive Firmen). Lizenz: CC0 – frei verwendbar.",
-    valExampleCredit: "Beispiel: eigene Beispielrechnung dieses Angebots (eine Seite, PDF mit eingebetteter XRechnung-XML). Lizenz: CC0 – frei verwendbar.",
+    valExampleCredit: "Beispiel: eigene Beispielrechnung dieses Angebots (eine Seite, XRechnung-XML). Lizenz: CC0 – frei verwendbar.",
     valFileSelected: "Datei geladen",
     valNotInvoice:
       "Das ist keine gültige E-Rechnung (EN 16931). Erwartet wird UBL- oder CII-XML, oder ein ZUGFeRD-/Factur-X-PDF mit eingebettetem Rechnungs-XML.",
