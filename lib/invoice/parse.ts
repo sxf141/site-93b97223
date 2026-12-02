@@ -228,6 +228,9 @@ async function parsePdfBytes(bytes: Uint8Array): Promise<ParsedInvoice> {
     const dictFrom = Math.max(0, m.index - 400);
     const dict = raw.slice(dictFrom, m.index);
     const chunk = bytes.slice(start, end);
+    // Every normal embedding: an unprefixed root or one written with a
+    // prefix (rsm:CrossIndustryInvoice in ZUGFeRD / Factur-X).
+    const rootRe = /<(?:[A-Za-z_][\w.-]*:)?(?:CrossIndustryInvoice|Invoice|CreditNote)[\s>/]/;
     let candidate: string | null = null;
     if (/FlateDecode/.test(dict)) {
       const inflated = await inflate(chunk);
@@ -235,7 +238,7 @@ async function parsePdfBytes(bytes: Uint8Array): Promise<ParsedInvoice> {
     } else {
       candidate = raw.slice(start, end);
     }
-    if (candidate && /<(CrossIndustryInvoice|Invoice|CreditNote)[\s>]/.test(candidate)) {
+    if (candidate && rootRe.test(candidate)) {
       return parseXmlText(candidate);
     }
   }

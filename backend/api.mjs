@@ -234,7 +234,9 @@ async function handleContactPost(request, env) {
   if (!message) fields.message = "Bitte schreiben Sie Ihre Nachricht.";
   if (Object.keys(fields).length > 0) return json({ error: "validation", fields }, 422);
   const visit = request.headers.get("x-shipsite-qa-visit") || cookieValue(request, "shipsite_vid");
-  if (visit && rateLimited(`contact:${visit}`, 5)) return json({ error: "rate_limited" }, 429);
+  // 5 messages a minute is a spam guard; a visitor who corrects a typo and
+  // resends (or a second form on the same visit) must not be refused.
+  if (visit && rateLimited(`contact:${visit}`, 20)) return json({ error: "rate_limited" }, 429);
   if (!env.DB) return json({ error: "storage_unavailable" }, 503);
   await ensureSchema(env);
   const payload = { name: typeof body?.name === "string" ? body.name.slice(0, 200) : "", email, message: message.slice(0, 5000) };

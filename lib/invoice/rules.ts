@@ -1,5 +1,6 @@
-// EN 16931 rule report. The generator shows every row green (the file it
-// builds satisfies each rule by construction); the validator runs the same
+// EN 16931 rule report. The generator's rows for the XRechnung mandatory
+// fields (xrechnungReport) are read from the XML it actually emitted, so a
+// field missing from the file is a red row; the validator runs the same
 // catalogue over a parsed foreign file and shows pass/fail per rule.
 // Hints (Leitweg-ID, Kleinunternehmer note) are amber, never failures.
 
@@ -25,10 +26,158 @@ export function missingFieldRows(input: InvoiceInput): RuleRow[] {
   if (Number.isNaN(input.item.quantity) || input.item.quantity <= 0) {
     rows.push({ id: "BT-129", ok: false, level: "rule", text: "Menge fehlt oder ist 0 — bitte ausfüllen." });
   }
+  // XRechnung mandatory details (address, contact, BT-49, payment) do not
+  // stop the run: the BR report below names each one that is missing.
   return rows;
 }
 
-export function generatorReport(inv: ComputedInvoice): RuleRow[] {
+function hasValue(v: string | undefined): boolean {
+  return !!v && v.trim() !== "";
+}
+
+/** BR-DE-31: codes 30 (Überweisung) and 58 (SEPA-Lastschrift) need BT-84. */
+export function needsPaymentAccount(code: string | undefined): boolean {
+  return code === "30" || code === "58" || !code;
+}
+
+function section(xml: string, openTag: string): string {
+  const a = xml.indexOf(openTag);
+  if (a < 0) return "";
+  const name = openTag.slice(1).replace(/[\s>].*$/, "");
+  const b = xml.indexOf(`</${name}>`, a);
+  return xml.slice(a, b < 0 ? undefined : b);
+}
+
+function el(sec: string, tag: string): string | null {
+  const m = new RegExp(`<cbc:${tag}(?:\\s[^>]*)?>([^<]*)<`).exec(sec);
+  return m && m[1].trim() ? m[1].trim() : null;
+}
+
+/** True when the element exists in the section, with or without text (e.g. EndpointID). */
+function has(sec: string, tag: string): boolean {
+  return new RegExp(`<cbc:${tag}[\\s>]`).test(sec);
+}
+
+/** The due date the file carries: BT-9, or Rechnungsdatum + 14 Tage when left empty. */
+export function effectiveDueDate(inv: ComputedInvoice): string {
+  const raw = (inv.input.dueDate ?? "").trim();
+  const m = /^(.{1,2})\.(.{1,2})\.(\d{4})$/.exec(raw);
+  if (m) return `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+  const d = new Date(`${inv.input.invoiceDate}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return "";
+  d.setUTCDate(d.getUTCDate() + 14);
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * The BR-DE rows of the generator report, read from the UBL the generator
+ * actually emitted (not from the form): a field missing in the XML is a
+ * red row with its BT/BR id and a readable reason.
+ */
+export function xrechnungReport(inv: ComputedInvoice, ubl: string): RuleRow[] {
+  const rows: RuleRow[] = [];
+  const push = (id: string, bt: string, ok: boolean, text: string) => {
+    rows.push({ id, bt, ok, level: "rule", text });
+  };
+  const seller = section(ubl, "<cac:AccountingSupplierParty>");
+  const buyer = section(ubl, "<cac:AccountingCustomerParty>");
+  const means = section(ubl, "<cac:PaymentMeans>");
+  const terms = section(ubl, "<cac:PaymentTerms>");
+  const sa = section(seller, "<cac:PostalAddress>");
+  const address: Array<[string, string]> = [
+    ["StreetName", "BT-35"],
+    ["CityName", "BT-37"],
+    ["PostalZone", "BT-38"],
+  ];
+  const missingAddress = address.filter(([tag]) => !el(sa, tag)).map(([, bt]) => bt);
+  const country = el(section(sa, "<cac:Country>"), "IdentificationCode");
+  if (!country) missingAddress.push("BT-40");
+  push(
+    "BR-DE-2",
+    "BT-35",
+    missingAddress.length === 0,
+    missingAddress.length === 0
+      ? `Postanschrift des Verkäufers: ${el(sa, "StreetName")}, ${el(sa, "PostalZone")} ${el(sa, "CityName")}, ${country}`
+      : `Postanschrift des Verkäufers unvollständig — ${missingAddress.join(", ")} fehlt${missingAddress.length > 1 ? "en" : ""}. KoSIT weist die Datei ab.`,
+  );
+  const sc = section(seller, "<cac:Contact>");
+  const contact = [el(sc, "Name"), el(sc, "Telephone"), el(sc, "ElectronicMail")].filter(Boolean);
+  push(
+    "BR-DE-3",
+    "BT-41",
+    contact.length > 0,
+    contact.length > 0
+      ? `Kontakt des Verkäufers: ${contact.join(", ")}`
+      : "Kontakt des Verkäufers fehlt (BT-41/42/43: Name, Telefon oder E-Mail). KoSIT weist die Datei ab.",
+  );
+  const ba = section(buyer, "<cac:PostalAddress>");
+  const buyerAddress = ([
+    ["StreetName", "BT-50"],
+    ["CityName", "BT-52"],
+    ["PostalZone", "BT-53"],
+  ] as Array<[string, string]>).filter(([tag]) => el(ba, tag));
+  push(
+    "BR-DE-6",
+    "BT-50",
+    buyerAddress.length === 3,
+    buyerAddress.length === 3
+      ? `Postanschrift des Käufers: ${el(ba, "StreetName")}, ${el(ba, "PostalZone")} ${el(ba, "CityName")}`
+      : "Postanschrift des Käufers fehlt oder unvollständig (BT-50, BT-52, BT-53) — für Behörden als XRechnung erforderlich.",
+  );
+  const ep = /<cbc:EndpointID\s+schemeID="([^"]*)"\s*>([^<]+)</.exec(buyer);
+  const scheme = inv.input.buyerEndpointScheme?.trim();
+  const epOk = !!ep && !!scheme && ep[1] === scheme;
+  push(
+    "BR-DE-6",
+    "BT-49",
+    epOk,
+    epOk
+      ? `Elektronische Adresse des Käufers: ${ep[2]} (Schema ${ep[1]})`
+      : "Elektronische Adresse des Käufers (BT-49) fehlt oder trägt kein Schema (z. B. EM für E-Mail). KoSIT weist die Datei ab.",
+  );
+  const code = el(means, "PaymentMeansCode");
+  const payId = el(means, "PaymentID");
+  push(
+    "BR-DE-31",
+    "BT-81",
+    !!code && !!payId,
+    !!code && !!payId
+      ? `Zahlungsart: Code ${code} — Zahlungsreferenz: „${payId}“ (BT-83)`
+      : `Zahlungsart (BT-81) oder Zahlungsreferenz (BT-83) fehlt${code ? "" : " — Zahlungsart wählen"}. KoSIT weist die Datei ab.`,
+  );
+  const iban = el(section(means, "<cac:PayeeFinancialAccount>"), "ID");
+  const ibanNeeded = needsPaymentAccount(inv.input.paymentMeans);
+  push(
+    "BR-DE-31",
+    "BT-84",
+    !ibanNeeded || !!iban,
+    ibanNeeded && !iban
+      ? "Bei Überweisung (30) oder SEPA-Lastschrift (58) fehlt die IBAN des Zahlungsempfängers. KoSIT weist die Datei ab."
+      : iban
+        ? `Konto des Zahlungsempfängers: ${iban}`
+        : "Keine Kontoverbindung nötig (Zahlungsart ohne Kontoangabe).",
+  );
+  const due = el(means, "DueDateDate");
+  const note = el(terms, "Note");
+  push(
+    "BR-DE-29",
+    "BT-9",
+    !!due || !!note,
+    due
+      ? `Fälligkeitsdatum: ${isoDateDe(due)}${(inv.input.dueDate ?? "").trim() ? "" : " (Rechnungsdatum + 14 Tage, da nicht angegeben)"}`
+      : note
+        ? `Zahlungsbedingungen: ${note}`
+        : "Weder Fälligkeitsdatum (BT-9) noch Zahlungsbedingungen (BT-20) in der Datei. KoSIT weist die Datei ab.",
+  );
+  const termsOk = !!terms;
+  if (termsOk) {
+    push("BR-DE-29", "BT-20", !!note, note ? `Zahlungsbedingungen: ${note}` : "Zahlungsbedingungen-Element ohne Text (BT-20).");
+  }
+  return rows;
+}
+
+export function generatorReport(inv: ComputedInvoice, ubl?: string): RuleRow[] {
   const rows: RuleRow[] = [];
   const push = (id: string, bt: string | undefined, ok: boolean, text: string, level: RuleRow["level"] = "rule") => {
     rows.push({ id, bt, ok, level, text });
@@ -71,6 +220,7 @@ export function generatorReport(inv: ComputedInvoice): RuleRow[] {
   } else {
     push("BT-10", undefined, false, "Leitweg-ID fehlt — für Behörden (XRechnung) erforderlich.", "hint");
   }
+  if (ubl !== undefined) rows.push(...xrechnungReport(inv, ubl));
   return rows;
 }
 

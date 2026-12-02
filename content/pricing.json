@@ -1,6 +1,6 @@
 {
   "title": "E-Rechnung Tool Kosten: Free und Pro – E Rechnung Erstellen",
-  "description": "Free erstellt E-Rechnungen im Browser, ohne Anmeldung. Pro importiert Rechnungen aus PDF: 20 Konvertierungen im Monat für $9 pro Monat oder $90 pro Jahr. Alle Preise auf einen Blick.",
+  "description": "E-Rechnung kostenlos erstellen oder mit Pro (coming soon) PDF-Rechnungen importieren: 20 Konvertierungen im Monat für $9/Monat oder $90/Jahr.",
   "h1": "Preise: Free und Pro",
   "heroText": "E Rechnung Erstellen kommt in zwei Stufen: Free erzeugt XRechnung und ZUGFeRD direkt in Ihrem Browser, ohne Anmeldung und ohne Kosten. Pro importiert bestehende PDF-Rechnungen und macht daraus prüffähige E-Rechnungen, mit 20 Konvertierungen im Monat — für $9 pro Monat oder $90 pro Jahr.",
   "ctas": [
@@ -84,7 +84,7 @@
           },
           {
             "cells": [
-              "PDF-Import über die Cloud",
+              "PDF-Import: Text-PDFs kostenlos im Browser, Scans und schwierige Layouts über die Cloud",
               "Nicht enthalten",
               "20 pro Monat"
             ],
@@ -123,7 +123,7 @@
     },
     {
       "question": "Wie kündige ich Pro?",
-      "answer": "Jederzeit zum Ende der bezahlten Laufzeit. Die Konvertierungen des aktuellen Monats bleiben bis zum Ablauf nutzbar, danach fallen Sie auf Free zurück."
+      "answer": "Jederzeit mit sofortiger Wirkung. Die Konvertierungen des aktuellen Monats bleiben bis zum Ablauf nutzbar, danach fallen Sie auf Free zurück."
     },
     {
       "question": "Bekomme ich Geld zurück?",
@@ -147,7 +147,7 @@
         "name": "Wie kündige ich Pro?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Jederzeit zum Ende der bezahlten Laufzeit, ohne Folgekosten."
+          "text": "Jederzeit mit sofortiger Wirkung, ohne Folgekosten."
         }
       },
       {
@@ -201,7 +201,7 @@
             "name": "Wie kündige ich Pro?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Jederzeit zum Ende der bezahlten Laufzeit, ohne Folgekosten."
+              "text": "Jederzeit mit sofortiger Wirkung, ohne Folgekosten."
             }
           },
           {

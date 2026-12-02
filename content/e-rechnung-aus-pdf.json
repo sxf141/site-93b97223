@@ -1,8 +1,8 @@
 {
   "title": "E-Rechnung aus PDF importieren (Pro) – E Rechnung Erstellen",
-  "description": "PDF-Rechnung hochladen, erkannte Felder prüfen, E-Rechnung herunterladen. Der Import läuft über die Cloud und gehört zu Pro.",
+  "description": "PDF-Rechnung hochladen, erkannte Felder prüfen, E-Rechnung herunterladen. PDFs mit Text liest Ihr Browser selbst, Scans liest die KI in Pro.",
   "h1": "E-Rechnung aus PDF importieren",
-  "heroText": "Sie haben die Rechnung schon als PDF, und daraus soll eine E-Rechnung werden. Laden Sie die Datei hoch, dazu geben Sie den Upload ausdrücklich frei, denn dieser eine Schritt läuft auf unserem Server. Danach prüfen Sie die erkannten Felder selbst und erzeugen die fertige Datei in Ihrem Browser. Der Import gehört zu Pro.",
+  "heroText": "Sie haben die Rechnung schon als PDF, und daraus soll eine E-Rechnung werden. Ihr Browser liest das PDF und erkennt die Rechnungsfelder – kostenlos und ohne Upload. Nur ein Scan ohne Text geht mit Ihrer Freigabe zur KI-Erkennung von Pro. Danach prüfen Sie die Felder selbst und erzeugen die fertige Datei in Ihrem Browser.",
   "ctas": [
     {
       "label": "PDF-Import freischalten – zu Pro",
@@ -19,11 +19,11 @@
     {
       "id": "tool",
       "title": "Der Import in drei Schritten",
-      "body": "Ein Cloud-Schritt liest die PDF aus, alles Weitere läuft auf Ihrem Gerät. Ohne Ihre Bestätigung wird nichts erzeugt.",
+      "body": "Ein PDF mit Textschicht wird direkt in Ihrem Browser gelesen, alles Weitere läuft ebenfalls auf Ihrem Gerät. Nur ein Scan geht mit Ihrer Freigabe an den Pro-Dienst. Ohne Ihre Bestätigung wird nichts erzeugt.",
       "items": [
         {
           "title": "Hochladen und freigeben",
-          "body": "Sie wählen die PDF-Rechnung aus und bestätigen den Upload ausdrücklich. Ohne diese Freigabe startet nichts, und der Import benötigt Pro."
+          "body": "Sie wählen die PDF-Rechnung aus. Ein PDF mit Text wird direkt in Ihrem Browser gelesen; nur bei einem Scan ohne Text fragt das Tool nach Ihrer ausdrücklichen Freigabe für die KI-Erkennung von Pro."
         },
         {
           "title": "Felder prüfen",
@@ -31,7 +31,7 @@
         },
         {
           "title": "Erzeugen und herunterladen",
-          "body": "Erst nach Ihrer Bestätigung entsteht die Datei: XRechnung-XML im UBL- oder CII-Format und ZUGFeRD als PDF/A-3, beide sofort herunterladbar."
+          "body": "Erst nach Ihrer Bestätigung entsteht die Datei: XRechnung-XML im UBL- oder CII-Format und ZUGFeRD als PDF/A-3, alle drei sofort herunterladbar."
         }
       ]
     },
@@ -44,7 +44,7 @@
   "faq": [
     {
       "question": "Warum läuft der Import nicht im Browser?",
-      "answer": "Eine PDF zuverlässig in Rechnungsfelder zu zerlegen, übersteigt, was ein Browser allein leisten kann. Ein stärkeres Cloud-Modell liest die Struktur der Datei; alles danach, Prüfung und Erzeugung der E-Rechnung, übernimmt wieder Ihr Gerät."
+      "answer": "Ein PDF mit Textschicht liest dieser Browser selbst (pdf.js) und erkennt daraus die Rechnungsfelder — kostenlos und ohne Upload. Bei Scans ohne Textschicht, komplexen Layouts oder wenn die Felder nicht sicher erkannt werden, liest das stärkere Cloud-Modell von Pro die Struktur der Datei — nur mit Ihrer Freigabe; alles danach, Prüfung und Erzeugung der E-Rechnung, übernimmt wieder Ihr Gerät."
     },
     {
       "question": "Brauche ich für den Import ein Konto?",
