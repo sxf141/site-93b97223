@@ -48,6 +48,19 @@
   --radius-control: var(--radius-control);
 }
 
+/* example button and its helper sentence each on their own line (never side by side) */
+.example-row {
+  display: grid;
+  gap: var(--sp-2, 8px);
+  justify-items: start;
+  margin: var(--space-2) 0 0;
+}
+.example-row .example-note {
+  font-size: var(--text-sm);
+  color: var(--ink-muted, #555);
+  line-height: 1.5;
+}
+
 /* example credit line under a tool's actions */
 .example-credit {
   margin: var(--space-2) 0 0;
