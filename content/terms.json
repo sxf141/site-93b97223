@@ -8,7 +8,7 @@
     {
       "id": "service",
       "title": "Was der Dienst leistet",
-      "body": "E Rechnung Erstellen erzeugt auf Ihrem Gerät XRechnung-XML im UBL- oder CII-Format sowie ZUGFeRD als PDF/A-3 nach EN 16931 und validiert hochgeladene Dateien dagegen. Pro erlaubt zusätzlich den Import von PDF-Rechnungen über eine Cloud-Konvertierung, begrenzt auf 20 Konvertierungen pro Monat. Der Upload einer PDF erfolgt nur mit Ihrer ausdrücklichen Zustimmung."
+      "body": "E Rechnung Erstellen erzeugt auf Ihrem Gerät XRechnung-XML im UBL- oder CII-Format sowie ZUGFeRD als PDF/A-3 nach EN 16931 und validiert hochgeladene Dateien dagegen. Pro erlaubt zusätzlich den Import von PDF-Rechnungen über eine Cloud-Konvertierung, begrenzt auf 20 Konvertierungen pro Monat. Der Upload einer PDF (nur Scan-PDFs im Pro-Import) erfolgt nur mit Ihrer ausdrücklichen Zustimmung."
     },
     {
       "id": "responsibility",
