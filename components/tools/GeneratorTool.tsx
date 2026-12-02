@@ -75,16 +75,17 @@ const EMPTY: Form = {
   paymentTerms: "",
 };
 
+// Same fictional sample as EMPTY, matching public/beispiele/rechnung.pdf.
 export const EXAMPLE_FORM: Form = {
-  invoiceNumber: "RE-2025-047",
-  invoiceDate: new Date().toISOString().slice(0, 10),
-  sellerName: "Musterbau GmbH",
+  invoiceNumber: "R-2025-047",
+  invoiceDate: "2025-11-14",
+  sellerName: "Musterbetrieb Holzbau GmbH",
   sellerVatId: "DE123456789",
-  buyerName: "Beispielhandel GmbH",
-  leitwegId: "991-01234-56",
-  description: "Beratungsleistung",
-  quantity: "1",
-  unitPrice: "200",
+  buyerName: "Beispiel AG",
+  leitwegId: "991-12345-67890-12",
+  description: "Treppenhaus-Insteg, Buche",
+  quantity: "12",
+  unitPrice: "84.50",
   vatRate: "19",
   klein: "no",
   sellerStreet: "Musterstraße 12",
@@ -164,7 +165,7 @@ function Fld({
 }
 
 export function GeneratorTool({ t }: { t: UiStrings }) {
-  const [form, setForm] = useState<Form>(EMPTY);
+  const [form, setForm] = useState<Form>(EXAMPLE_FORM);
   const [phase, setPhase] = useState<"idle" | "done" | "error">("idle");
   const [problems, setProblems] = useState<RuleRow[]>([]);
   const [computed, setComputed] = useState<ComputedInvoice | null>(null);

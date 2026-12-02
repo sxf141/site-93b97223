@@ -811,7 +811,7 @@ textarea.field {
    quiet photo and notes below it; the generator's form and result share one
    1440x900 screen (form left, result and downloads right). */
 .hero-head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--sp-6); align-items: end; }
-.home .hero { padding-top: var(--sp-4); padding-bottom: var(--sp-4); }
+.home .hero { padding-top: var(--sp-2); padding-bottom: var(--sp-3); }
 .home .hero h1 { max-width: 30ch; }
 .home .hero .lede { margin-top: var(--sp-2); }
 .home-grid { gap: var(--sp-4); }
@@ -842,6 +842,12 @@ textarea.field {
   .home-grid textarea.field { min-height: 38px; }
   .home-grid .tool-actions { margin-top: 0; }
   .home-grid .tool-actions .btn { min-height: 40px; padding: 8px 18px; }
+  .home-grid .gen-form .field, .home-grid .gen-form select.field { height: 38px; }
+  .home-grid .gen-form .example-credit { margin: 2px 0 0; font-size: 0.8rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .home .gen-more { padding: 8px 14px; }
+  .home .gen-more > summary { min-height: 36px; }
+  .home .gen-more[open] > summary { margin-bottom: 2px; }
+  .home .gen-more-grid { margin-top: 8px; }
   .gen-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
   .gen-result .tool-output { padding: var(--sp-3) var(--sp-4); }
   .gen-result .facts { padding: var(--sp-2) var(--sp-3); gap: 2px var(--sp-4); margin-bottom: var(--sp-3); }
