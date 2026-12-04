@@ -164,7 +164,9 @@ function Fld({
 }
 
 export function GeneratorTool({ t }: { t: UiStrings }) {
-  const [form, setForm] = useState<Form>(EMPTY);
+  // Opens pre-filled with the example data (owner decision 2026-12-04) so the
+  // first click never errors; a saved draft or seller profile still overrides.
+  const [form, setForm] = useState<Form>(EXAMPLE_FORM);
   const [phase, setPhase] = useState<"idle" | "done" | "error">("idle");
   const [problems, setProblems] = useState<RuleRow[]>([]);
   const [computed, setComputed] = useState<ComputedInvoice | null>(null);
