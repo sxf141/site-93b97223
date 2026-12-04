@@ -6,7 +6,15 @@ import type { UiStrings } from "@/lib/ui-strings";
 export const PROFILE_KEY = "erech-seller-profile";
 export const PROFILE_EVENT = "erech-profile-saved";
 
-export type SellerProfile = { company: string; vatId: string };
+export type SellerProfile = {
+  company: string;
+  vatId: string;
+  street?: string;
+  postcode?: string;
+  city?: string;
+  phone?: string;
+  email?: string;
+};
 
 export function readProfile(): SellerProfile | null {
   try {
@@ -17,6 +25,11 @@ export function readProfile(): SellerProfile | null {
     return {
       company: typeof parsed.company === "string" ? parsed.company : "",
       vatId: typeof parsed.vatId === "string" ? parsed.vatId : "",
+      street: typeof parsed.street === "string" ? parsed.street : "",
+      postcode: typeof parsed.postcode === "string" ? parsed.postcode : "",
+      city: typeof parsed.city === "string" ? parsed.city : "",
+      phone: typeof parsed.phone === "string" ? parsed.phone : "",
+      email: typeof parsed.email === "string" ? parsed.email : "",
     };
   } catch {
     return null;

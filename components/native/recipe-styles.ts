@@ -184,13 +184,15 @@ code, kbd { font-family: ui-monospace, monospace; font-size: 0.95em; }
   color: var(--text);
   font-size: var(--fs-small);
   font-weight: 500;
-  padding: 6px 2px;
+  padding: 6px 4px;
+  margin-right: 8px;
   border-bottom: 2px solid transparent;
 }
 .nav-link:hover { color: var(--accent); border-bottom-color: var(--accent-hover); }
 .nav-link[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
 .header-actions { display: flex; align-items: center; gap: var(--sp-3); }
 .menu-toggle { display: none; }
+.page-updated { margin-inline: 0; padding-inline: clamp(16px, 4vw, 32px); }
 .mobile-menu { display: none; }
 
 @media (max-width: 820px) {
