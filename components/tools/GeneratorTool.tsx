@@ -387,15 +387,6 @@ export function GeneratorTool({ t }: { t: UiStrings }) {
             onChange={(e) => set("buyerName", e.target.value)}
           />
         </Fld>
-        <Fld label={t.fldLeitwegId} bt="BT-10" hint={t.leitwegHint}>
-          <input
-            className="field"
-            data-tool-input="leitweg-id"
-            value={form.leitwegId}
-            onChange={(e) => set("leitwegId", e.target.value)}
-            autoComplete="off"
-          />
-        </Fld>
         <div className="tool-span2">
           <Fld label={t.fldItemDescription} bt="BT-153">
             <input
@@ -441,20 +432,29 @@ export function GeneratorTool({ t }: { t: UiStrings }) {
             <option value="0">{t.vat0}</option>
           </select>
         </Fld>
-        <Fld label={t.fldKleinunternehmer} bt="BT-121">
-          <select
-            className="field"
-            data-tool-input="kleinunternehmer"
-            value={form.klein}
-            onChange={(e) => set("klein", e.target.value)}
-          >
-            <option value="no">{t.kleinNo}</option>
-            <option value="yes">{t.kleinYes}</option>
-          </select>
-        </Fld>
         <details id="gen-more" className="gen-more tool-span2">
           <summary>Weitere Pflichtangaben für die XRechnung (Anschrift, Kontakt, Zahlung)</summary>
           <div className="tool-grid gen-more-grid">
+            <Fld label={t.fldLeitwegId} bt="BT-10" hint={t.leitwegHint}>
+              <input
+                className="field"
+                data-tool-input="leitweg-id"
+                value={form.leitwegId}
+                onChange={(e) => set("leitwegId", e.target.value)}
+                autoComplete="off"
+              />
+            </Fld>
+            <Fld label={t.fldKleinunternehmer} bt="BT-121">
+              <select
+                className="field"
+                data-tool-input="kleinunternehmer"
+                value={form.klein}
+                onChange={(e) => set("klein", e.target.value)}
+              >
+                <option value="no">{t.kleinNo}</option>
+                <option value="yes">{t.kleinYes}</option>
+              </select>
+            </Fld>
             <Fld label="Straße und Hausnummer des Verkäufers" bt="BT-35">
               <input className="field" type="text" data-tool-input="seller-street" value={form.sellerStreet} onChange={(e) => set("sellerStreet", e.target.value)} placeholder="Musterstraße 12" autoComplete="off" />
             </Fld>

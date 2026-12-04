@@ -696,6 +696,12 @@ textarea.field {
   border-bottom: 1px solid var(--edge);
 }
 .table tbody td { border-bottom: 1px solid var(--edge-soft); }
+/* keep short column heads (e.g. "EN 16931-Feld") on one line on phones;
+   the two-column BT table has room, wide tables scroll in .table-wrap */
+@media (max-width: 820px) {
+  .table thead th { white-space: nowrap; padding-inline: 10px; }
+  .table th, .table td { padding-inline: 10px; }
+}
 .table-note { font-size: var(--fs-note); color: var(--muted); margin: var(--sp-2) 0 0; }
 .faq-list { display: grid; gap: var(--sp-2); max-width: 880px; }
 .faq-item {
