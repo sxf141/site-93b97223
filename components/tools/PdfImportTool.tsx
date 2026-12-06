@@ -254,7 +254,7 @@ export function PdfImportTool({ t }: { t: UiStrings }) {
       data-tool="pdf-import"
       data-capability="pdf-import"
       data-operation="extract"
-      data-state={phase === "done" ? "done" : phase === "error" ? "error" : phase}
+      data-state={phase === "done" && staged ? "success" : phase}
       aria-label={t.piLabel}
     >
       <label
