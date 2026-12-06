@@ -96,7 +96,7 @@ export function extractInvoiceFields(raw: string): Fields {
     m(/(\d{1,2}\.\s?\d{1,2}\.\s?20\d{2})/);
   out.leitwegId = m(/Leitweg\s*-?\s*(?:ID|Kennung)?\s*[:#]?\s*([0-9A-Fa-f]{2}(?:[0-9A-Fa-f-]{6,})[0-9A-Fa-f])/);
   const vatIds = Array.from(
-    text.toUpperCase().matchAll(/(?:USt[\s-]*IdNr\.?|Umsatzsteuer[\s-]*Identifikationsnummer|VAT\s*(?:ID|No\.?))\s*[:.]?\s*([A-Z]{2}[\s\u00a0]?[A-Z0-9][A-Z0-9\s\u00a0]{4,16}[A-Z0-9])/g),
+    text.toUpperCase().matchAll(/(?:UST[\s-]*IDNR\.?|Umsatzsteuer[\s-]*Identifikationsnummer|VAT\s*(?:ID|No\.?))\s*[:.]?\s*([A-Z]{2}[\s\u00a0]?[A-Z0-9][A-Z0-9 \t\u00a0]{4,16}[A-Z0-9])/g),
     (x) => x[1].replace(/\s+/g, ""),
   );
   out.sellerVatId = vatIds[0] ?? "";
@@ -104,10 +104,7 @@ export function extractInvoiceFields(raw: string): Fields {
   out.kleinunternehmer = /\u00a7\s*19|Kleinunternehmer|no VAT|small business/i.test(flat);
   out.vatRate = m(/(\d{1,2})\s*%\s*(?:MwSt|USt|Umsatzsteuer|VAT)/i) || m(/(?:MwSt|USt|Umsatzsteuer|VAT)[^%]{0,20}?(\d{1,2})\s*%/i);
   out.itemUnitPrice =
-    m(/Einzelpreis\s*[:.]?\s*(\d{1,3}(?:[.\u00a0]\d{3})*[.,]\d{2})\s*(?:€|EUR)/i) ||
-    m(/(?:Gesamt(?:betrag)?|Summe|Gesamtsumme|Rechnungsbetrag|Total|Amount due)[^0-9\n]{0,40}?(\d{1,3}(?:[.\u00a0]\d{3})*,\d{2})\s*(?:€|EUR)/i) ||
-    m(/(?:€|EUR)\s?(\d{1,3}(?:[.\u00a0]\d{3})*,\d{2})/) ||
-    m(/(\d{1,3}(?:[.\u00a0]\d{3})*,\d{2})\s*(?:€|EUR)/);
+    m(/(?:Einzelpreis|Stückpreis|Unit price)\s*[:.]?\s*(\d+(?:[.,]\d{2})?)\s*(?:€|EUR)/i);
   out.itemQuantity =
     m(/(?:Menge|Anzahl|Qty)\s*[:.]?\s*(\d+[.,]?\d*)/i) ||
     m(/(\d+[.,]?\d*)\s*(?:Stück|Stueck|Std\.?|Stunden|h|x)\b/i) ||

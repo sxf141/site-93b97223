@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
+import examplePdf from "@/lib/example-invoice.json";
 import { trackEvent } from "@/lib/analytics";
 import { extractInvoiceFields, readPdfLocally } from "@/lib/pdf-local";
 
@@ -40,7 +41,7 @@ function Fld({
   );
 }
 
-export function PdfImportTool({ t }: { t: UiStrings }) {
+export function PdfImportTool({ t, scanEnabled = false }: { t: UiStrings; scanEnabled?: boolean }) {
   const [consent, setConsent] = useState(false);
   const [consentErr, setConsentErr] = useState(false);
   const [file, setFile] = useState<File | null>(null);
@@ -89,18 +90,9 @@ export function PdfImportTool({ t }: { t: UiStrings }) {
 
   // The site's own sample invoice (public/beispiele/rechnung.pdf): a real
   // one-page PDF invoice, free to use, made for this tool.
-  async function loadExample() {
-    trackEvent("tool_started", { tool: "pdf-import", source: "example" });
-    try {
-      const res = await fetch("/beispiele/rechnung.pdf", { credentials: "same-origin" });
-      if (!res.ok) throw new Error(String(res.status));
-      const blob = await res.blob();
-      onPick(new File([blob], "rechnung.pdf", { type: "application/pdf" }));
-    } catch {
-      setPhase("error");
-      setErrMsg(t.piRequestFailed);
-      setActions("both");
-    }
+  function loadExample() {
+    const bytes = Uint8Array.from(atob(examplePdf), (c) => c.charCodeAt(0));
+    onPick(new File([bytes], "rechnung.pdf", { type: "application/pdf" }));
   }
 
   function fail(msg: string, at: "upload" | "read" | "check", acts: "none" | "retry" | "manual" | "both") {
@@ -135,6 +127,7 @@ export function PdfImportTool({ t }: { t: UiStrings }) {
   // the device. Only a scan (no text layer) goes to the Pro reading channel,
   // and only with the visitor's consent.
   async function run() {
+    setStaged(null);
     setFileErr(false);
     setConsentErr(false);
     setErrMsg(null);
@@ -175,6 +168,10 @@ export function PdfImportTool({ t }: { t: UiStrings }) {
     }
     if (local.kind === "unreadable") {
       fail(t.piUnreadable, "read", "both");
+      return;
+    }
+    if (!scanEnabled) {
+      fail(t.piGateSoon, "read", "manual");
       return;
     }
     if (!consent) {
@@ -295,6 +292,19 @@ export function PdfImportTool({ t }: { t: UiStrings }) {
           </span>
         ) : null}
       </label>
+      <div className="tool-actions">
+        <button
+          type="button"
+          className="btn btn-primary"
+          data-tool-primary
+          data-primary="true"
+          data-jtbd-action
+          aria-disabled={!file || phase === "working" ? true : undefined}
+          onClick={() => void run()}
+        >
+          {phase === "working" ? t.workingLabel : t.piPrimary}
+        </button>
+      </div>
       <p className="example-row">
         <button
           type="button"
@@ -343,19 +353,6 @@ export function PdfImportTool({ t }: { t: UiStrings }) {
           {t.piUsage}: {usage.used} / {usage.limit}
         </p>
       ) : null}
-      <div className="tool-actions">
-        <button
-          type="button"
-          className="btn btn-primary"
-          data-tool-primary
-          data-primary="true"
-          data-jtbd-action
-          aria-disabled={!file || phase === "working" ? true : undefined}
-          onClick={() => void run()}
-        >
-          {phase === "working" ? t.workingLabel : t.piPrimary}
-        </button>
-      </div>
       {phase === "error" && errMsg ? (
         <div className="tool-output">
           <div className="error-card" role="alert" data-tool-output>

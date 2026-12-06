@@ -2,10 +2,10 @@
   "title": "E-Rechnung aus PDF importieren (Pro) – E Rechnung Erstellen",
   "description": "PDF-Rechnung hochladen, erkannte Felder prüfen, E-Rechnung herunterladen. PDFs mit Text liest Ihr Browser selbst, Scans liest die KI in Pro.",
   "h1": "E-Rechnung aus PDF importieren",
-  "heroText": "Sie haben die Rechnung schon als PDF, und daraus soll eine E-Rechnung werden. Ihr Browser liest das PDF und erkennt die Rechnungsfelder – kostenlos und ohne Upload. Nur ein Scan ohne Text geht mit Ihrer Freigabe zur KI-Erkennung von Pro. Danach prüfen Sie die Felder selbst und erzeugen die fertige Datei in Ihrem Browser.",
+  "heroText": "Wählen Sie eine Rechnung mit markierbarem Text. Prüfen Sie die erkannten Daten und erstellen Sie daraus eine XRechnung oder ein ZUGFeRD-PDF.",
   "ctas": [
     {
-      "label": "PDF-Import freischalten – zu Pro",
+      "label": "Was Pro für Scans bieten soll",
       "href": "/pricing/",
       "primary": true
     },
@@ -19,19 +19,19 @@
     {
       "id": "tool",
       "title": "Der Import in drei Schritten",
-      "body": "Ein PDF mit Textschicht wird direkt in Ihrem Browser gelesen, alles Weitere läuft ebenfalls auf Ihrem Gerät. Nur ein Scan geht mit Ihrer Freigabe an den Pro-Dienst. Ohne Ihre Bestätigung wird nichts erzeugt.",
+      "body": "Eine PDF-Rechnung zeigt, was abgerechnet wurde. Für eine E-Rechnung müssen diese Angaben auch als strukturierte Daten vorliegen. Der Import erspart Ihnen das Abtippen der erkannten Felder; die Kontrolle bleibt bei Ihnen.",
       "items": [
         {
-          "title": "Hochladen und freigeben",
-          "body": "Sie wählen die PDF-Rechnung aus. Ein PDF mit Text wird direkt in Ihrem Browser gelesen; nur bei einem Scan ohne Text fragt das Tool nach Ihrer ausdrücklichen Freigabe für die KI-Erkennung von Pro."
+          "title": "PDF auswählen",
+          "body": "Öffnen Sie die Rechnung und versuchen Sie, eine Textzeile zu markieren. Gelingt das, wählen Sie die PDF-Datei oben aus. Ihr Browser liest den Text auf Ihrem Gerät. Ein reiner Bildscan lässt sich hier noch nicht auslesen."
         },
         {
           "title": "Felder prüfen",
-          "body": "Verkäufer, Käufer, Positionen und Zahlungsdaten erscheinen nach und nach in einer editierbaren Form. Korrigieren Sie jeden Wert direkt in der Form."
+          "body": "Vergleichen Sie Rechnungsnummer, Datum, Verkäufer und Käufer mit dem Original. Das Formular hat Platz für eine Position: Prüfen Sie Menge und Netto-Einzelpreis, bevor Sie die Daten übernehmen."
         },
         {
           "title": "Erzeugen und herunterladen",
-          "body": "Erst nach Ihrer Bestätigung entsteht die Datei: XRechnung-XML im UBL- oder CII-Format und ZUGFeRD als PDF/A-3, alle drei sofort herunterladbar."
+          "body": "Übernehmen Sie die geprüften Felder ins Rechnungsformular. Ergänzen Sie fehlende Angaben, prüfen Sie den Steuersatz und erzeugen Sie die Dateien. Anschließend wählen Sie den Download für Ihren Empfänger."
         }
       ]
     },
@@ -43,12 +43,12 @@
   ],
   "faq": [
     {
-      "question": "Warum läuft der Import nicht im Browser?",
-      "answer": "Ein PDF mit Textschicht liest dieser Browser selbst (pdf.js) und erkennt daraus die Rechnungsfelder — kostenlos und ohne Upload. Bei Scans ohne Textschicht, komplexen Layouts oder wenn die Felder nicht sicher erkannt werden, liest das stärkere Cloud-Modell von Pro die Struktur der Datei — nur mit Ihrer Freigabe; alles danach, Prüfung und Erzeugung der E-Rechnung, übernimmt wieder Ihr Gerät."
+      "question": "Kann ich ein eingescanntes PDF verwenden?",
+      "answer": "Nein, der kostenlose Import benötigt eine Textschicht. Wenn Sie nur ein Foto oder einen Scan haben, fragen Sie nach der ursprünglichen PDF-Datei oder geben Sie die Rechnungsdaten im Formular selbst ein. Es wird nichts zur Texterkennung hochgeladen."
     },
     {
       "question": "Brauche ich für den Import ein Konto?",
-      "answer": "Ein Konto entsteht erst mit dem Kauf von Pro. Für die Free-Stufe, in der Sie alle Daten selbst eingeben, brauchen Sie keine Anmeldung."
+      "answer": "Nein. Text-PDFs können Sie ohne Anmeldung einlesen, bearbeiten und als E-Rechnung exportieren. Ihre Rechnungsdaten bleiben dabei auf Ihrem Gerät."
     }
   ],
   "schema": {

@@ -127,7 +127,7 @@ export const UI_STRINGS = {
     homeMoreToolsText:
       "Drei weitere Wege zur E-Rechnung, ebenfalls ohne Anmeldung: eine fertige XML- oder PDF-Rechnung prüfen, ein Rechnungs-PDF importieren (Pro, 20 Importe im Monat) oder uns eine Frage stellen.",
     piGateSoon:
-      "Der PDF-Import gehört zu Pro (20 Importe im Monat). Pro ist noch nicht freigeschaltet, deshalb ist der Import derzeit nicht möglich. Geben Sie die Rechnungsdaten bitte direkt in das Formular ein.",
+      "Dieser Scan enthält keinen lesbaren Rechnungstext. Die Scan-Erkennung mit Pro ist noch nicht verfügbar. Wählen Sie ein Text-PDF oder geben Sie die Daten im Formular ein.",
     piNotPdf:
       "Das ist keine lesbare Rechnung im PDF-Format. Bitte wählen Sie eine PDF-Datei mit Rechnungstext (Endung .pdf, mindestens 1 KB) oder geben Sie die Rechnungsdaten von Hand ein. Hinweis: Text-PDFs lesen wir kostenlos im Browser; Scans liest die Pro-Funktion (Upgrade auf Pro, 20 Importe im Monat), die derzeit noch nicht freigeschaltet ist.",
     piUnreadable:
@@ -151,8 +151,8 @@ export const UI_STRINGS = {
       "Der Import ist fehlgeschlagen. Bitte erneut versuchen oder manuell eingeben.",
     piStagedTitle: "Übernommene Daten — bitte prüfen",
     piStagedHint:
-      "Jedes Feld ist editierbar. Korrigieren Sie, was nicht stimmt, dann erzeugen Sie die E-Rechnung wie oben.",
-    piThenGenerate: "Mit diesen Daten E-Rechnung erzeugen",
+      "Vergleichen Sie die Felder mit dem Original. Das Formular unterstützt eine Rechnungsposition. Bei mehreren Positionen ist der Entwurf unvollständig.",
+    piThenGenerate: "Geprüfte Daten ins Rechnungsformular übernehmen",
     piUsage: "Importe diesen Monat",
 
     // Seller profile

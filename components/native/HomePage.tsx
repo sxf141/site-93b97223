@@ -127,7 +127,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             <ValidatorTool t={t} />
           </div>
           <div>
-            <PdfImportTool t={t} />
+            <PdfImportTool t={t} scanEnabled={config.publicSalesAllowed} />
           </div>
           <div>
             <ContactFormTool t={t} />

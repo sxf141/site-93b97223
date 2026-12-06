@@ -200,7 +200,7 @@ export function GeneratorTool({ t }: { t: UiStrings }) {
       try {
         const draft = JSON.parse(raw) as Record<string, unknown>;
         window.localStorage.removeItem(DRAFT_KEY);
-        setForm((f) => ({ ...f, ...draftToForm(draft) }));
+        setForm({ ...EMPTY, ...draftToForm(draft) });
         setDraftInfo(t.genDraftLoaded);
       } catch {
         /* corrupted draft ignored */

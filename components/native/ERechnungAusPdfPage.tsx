@@ -24,8 +24,8 @@ export default function ERechnungAusPdfPage({ route, content, config }: NativeRo
           <h1>{content.h1}</h1>
           <p className="lede">{inlineCopy(content.heroText, "lede")}</p>
         </div>
-        <div className="container tool-solo stack-lg">
-          <PdfImportTool t={t} />
+        <div id="pdf-import" className="container tool-solo stack-lg">
+          <PdfImportTool t={t} scanEnabled={config.publicSalesAllowed} />
           {(ctaPro || ctaManual) && (
             <p className="cluster">
               {ctaPro &&
@@ -55,6 +55,7 @@ export default function ERechnungAusPdfPage({ route, content, config }: NativeRo
           <SectionBlock key={s.id} s={s} />
         ))}
         <FaqBlock faq={content.faq} label={t.faqTitle} />
+        <div className="container"><a className="quiet-link" href="#pdf-import">Rechnungs-PDF importieren ↑</a></div>
       </main>
       <SiteFooter config={config} />
     </>
