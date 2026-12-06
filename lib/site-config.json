@@ -1574,8 +1574,7 @@
     "reason": "no_domain",
     "deferred": [
       "own_domain",
-      "google_sign_in",
-      "payment_platform"
+      "google_sign_in"
     ]
   }
 }
