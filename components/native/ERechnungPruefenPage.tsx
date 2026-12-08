@@ -23,7 +23,7 @@ export default function ERechnungPruefenPage({ route, content, config }: NativeR
           <h1>{content.h1}</h1>
           <p className="lede">{inlineCopy(content.heroText, "lede")}</p>
         </div>
-        <div className="container tool-solo stack-lg">
+        <div id="datei-pruefen" className="container tool-solo stack-lg">
           <ValidatorTool t={t} />
           {content.ctas && content.ctas.length > 0 && (
             <p className="cluster">
@@ -39,7 +39,7 @@ export default function ERechnungPruefenPage({ route, content, config }: NativeR
           <SectionBlock key={s.id} s={s} />
         ))}
         <FaqBlock faq={content.faq} label={t.faqTitle} />
-        <LastUpdated />
+        <LastUpdated iso={route.lastModified} />
       </main>
       <SiteFooter config={config} />
     </>

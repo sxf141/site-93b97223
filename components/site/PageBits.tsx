@@ -245,15 +245,11 @@ export function PageCss() {
   return <style>{PAGE_CSS}</style>;
 }
 
-// The site's last content update, rendered as a visible marker on every page
-// that needs one (the strategy commits a freshness date per page). Bump both
-// strings together whenever the copy changes.
-const LAST_UPDATED = { iso: "2026-11-29", shown: "29.11.2026" };
-
-export function LastUpdated() {
+// Prefer the route's content date; preserve the date of unchanged pages.
+export function LastUpdated({ iso = "2026-11-29" }: { iso?: string }) {
   return (
     <p className="page-updated">
-      Stand: <time dateTime={LAST_UPDATED.iso}>{LAST_UPDATED.shown}</time>
+      Stand: <time dateTime={iso}>{iso.split("-").reverse().join(".")}</time>
     </p>
   );
 }
