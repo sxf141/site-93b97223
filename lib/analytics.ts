@@ -8,6 +8,7 @@ export type SiteEventName =
   | "tool_started"
   | "tool_completed"
   | "file_downloaded"
+  | "paywall_shown"
   | "checkout"
   | "purchase"
   | "cancel_reason"

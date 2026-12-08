@@ -41,7 +41,45 @@ function Fld({
   );
 }
 
+// An off-screen result is not an impression. Keep the latch for this
+// mounting only: scrolling or editing consent is not another showing.
+function ScanLimitPrompt({ t, comingSoon }: { t: UiStrings; comingSoon: boolean }) {
+  const card = useRef<HTMLDivElement>(null);
+  const recorded = useRef(false);
+  useEffect(() => {
+    if (!card.current || recorded.current) return;
+    let visible = false;
+    const report = () => {
+      if (!visible || document.visibilityState !== "visible" || recorded.current) return;
+      recorded.current = true;
+      trackEvent("paywall_shown", { tool: "pdf-import", tier: "pro", reason: "free_scan_limit" });
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+      report();
+    }, { threshold: 0.5 });
+    observer.observe(card.current);
+    document.addEventListener("visibilitychange", report);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", report);
+    };
+  }, []);
+  return (
+    <div className="result-in" role="status" ref={card} data-tool-output>
+      <h3 className="result-title">Scan-Erkennung mit Pro</h3>
+      <p>Die kostenlose Version liest Text-PDFs. Für diesen Scan brauchen Sie die automatische Texterkennung von Pro. {comingSoon ? "Pro ist demnächst verfügbar." : null}</p>
+      <div className="error-actions">
+        <a className="quiet-link" href="/">{t.piToManual}</a>
+        <a className="quiet-link" href="/pricing/">Pro-Leistungen ansehen</a>
+      </div>
+    </div>
+  );
+}
+
 export function PdfImportTool({ t, scanEnabled = false }: { t: UiStrings; scanEnabled?: boolean }) {
+  const [scanGate, setScanGate] = useState(false);
+  const attempt = useRef(0);
   const [consent, setConsent] = useState(false);
   const [consentErr, setConsentErr] = useState(false);
   const [file, setFile] = useState<File | null>(null);
@@ -78,6 +116,8 @@ export function PdfImportTool({ t, scanEnabled = false }: { t: UiStrings; scanEn
   }, []);
 
   function onPick(f: File) {
+    attempt.current++;
+    setScanGate(false);
     setFile(f);
     setFileMeta({ name: f.name, size: f.size });
     setFileErr(false);
@@ -127,6 +167,8 @@ export function PdfImportTool({ t, scanEnabled = false }: { t: UiStrings; scanEn
   // the device. Only a scan (no text layer) goes to the Pro reading channel,
   // and only with the visitor's consent.
   async function run() {
+    const id = ++attempt.current;
+    setScanGate(false);
     setStaged(null);
     setFileErr(false);
     setConsentErr(false);
@@ -162,6 +204,7 @@ export function PdfImportTool({ t, scanEnabled = false }: { t: UiStrings; scanEn
       return;
     }
     const local = await readPdfLocally(bytes);
+    if (id !== attempt.current) return;
     if (local.kind === "text") {
       applyFields(extractInvoiceFields(local.text) as unknown as Record<string, unknown>);
       return;
@@ -171,6 +214,7 @@ export function PdfImportTool({ t, scanEnabled = false }: { t: UiStrings; scanEn
       return;
     }
     if (!scanEnabled) {
+      setScanGate(true);
       fail(t.piGateSoon, "read", "manual");
       return;
     }
@@ -198,6 +242,8 @@ export function PdfImportTool({ t, scanEnabled = false }: { t: UiStrings; scanEn
       return;
     }
     const body = (await res.json().catch(() => null)) as { error?: string; fields?: unknown } | null;
+    if (id !== attempt.current) return;
+    if (res.status === 402 && body?.error === "plan_required") setScanGate(true);
     if (res.status === 401 || res.status === 403) {
       fail(t.piGateSoon, "read", "manual");
       return;
@@ -353,7 +399,9 @@ export function PdfImportTool({ t, scanEnabled = false }: { t: UiStrings; scanEn
           {t.piUsage}: {usage.used} / {usage.limit}
         </p>
       ) : null}
-      {phase === "error" && errMsg ? (
+      {phase === "error" && scanGate ? (
+        <div className="tool-output"><ScanLimitPrompt t={t} comingSoon={!scanEnabled} /></div>
+      ) : phase === "error" && errMsg ? (
         <div className="tool-output">
           <div className="error-card" role="alert" data-tool-output>
             <p>{errMsg}</p>

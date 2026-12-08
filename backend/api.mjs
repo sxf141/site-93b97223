@@ -181,6 +181,7 @@ async function handleEventPost(request, env) {
     return json({ error: "invalid_body" }, 400);
   }
   const name = typeof body?.name === "string" ? body.name : "";
+  if (name === "checkout_completed" || name === "purchase") return json({ error: "server_event_only" }, 422);
   if (!EVENT_NAME_RE.test(name)) return json({ error: "invalid_name" }, 422);
   const visit = request.headers.get("x-shipsite-qa-visit") || cookieValue(request, "shipsite_vid");
   if (visit && rateLimited(`event:${visit}`, 120)) return json({ error: "rate_limited" }, 429);
@@ -427,8 +428,43 @@ function paymentPausedAnswer(request) {
   return json({ error: "payment_not_configured", detail: "Der Verkauf ist derzeit pausiert." }, 503);
 }
 
-async function handlePayWebhook() {
-  return json({ error: "payment_not_configured", detail: "Der Verkauf ist derzeit pausiert." }, 503);
+// Only Waffo's signed initial paid subscription cycle is a conversion. A
+// checkout session by itself can complete without a charge (e.g. a trial).
+async function handlePayWebhook(request, env) {
+  const mode = { preview: "test", production: "prod" }[env.SHIPSITE_ENVIRONMENT];
+  if (!mode || !env.WAFFO_STORE_ID || !env.SHIPSITE_PROJECT_ID) {
+    return json({ error: "payment_not_configured" }, 503);
+  }
+  const signature = request.headers.get("x-waffo-signature");
+  if (!signature) return json({ error: "invalid_signature" }, 401);
+  let event;
+  try {
+    const { verifyWebhook } = await import("@waffo/pancake-ts");
+    event = verifyWebhook(await request.text(), signature, { environment: mode });
+  } catch {
+    return json({ error: "invalid_signature" }, 401);
+  }
+  return recordPaidCheckout(event, env, mode);
+}
+
+// Called only after signature verification. Never store invoice, buyer,
+// subscription or provider order identifiers as analytics properties.
+export async function recordPaidCheckout(event, env, mode) {
+  const d = event?.data;
+  if (event?.storeId !== env.WAFFO_STORE_ID || event?.mode !== mode ||
+      event.eventType !== "subscription.payment_succeeded" ||
+      d?.periodNumber !== 1 || d.paymentStatus !== "succeeded" ||
+      typeof d.chargedAmount !== "string" || !/^\d+(?:\.\d+)?$/.test(d.chargedAmount) || Number(d.chargedAmount) <= 0 ||
+      d.productMetadata?.shipsite_project_id !== env.SHIPSITE_PROJECT_ID ||
+      d.productMetadata?.shipsite_tier_id !== "pro" || typeof d.orderId !== "string" || !d.orderId) {
+    return json({ received: true });
+  }
+  if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+  await ensureSchema(env);
+  const id = await sha256Hex(JSON.stringify([mode, event.storeId, d.orderId]));
+  await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING")
+    .bind(`checkout_${id}`, "checkout_completed", "/", JSON.stringify({ tier: "pro" }), event.timestamp).run();
+  return json({ received: true });
 }
 
 // --- router ---------------------------------------------------------------
@@ -461,7 +497,7 @@ export async function handleApiRequest(request, env, ctx) {
       case route === "GET /api/pay/checkout" || route === "GET /api/pay/portal" || route === "GET /api/pay/return":
         return paymentPausedAnswer(request);
       case route === "POST /api/pay/webhook":
-        return handlePayWebhook();
+        return await handlePayWebhook(request, env);
       default:
         return json({ error: "not_found" }, 404);
     }
