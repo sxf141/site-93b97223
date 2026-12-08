@@ -111,10 +111,10 @@ export const UI_STRINGS = {
     // PDF import tool
     piLabel: "PDF-Import",
     piConsent:
-      "Ich gebe diesen Upload ausdrücklich frei. Nur dieser Schritt verlässt den Browser.",
+      "Ich bin einverstanden: Nur wenn das PDF keinen Text hat (Scan), darf es zum Lesen an den Pro-Dienst hochgeladen werden.",
     piPrimary: "PDF importieren",
     piDropTitle: "Rechnungs-PDF hierher ziehen",
-    piDropHint: "PDF mit Rechnungstext — der Inhalt wird serverseitig gelesen.",
+    piDropHint: "PDF mit Rechnungstext wird direkt in diesem Browser gelesen — nichts wird hochgeladen.",
     piStageUpload: "Hochladen",
     piStageRead: "Lesen",
     piStageCheck: "Prüfen",
@@ -127,10 +127,14 @@ export const UI_STRINGS = {
     homeMoreToolsText:
       "Drei weitere Wege zur E-Rechnung, ebenfalls ohne Anmeldung: eine fertige XML- oder PDF-Rechnung prüfen, ein Rechnungs-PDF importieren (Pro, 20 Importe im Monat) oder uns eine Frage stellen.",
     piGateSoon:
-      "Der PDF-Import gehört zu Pro (20 Importe im Monat). Pro ist noch nicht freigeschaltet, deshalb ist der Import derzeit nicht möglich. Geben Sie die Rechnungsdaten bitte direkt in das Formular ein.",
+      "Dieser Scan enthält keinen lesbaren Rechnungstext. Die Scan-Erkennung mit Pro ist noch nicht verfügbar. Wählen Sie ein Text-PDF oder geben Sie die Daten im Formular ein.",
     piNotPdf:
-      "Das ist keine lesbare Rechnung im PDF-Format. Bitte wählen Sie eine PDF-Datei (Endung .pdf, mindestens 1 KB) oder geben Sie die Rechnungsdaten von Hand ein.",
+      "Das ist keine lesbare Rechnung im PDF-Format. Bitte wählen Sie eine PDF-Datei mit Rechnungstext (Endung .pdf, mindestens 1 KB) oder geben Sie die Rechnungsdaten von Hand ein. Hinweis: Text-PDFs lesen wir kostenlos im Browser; Scans liest die Pro-Funktion (Upgrade auf Pro, 20 Importe im Monat), die derzeit noch nicht freigeschaltet ist.",
+    piUnreadable:
+      "Dieses PDF konnte nicht gelesen werden (kein Textlayer oder beschädigte Datei). Text-PDFs lesen wir kostenlos im Browser; Scans liest nur die Pro-Funktion (Upgrade auf Pro, 20 Importe im Monat), die derzeit noch nicht freigeschaltet ist. Bitte wählen Sie ein PDF mit Rechnungstext oder geben Sie die Rechnungsdaten von Hand ein.",
     piMissingFile: "PDF fehlt — bitte wählen Sie eine Datei.",
+    piNoText:
+      "In diesem PDF ist kein lesbarer Text (vermutlich ein Scan). Text-PDFs lesen wir kostenlos hier im Browser; Scans liest die Pro-Funktion (20 Importe im Monat) — dazu bitte das Häkchen setzen und erneut versuchen, oder die Rechnungsdaten von Hand eingeben.",
     piConsentShort: "Zustimmung fehlt",
     piConsentRequired:
       "Zustimmung fehlt: Bitte setzen Sie das Häkchen, damit der Upload starten darf.",
@@ -147,8 +151,8 @@ export const UI_STRINGS = {
       "Der Import ist fehlgeschlagen. Bitte erneut versuchen oder manuell eingeben.",
     piStagedTitle: "Übernommene Daten — bitte prüfen",
     piStagedHint:
-      "Jedes Feld ist editierbar. Korrigieren Sie, was nicht stimmt, dann erzeugen Sie die E-Rechnung wie oben.",
-    piThenGenerate: "Mit diesen Daten E-Rechnung erzeugen",
+      "Vergleichen Sie die Felder mit dem Original. Das Formular unterstützt eine Rechnungsposition. Bei mehreren Positionen ist der Entwurf unvollständig.",
+    piThenGenerate: "Geprüfte Daten ins Rechnungsformular übernehmen",
     piUsage: "Importe diesen Monat",
 
     // Seller profile
@@ -170,6 +174,8 @@ export const UI_STRINGS = {
     ctSending: "Senden …",
     ctSent:
       "Ihre Nachricht wurde gesendet. Wir antworten innerhalb von zwei Werktagen.",
+    ctInvalid:
+      "Bitte prüfen Sie beide Felder: eine gültige E-Mail-Adresse und eine Nachricht sind nötig.",
     ctError: "Senden fehlgeschlagen. Bitte erneut versuchen.",
     ctRateLimited:
       "Zu viele Nachrichten in kurzer Zeit. Bitte versuchen Sie es später erneut.",
@@ -197,9 +203,9 @@ export const UI_STRINGS = {
     privacyNoAccount:
       "Kein Konto, keine Anmeldung, kein Download-Zwang per E-Mail.",
     privacyOnlyImport:
-      "Nur der PDF-Import verlässt den Browser — mit Ihrer ausdrücklichen Freigabe.",
+      "Rechnungs-PDFs mit Text liest der Import direkt im Browser; nur ein Scan geht mit Ihrer Freigabe an den Pro-Dienst.",
     privacyOnlyImportShort:
-      "Nur der Import-Schritt verlässt den Browser — mit Ihrer Freigabe.",
+      "Text-PDFs bleiben im Browser; nur ein Scan geht mit Ihrer Freigabe an den Pro-Dienst.",
     resetConfirmation: "Felder geleert.",
 
     // Checkout is paused; used by pricing + pdf gate copy if ever needed

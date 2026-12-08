@@ -3,6 +3,7 @@ main = "worker.mjs"
 compatibility_date = "2026-07-01"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = true
+d1_databases = [{ binding = "DB", database_name = "erech-production", database_id = "a202f3e0-8114-4103-a70e-167affbe99de", migrations_dir = "migrations" }]
 
 [assets]
 directory = "dist"
@@ -15,8 +16,10 @@ not_found_handling = "404-page"
 [observability]
 enabled = true
 
+
 [version_metadata]
 binding = "CF_VERSION_METADATA"
+
 
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-2ff87fe8-688-site-93b97223.shipsite-preview.dev"

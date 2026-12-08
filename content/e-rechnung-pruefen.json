@@ -68,12 +68,8 @@
           "body": "Die Prüfung sagt nichts darüber, ob ein bestimmter Empfänger die Datei annimmt oder welche Transportroute er verlangt."
         },
         {
-          "title": "Kein Prüfen von Papier-PDFs",
-          "body": "Ein gewöhnliches PDF ohne eingebettetes E-Rechnungs-XML ist kein Prüfgegenstand. Aus einem PDF lassen Sie sich mit der [Pro-Version](/e-rechnung-aus-pdf/) eine echte E-Rechnung machen."
-        },
-        {
-          "title": "Keine Prüfung des Erzeugungsformulars",
-          "body": "Wer lieber prüft als erzeugt, erstellt die Rechnung mit dem [Formular auf der Startseite](/) und kommt hierher, wenn der Empfänger eine Datei zurückgegeben hat."
+          "title": "PDF ohne Rechnungs-XML",
+          "body": "Bei einem Hybrid-PDF wie ZUGFeRD finden Sie im Anhang des PDFs eine XML-Datei mit den Rechnungsdaten. Dieses PDF können Sie wie eine strukturierte XML-Rechnung direkt hier prüfen. Zeigt das PDF nur die Rechnung, fehlt dem Prüfer der strukturierte Datensatz – auch wenn sich Text markieren lässt."
         }
       ]
     }
@@ -82,6 +78,10 @@
     {
       "question": "Kann ich auch eine Datei prüfen, die ich nicht hier erstellt habe?",
       "answer": "Ja. Jede E-Rechnung, die ein anderes Programm erzeugt hat, kann hier validiert werden – das Format ist standardisiert, nicht werkzeugabhängig. Der Bericht hilft Ihnen, die Datei genau in dem Programm zu korrigieren, in dem sie entstanden ist: Befund abgleichen, Feld oder Rechnungsposten ändern, erneut exportieren und hier ein zweites Mal prüfen."
+    },
+    {
+      "question": "Wie erstelle ich eine E-Rechnung aus PDF?",
+      "answer": "Ist der Rechnungstext markierbar, kann der [PDF-Import](/e-rechnung-aus-pdf/) Daten aus einer Datei bis 5 MB im Browser in Formularfelder übernehmen. Bei einem Scan oder wenn der Import nicht gelingt, tragen Sie die Daten selbst im [Rechnungsformular](/) ein.\n\nGleichen Sie Verkäufer- und Käuferdaten, Positionssummen und Umsatzsteuer mit dem Original ab. Exportieren Sie dann die Rechnung als strukturierte XML-Datei und [prüfen Sie die XML hier](#datei-pruefen)."
     }
   ],
   "schema": {

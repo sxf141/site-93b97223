@@ -70,7 +70,7 @@
       "copyContractRef": "copy:51235f8790e5b51d9cd4356b987b7771b29474d783b39dc50c4feea01623971b",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-29"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/e-rechnung-aus-pdf/",
@@ -389,12 +389,12 @@
               "children": [
                 {
                   "type": "hero",
-                  "variant": "表头式标题：一行 h1 与一句导语，无大图无眉行",
+                  "variant": "header-style title: one h1 line and one lede, no hero image, no eyebrow",
                   "emphasis": "lead"
                 },
                 {
                   "type": "tool",
-                  "variant": "整站唯一的表单卡：BT 编号作字段边注，实心绿主按钮；报告与三份下载出现在卡内下方",
+                  "variant": "the only form card on the site: BT numbers as field side-notes, solid green primary button; report and three downloads appear inside the card below",
                   "source": "tool",
                   "capability": "e-rechnung-generator"
                 }
@@ -408,13 +408,13 @@
               "children": [
                 {
                   "type": "media",
-                  "variant": "安静的 Beleg 照片小图，证明表单文书世界",
+                  "variant": "a quiet small photo of a receipt, proof of the document world of the form",
                   "source": "tool",
-                  "motion": "进入时 8px 上移淡入"
+                  "motion": "fade in with an 8px upward move on entry"
                 },
                 {
                   "type": "statusStrip",
-                  "variant": "Datenspur：三行短句说明数据不出浏览器、无账号、点击即下载",
+                  "variant": "Datenspur: three short lines saying the data never leaves the browser, no account, click to download",
                   "source": "tool",
                   "emphasis": "quiet"
                 }
@@ -427,13 +427,13 @@
           "children": [
             {
               "type": "steps",
-              "variant": "四个编号步骤，步骤号与 BT 边注同一小字风格",
+              "variant": "four numbered steps, step numbers in the same small type as the BT side-notes",
               "source": "how-it-works",
               "span": 7
             },
             {
               "type": "cards",
-              "variant": "「不做什么」的朴素卡片，每张一句话，无图标",
+              "variant": "plain cards for what the tool does not do, one sentence each, no icons",
               "source": "limitations",
               "span": 5
             }
@@ -766,12 +766,12 @@
                 "children": [
                   {
                     "type": "hero",
-                    "variant": "表头式标题：一行 h1 与一句导语，无大图无眉行",
+                    "variant": "header-style title: one h1 line and one lede, no hero image, no eyebrow",
                     "emphasis": "lead"
                   },
                   {
                     "type": "tool",
-                    "variant": "整站唯一的表单卡：BT 编号作字段边注，实心绿主按钮；报告与三份下载出现在卡内下方",
+                    "variant": "the only form card on the site: BT numbers as field side-notes, solid green primary button; report and three downloads appear inside the card below",
                     "source": "tool",
                     "capability": "e-rechnung-generator"
                   }
@@ -785,13 +785,13 @@
                 "children": [
                   {
                     "type": "media",
-                    "variant": "安静的 Beleg 照片小图，证明表单文书世界",
+                    "variant": "a quiet small photo of a receipt, proof of the document world of the form",
                     "source": "tool",
-                    "motion": "进入时 8px 上移淡入"
+                    "motion": "fade in with an 8px upward move on entry"
                   },
                   {
                     "type": "statusStrip",
-                    "variant": "Datenspur：三行短句说明数据不出浏览器、无账号、点击即下载",
+                    "variant": "Datenspur: three short lines saying the data never leaves the browser, no account, click to download",
                     "source": "tool",
                     "emphasis": "quiet"
                   }
@@ -804,13 +804,13 @@
             "children": [
               {
                 "type": "steps",
-                "variant": "四个编号步骤，步骤号与 BT 边注同一小字风格",
+                "variant": "four numbered steps, step numbers in the same small type as the BT side-notes",
                 "source": "how-it-works",
                 "span": 7
               },
               {
                 "type": "cards",
-                "variant": "「不做什么」的朴素卡片，每张一句话，无图标",
+                "variant": "plain cards for what the tool does not do, one sentence each, no icons",
                 "source": "limitations",
                 "span": 5
               }
@@ -1574,8 +1574,10 @@
     "reason": "no_domain",
     "deferred": [
       "own_domain",
-      "google_sign_in",
-      "payment_platform"
+      "google_sign_in"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-LMNY443CNW"
   }
 }

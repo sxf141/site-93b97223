@@ -32,7 +32,8 @@ CREATE TABLE IF NOT EXISTS shipsite_events (
   name TEXT NOT NULL,
   path TEXT,
   props TEXT,
-  occurred_at TEXT NOT NULL
+  occurred_at TEXT NOT NULL,
+  sid TEXT
 );
 
 CREATE INDEX IF NOT EXISTS idx_events_occurred ON shipsite_events (occurred_at);

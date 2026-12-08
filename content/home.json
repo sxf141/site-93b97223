@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "Rechnungsformular",
-      "body": "Füllen Sie das Formular aus und laden Sie die fertige Datei herunter. Der erste Schritt ist das Formular: Verkäufer, Käufer, Rechnungspositionen und Zahlungsinformationen werden auf die festen Feldnummern (BT) des Standards EN 16931 abgebildet.",
+      "body": "Füllen Sie das Formular aus und laden Sie die fertige Datei herunter. Der erste Schritt ist das Formular: Verkäufer, Käufer, Rechnungspositionen und Steuersatz werden auf die festen Feldnummern (BT) des Standards EN 16931 abgebildet.",
       "items": [
         {
           "title": "Zwei Dateien, ein Durchlauf",

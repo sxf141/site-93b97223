@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import type { UiStrings } from "@/lib/ui-strings";
 
 type ContactState = "idle" | "sending" | "sent" | "error" | "limited";
@@ -23,7 +24,9 @@ export function ContactFormTool({ t }: { t: UiStrings }) {
           ? t.ctError
           : state === "limited"
             ? t.ctRateLimited
-            : "";
+            : emailErr || messageErr
+              ? t.ctInvalid
+              : "";
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -33,7 +36,9 @@ export function ContactFormTool({ t }: { t: UiStrings }) {
     setEmailErr(badEmail);
     setMessageErr(emptyMsg);
     if (badEmail || emptyMsg) {
-      setState("idle");
+      // The form is cleared after a send: a press on the emptied form keeps
+      // the confirmation the visitor already has.
+      if (!(state === "sent" && emptyMsg && email.trim().length === 0)) setState("idle");
       return;
     }
     setState("sending");
@@ -48,13 +53,13 @@ export function ContactFormTool({ t }: { t: UiStrings }) {
         return;
       }
       if (!res.ok) {
-        setState("error");
+        trackEvent("task_error",{reason:"contact_send_failed"}); setState("error");
         return;
       }
       setState("sent");
       setMessage("");
     } catch {
-      setState("error");
+      trackEvent("task_error",{reason:"contact_send_failed"}); setState("error");
     }
   }
 
