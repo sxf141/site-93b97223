@@ -11,7 +11,9 @@
     "/images/entities/cmp-validate.svg",
     "/images/entities/cmp-profile.svg",
     "/images/entities/cmp-pdfimport.svg",
-    "/images/entities/cmp-signin.svg"
+    "/images/entities/cmp-signin.svg",
+    "/images/beispielrechnung-druckbild.webp",
+    "/images/xrechnung-xml-kopfdaten.webp"
   ],
   "missing": []
 }

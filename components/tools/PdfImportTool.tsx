@@ -171,6 +171,7 @@ export function PdfImportTool({ t, scanEnabled = false }: { t: UiStrings; scanEn
     setStage("check");
     setPhase("done");
     trackEvent("result", { tool: "pdf-import" });
+    trackEvent("task_complete", { tool: "pdf-import" });
   }
 
   // The free path reads a text PDF in this browser (pdf.js); nothing leaves
@@ -199,6 +200,7 @@ export function PdfImportTool({ t, scanEnabled = false }: { t: UiStrings; scanEn
     setPhase("working");
     setStage("upload");
     trackEvent("tool_start", { tool: "pdf-import" });
+    trackEvent("task_start", { tool: "pdf-import" });
     let bytes: Uint8Array;
     try {
       bytes = new Uint8Array(await file.arrayBuffer());

@@ -46,6 +46,7 @@ export function ValidatorTool({ t }: { t: UiStrings }) {
     setPhase("working");
     setErrMsg(null);
     trackEvent("tool_start", { tool: "e-rechnung-validator" });
+    trackEvent("task_start", { tool: "e-rechnung-validator" });
     try {
       const bytes = new Uint8Array(await target.arrayBuffer());
       const p = await parseInvoiceFile({ name: target.name, bytes });
@@ -54,6 +55,7 @@ export function ValidatorTool({ t }: { t: UiStrings }) {
       setReport(rep);
       setPhase("done");
       trackEvent("result", { tool: "e-rechnung-validator" });
+      trackEvent("task_complete", { tool: "e-rechnung-validator" });
     } catch (err) {
       setParsed(null);
       setReport([]);

@@ -90,3 +90,6 @@
 .gen-more[open] > summary {
   margin-bottom: 4px;
 }
+
+/* Make provider names legible inside the scrollable cost comparison. */
+#tool-vergleich .table th:first-child { min-width: 13rem; }

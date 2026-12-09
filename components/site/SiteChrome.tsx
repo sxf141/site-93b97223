@@ -55,7 +55,7 @@ export function SiteHeader({
               href={link.href}
               aria-current={isCurrent(link.href, path) ? "page" : undefined}
             >
-              {link.label}
+              {link.label}{" "}
             </a>
           ))}
         </nav>
@@ -70,7 +70,7 @@ export function SiteHeader({
             href={link.href}
             aria-current={isCurrent(link.href, path) ? "page" : undefined}
           >
-            {link.label}
+            {link.label}{" "}
           </a>
         ))}
       </nav>
