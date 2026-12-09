@@ -8,6 +8,8 @@ import { extractInvoiceFields, readPdfLocally } from "@/lib/pdf-local";
 
 const DRAFT_KEY = "erech-invoice-draft";
 const MAX_BYTES = 5 * 1024 * 1024;
+// The paid reading channel succeeding is a paid use: report it once per page.
+let paidUseReported = false;
 
 type Staged = Record<string, string>;
 
@@ -41,38 +43,46 @@ function Fld({
   );
 }
 
-// An off-screen result is not an impression. Keep the latch for this
-// mounting only: scrolling or editing consent is not another showing.
-function ScanLimitPrompt({ t, comingSoon }: { t: UiStrings; comingSoon: boolean }) {
-  const card = useRef<HTMLDivElement>(null);
-  const recorded = useRef(false);
-  useEffect(() => {
-    if (!card.current || recorded.current) return;
-    let visible = false;
-    const report = () => {
-      if (!visible || document.visibilityState !== "visible" || recorded.current) return;
-      recorded.current = true;
-      trackEvent("paywall_shown", { tool: "pdf-import", tier: "pro", reason: "free_scan_limit" });
-    };
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting && entry.intersectionRatio >= 0.5;
-      report();
-    }, { threshold: 0.5 });
-    observer.observe(card.current);
-    document.addEventListener("visibilitychange", report);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", report);
-    };
-  }, []);
+// The paywall card at the free-limit moment. It carries the data-shipsite
+// marks; the one funnel delegate (lib/analytics.ts) reports paywall_shown
+// and cta_click from them — never a hand-coded event here. While sales are
+// paused (publicSalesAllowed false) it keeps the quiet pricing links.
+function ScanLimitPrompt({ t, comingSoon, salesOn }: { t: UiStrings; comingSoon: boolean; salesOn: boolean }) {
   return (
-    <div className="result-in" role="status" ref={card} data-tool-output>
-      <h3 className="result-title">Scan-Erkennung mit Pro</h3>
-      <p>Die kostenlose Version liest Text-PDFs. Für diesen Scan brauchen Sie die automatische Texterkennung von Pro. {comingSoon ? "Pro ist demnächst verfügbar." : null}</p>
-      <div className="error-actions">
-        <a className="quiet-link" href="/">{t.piToManual}</a>
-        <a className="quiet-link" href="/pricing/">Pro-Leistungen ansehen</a>
-      </div>
+    <div
+      className="result-in"
+      role="status"
+      data-tool-output
+      data-shipsite-paywall
+      data-shipsite-moment="limit"
+      data-shipsite-offer="pro"
+    >
+      <h3 className="result-title">{salesOn ? t.payOfferHeadline : "Scan-Erkennung mit Pro"}</h3>
+      <p>
+        Die kostenlose Version liest Text-PDFs. Für diesen Scan brauchen Sie die automatische
+        Texterkennung von Pro: 20 KI-PDF-Importe im Monat, 10 PDFs im Batch, 200 Rechnungen im
+        Cloud-Archiv. {comingSoon ? "Pro ist demnächst verfügbar." : null}
+      </p>
+      {salesOn ? (
+        <div className="tool-actions offer-block">
+          <a
+            className="btn btn-primary btn-block"
+            href="/api/pay/checkout?plan=pro"
+            data-product="pro"
+            data-shipsite-cta
+            data-shipsite-moment="limit"
+            data-shipsite-offer="pro"
+          >
+            {t.payProCta}
+          </a>
+          <p className="offer-terms">{t.payCancelAnytime}</p>
+        </div>
+      ) : (
+        <div className="error-actions">
+          <a className="quiet-link" href="/">{t.piToManual}</a>
+          <a className="quiet-link" href="/pricing/">Pro-Leistungen ansehen</a>
+        </div>
+      )}
     </div>
   );
 }
@@ -160,7 +170,7 @@ export function PdfImportTool({ t, scanEnabled = false }: { t: UiStrings; scanEn
     setStaged(next);
     setStage("check");
     setPhase("done");
-    trackEvent("tool_completed", { tool: "pdf-import" });
+    trackEvent("result", { tool: "pdf-import" });
   }
 
   // The free path reads a text PDF in this browser (pdf.js); nothing leaves
@@ -188,7 +198,7 @@ export function PdfImportTool({ t, scanEnabled = false }: { t: UiStrings; scanEn
     }
     setPhase("working");
     setStage("upload");
-    trackEvent("tool_started", { tool: "pdf-import" });
+    trackEvent("tool_start", { tool: "pdf-import" });
     let bytes: Uint8Array;
     try {
       bytes = new Uint8Array(await file.arrayBuffer());
@@ -249,6 +259,8 @@ export function PdfImportTool({ t, scanEnabled = false }: { t: UiStrings; scanEn
       return;
     }
     if (res.status === 402 && body?.error !== "plan_required") {
+      // Free monthly quota hit: the paywall moment sits with the error.
+      setScanGate(true);
       fail(t.piLimitReached, "upload", "manual");
       return;
     }
@@ -274,6 +286,23 @@ export function PdfImportTool({ t, scanEnabled = false }: { t: UiStrings; scanEn
     if (!fields) {
       fail(t.piRequestFailed, "read", "both");
       return;
+    }
+    if (!paidUseReported) {
+      // Once per buyer, not once per page load: the flag survives a reload
+      // on this device.
+      try {
+        if (localStorage.getItem("shipsite_paid_use") === "1") {
+          paidUseReported = true;
+        } else {
+          localStorage.setItem("shipsite_paid_use", "1");
+        }
+      } catch {
+        /* storage unavailable — report once for this page load */
+      }
+    }
+    if (!paidUseReported) {
+      paidUseReported = true;
+      trackEvent("first_paid_use", { plan_id: "pro" });
     }
     applyFields(fields);
   }
@@ -400,7 +429,7 @@ export function PdfImportTool({ t, scanEnabled = false }: { t: UiStrings; scanEn
         </p>
       ) : null}
       {phase === "error" && scanGate ? (
-        <div className="tool-output"><ScanLimitPrompt t={t} comingSoon={!scanEnabled} /></div>
+        <div className="tool-output"><ScanLimitPrompt t={t} comingSoon={!scanEnabled} salesOn={scanEnabled} /></div>
       ) : phase === "error" && errMsg ? (
         <div className="tool-output">
           <div className="error-card" role="alert" data-tool-output>

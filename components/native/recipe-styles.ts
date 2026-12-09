@@ -262,6 +262,11 @@ code, kbd { font-family: ui-monospace, monospace; font-size: 0.95em; }
 .btn-outline:active { background: rgba(11, 107, 78, 0.14); border-color: var(--accent-active); color: var(--accent-active); }
 .btn-sm { min-height: 40px; padding: 7px 16px; font-size: var(--fs-small); }
 .btn-block { width: 100%; }
+/* The paywall offer: the entry offer leads, one filled primary checkout
+   action full width, terms and cancel line under it. */
+.offer-block { display: flex; flex-direction: column; gap: var(--sp-2); align-items: stretch; margin-top: var(--sp-3); }
+.offer-headline { display: block; font-weight: 600; color: var(--ink); }
+.offer-terms { margin: 0; font-size: var(--fs-small); color: var(--muted); }
 .quiet-link {
   background: none;
   border: 0;

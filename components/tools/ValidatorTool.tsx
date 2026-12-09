@@ -45,7 +45,7 @@ export function ValidatorTool({ t }: { t: UiStrings }) {
     }
     setPhase("working");
     setErrMsg(null);
-    trackEvent("tool_started", { tool: "e-rechnung-validator" });
+    trackEvent("tool_start", { tool: "e-rechnung-validator" });
     try {
       const bytes = new Uint8Array(await target.arrayBuffer());
       const p = await parseInvoiceFile({ name: target.name, bytes });
@@ -53,7 +53,7 @@ export function ValidatorTool({ t }: { t: UiStrings }) {
       setParsed(p);
       setReport(rep);
       setPhase("done");
-      trackEvent("tool_completed", { tool: "e-rechnung-validator" });
+      trackEvent("result", { tool: "e-rechnung-validator" });
     } catch (err) {
       setParsed(null);
       setReport([]);
@@ -69,7 +69,7 @@ export function ValidatorTool({ t }: { t: UiStrings }) {
   }
 
   async function onLoadExample() {
-    trackEvent("tool_started", { tool: "e-rechnung-validator" });
+    trackEvent("tool_start", { tool: "e-rechnung-validator" });
     try {
       const res = await fetch("/beispiele/xrechnung-ubl.xml", { credentials: "same-origin" });
       if (!res.ok) throw new Error(String(res.status));

@@ -29,15 +29,23 @@ export default function ERechnungAusPdfPage({ route, content, config }: NativeRo
           {(ctaPro || ctaManual) && (
             <p className="cluster">
               {ctaPro &&
-                (config.publicSalesAllowed && ctaPro.action === "checkout" && ctaPro.product ? (
-                  // Sales open: the paid plan's call to action is its checkout link.
-                  <a
-                    className="btn btn-outline"
-                    href={`/api/pay/checkout?plan=${ctaPro.product}`}
-                    data-product={ctaPro.product}
-                  >
-                    {ctaPro.label}
-                  </a>
+                (config.publicSalesAllowed ? (
+                  // Sales open: the entry offer leads, its checkout button is
+                  // the one large filled primary action, full width.
+                  <span className="offer-block">
+                    <span className="offer-headline">{t.payOfferHeadline}</span>
+                    <a
+                      className="btn btn-primary btn-block"
+                      href="/api/pay/checkout?plan=pro"
+                      data-product="pro"
+                      data-shipsite-cta
+                      data-shipsite-moment="page"
+                      data-shipsite-offer="pro"
+                    >
+                      {ctaPro.label}
+                    </a>
+                    <span className="offer-terms">{t.payCancelAnytime}</span>
+                  </span>
                 ) : (
                   <a className="btn btn-outline" href={ctaPro.href}>
                     {ctaPro.label}
