@@ -144,10 +144,26 @@
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "Wie zahle ich?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Über den gesicherten Checkout unseres Zahlungsanbieters Waffo. Ein Konto brauchen Sie erst beim Kauf; die Free-Stufe läuft ganz ohne Anmeldung."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Was gilt nach dem ersten Monat für $1?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Der Einführungspreis gilt nur für den ersten Monat und nur für Neukunden. Ab dem zweiten Monat gilt der reguläre Monatspreis, ohne dass Sie etwas tun müssen."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Wie kündige ich Pro?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Jederzeit mit sofortiger Wirkung, ohne Folgekosten."
+          "text": "Jederzeit mit sofortiger Wirkung. Die Konvertierungen des aktuellen Monats bleiben bis zum Ablauf nutzbar, danach fallen Sie auf Free zurück."
         }
       },
       {
@@ -155,7 +171,23 @@
         "name": "Bekomme ich Geld zurück?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Widerruf binnen 14 Tagen nach dem Kauf, volle Erstattung."
+          "text": "Widerrufen Sie binnen 14 Tagen nach dem Kauf, erstatten wir den vollen Betrag über den ursprünglichen Zahlungsweg. Details stehen auf der Seite [Widerruf und Erstattungen](/refund-policy/)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Reicht die Free-Stufe für Kleinunternehmer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja. Sie geben Ihre Rechnungsdaten selbst ein, validieren die Datei gegen EN 16931 und laden sie herunter, ganz ohne Anmeldung. Auch ein gespeichertes Verkäuferprofil bleibt auf Ihrem Gerät."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kann ich monatlich und jährlich wechseln?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja. Sie wechseln zum Ende der laufenden Periode, vom Monats- zum Jahresabo oder zurück. Ihr Kontingent von 20 Konvertierungen pro Monat bleibt dabei gleich."
         }
       }
     ],
@@ -198,10 +230,26 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "Wie zahle ich?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Über den gesicherten Checkout unseres Zahlungsanbieters Waffo. Ein Konto brauchen Sie erst beim Kauf; die Free-Stufe läuft ganz ohne Anmeldung."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Was gilt nach dem ersten Monat für $1?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Der Einführungspreis gilt nur für den ersten Monat und nur für Neukunden. Ab dem zweiten Monat gilt der reguläre Monatspreis, ohne dass Sie etwas tun müssen."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Wie kündige ich Pro?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Jederzeit mit sofortiger Wirkung, ohne Folgekosten."
+              "text": "Jederzeit mit sofortiger Wirkung. Die Konvertierungen des aktuellen Monats bleiben bis zum Ablauf nutzbar, danach fallen Sie auf Free zurück."
             }
           },
           {
@@ -209,7 +257,23 @@
             "name": "Bekomme ich Geld zurück?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Widerruf binnen 14 Tagen nach dem Kauf, volle Erstattung."
+              "text": "Widerrufen Sie binnen 14 Tagen nach dem Kauf, erstatten wir den vollen Betrag über den ursprünglichen Zahlungsweg. Details stehen auf der Seite [Widerruf und Erstattungen](/refund-policy/)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Reicht die Free-Stufe für Kleinunternehmer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja. Sie geben Ihre Rechnungsdaten selbst ein, validieren die Datei gegen EN 16931 und laden sie herunter, ganz ohne Anmeldung. Auch ein gespeichertes Verkäuferprofil bleibt auf Ihrem Gerät."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kann ich monatlich und jährlich wechseln?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja. Sie wechseln zum Ende der laufenden Periode, vom Monats- zum Jahresabo oder zurück. Ihr Kontingent von 20 Konvertierungen pro Monat bleibt dabei gleich."
             }
           }
         ]
