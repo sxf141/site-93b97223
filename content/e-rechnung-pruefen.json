@@ -13,6 +13,11 @@
       "label": "E-Rechnung erstellen",
       "href": "/",
       "primary": false
+    },
+    {
+      "label": "Was ein E-Rechnung-Tool kostet",
+      "href": "/e-rechnung-tool-kosten/",
+      "primary": false
     }
   ],
   "sections": [

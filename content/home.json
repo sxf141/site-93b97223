@@ -61,7 +61,7 @@
     {
       "id": "limitations",
       "title": "Was dieses Tool nicht tut",
-      "body": "Das Tool ist auf das Erzeugen einer einzelnen E-Rechnung ausgelegt. Diese drei Punkte bewusst ausgespart:",
+      "body": "Das Tool ist auf das Erzeugen einer einzelnen E-Rechnung ausgelegt. Diese drei Punkte bewusst ausgespart:\n\nEntscheidungshilfe vor einem Kauf: [Was ein E-Rechnung-Tool kostet – die Kosten im Vergleich](/e-rechnung-tool-kosten/).",
       "items": [
         {
           "title": "Kein Peppol-Versand",
