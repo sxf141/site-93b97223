@@ -5,6 +5,9 @@
 
 export type SiteEventName =
   | "page_view"
+  | "task_start"
+  | "task_complete"
+  | "export"
   | "tool_start"
   | "result"
   | "file_downloaded"

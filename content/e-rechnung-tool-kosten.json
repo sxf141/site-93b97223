@@ -1,6 +1,6 @@
 {
   "title": "E-Rechnung Tool Kosten im Vergleich – E Rechnung Erstellen",
-  "description": "Was kostet ein E-Rechnung-Tool? Der Vergleich: Browser-Generator kostenlos, Pro mit PDF-Import (coming soon) und die Preise von easybill, sevdesk, Lexware Office und PDF24.",
+  "description": "Was kostet ein E-Rechnung-Tool? Vergleichen Sie den kostenlosen Browser-Generator mit den Angeboten von easybill, sevdesk, Lexware Office und PDF24.",
   "h1": "E-Rechnung Tool Kosten im Vergleich: kostenloses Tool, Pro und Software-Suiten",
   "heroText": "Was ein E-Rechnung-Tool kostet, hängt davon ab, wie viel Sie selbst machen wollen: Auf dieser Seite läuft die Erzeugung und Prüfung kostenlos im Browser, weil Ihre Daten Ihr Gerät nie verlassen. Bezahlt wird vor allem der bequeme PDF-Import und die Buchhaltungs-Umgebung drumherum. Diese Seite stellt die Kosten der gängigen Anbieter daneben.",
   "ctas": [
@@ -51,7 +51,7 @@
     }
   ],
   "faq": [
-    { "question": "Ist das Erzeugen von E-Rechnungen wirklich kostenlos?", "answer": "Ja. Die Free-Stufe erzeugt XRechnung, ZUGFeRD und Factur-X im Browser, ohne Anmeldung und ohne Zähler im Interface; geprüft und heruntergeladen wird ebenfalls kostenlos. Ein Konto brauchen Sie dafür nicht, und Ihre Rechnungsdaten verlassen Ihr Gerät nicht." },
+    { "question": "Ist das Erzeugen von E-Rechnungen wirklich kostenlos?", "answer": "Ja. Die Free-Stufe erzeugt XRechnung, ZUGFeRD und Factur-X im Browser, ohne Anmeldung und ohne Zähler im Interface; geprüft und heruntergeladen wird ebenfalls kostenlos." },
     { "question": "Warum kostet der automatische PDF-Import etwas?", "answer": "Weil er auf Servern läuft: Das PDF wird in der Cloud ausgelesen und strukturiert, was Rechenkosten pro Konvertierung verursacht. Wer die Felder stattdessen von Hand übernimmt, zahlt nichts – die manuelle Übernahme bleibt in der Free-Stufe." },
     { "question": "Stimmen die genannten Preise der anderen Anbieter so?", "answer": "Die Preise stammen von den verlinkten Preisseiten der Anbieter und wurden an den in der Tabelle genannten Tagen so ausgewiesen. Tarife ändern sich häufig, deshalb steht hinter jeder Zeile die Quelle mit dem Nachschau-Datum – prüfen Sie vor einer Bestellung die aktuelle Seite des Anbieters." },
     { "question": "Brauche ich für Pro ein Konto?", "answer": "Für die Free-Stufe nicht. Ein Kundenkonto brauchen Sie erst, wenn Sie Pro kaufen – die kostenlose Erzeugung, Prüfung und der Download laufen ganz ohne Anmeldung." }
