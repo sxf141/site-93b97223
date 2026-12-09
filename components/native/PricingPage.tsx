@@ -15,7 +15,7 @@ import {
   PageCss,
   type PageSection,
 } from "@/components/site/PageBits";
-import { uiStringsFor } from "@/lib/ui-strings";
+import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import type { PageCta } from "@/lib/content";
 import type { NativeRouteProps } from "./registry";
 
@@ -47,10 +47,14 @@ function PlansBlock({
   items,
   ctaFree,
   pausedNote,
+  salesOn,
+  t,
 }: {
   items: NonNullable<PageSection["items"]>;
   ctaFree?: PageCta;
   pausedNote: string;
+  salesOn: boolean;
+  t: UiStrings;
 }) {
   return (
     <>
@@ -96,11 +100,28 @@ function PlansBlock({
                   {ctaFree.label}
                 </a>
               )}
+              {i > 0 && salesOn && (
+                // Sales open: one checkout call per paid card, leading with
+                // the entry offer, cancel line under it.
+                <span className="offer-block">
+                  <a
+                    className="btn btn-primary btn-block"
+                    href="/api/pay/checkout?plan=pro"
+                    data-product="pro"
+                    data-shipsite-cta
+                    data-shipsite-moment="page"
+                    data-shipsite-offer={annualOnly ? "pro-annual" : "pro"}
+                  >
+                    {annualOnly ? t.payProAnnualCta : t.payProCta}
+                  </a>
+                  <span className="offer-terms">{t.payCancelAnytime}</span>
+                </span>
+              )}
             </article>
           );
         })}
       </div>
-      <p className="plans-note">{inlineCopy(pausedNote, "plans-note")}</p>
+      {!salesOn && <p className="plans-note">{inlineCopy(pausedNote, "plans-note")}</p>}
     </>
   );
 }
@@ -139,6 +160,8 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                   items={s.items}
                   ctaFree={ctaFree}
                   pausedNote={t.salesPaused}
+                  salesOn={config.publicSalesAllowed === true}
+                  t={t}
                 />
               </section>
             ) : (

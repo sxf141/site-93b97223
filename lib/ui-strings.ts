@@ -154,6 +154,10 @@ export const UI_STRINGS = {
       "Vergleichen Sie die Felder mit dem Original. Das Formular unterstützt eine Rechnungsposition. Bei mehreren Positionen ist der Entwurf unvollständig.",
     piThenGenerate: "Geprüfte Daten ins Rechnungsformular übernehmen",
     piUsage: "Importe diesen Monat",
+  payOfferHeadline: "Pro holen — $1 im ersten Monat, danach $9/Monat",
+  payProCta: "Pro buchen — $1 im ersten Monat",
+  payProAnnualCta: "Pro-Jahresabo buchen",
+  payCancelAnytime: "Jederzeit kündbar.",
 
     // Seller profile
     profTitle: "Verkäuferprofil",

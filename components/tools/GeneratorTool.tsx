@@ -233,6 +233,7 @@ export function GeneratorTool({ t }: { t: UiStrings }) {
 
   function onGenerate() {
     setResetMsg(null);
+    trackEvent("tool_start", { tool: "e-rechnung-generator" });
     const dateIso = parseDateInput(form.invoiceDate);
     const input: InvoiceInput = {
       invoiceNumber: form.invoiceNumber.trim(),
@@ -301,11 +302,11 @@ export function GeneratorTool({ t }: { t: UiStrings }) {
     setReport(generatorReport(c, ubl));
     setProblems([]);
     setPhase("done");
-    trackEvent("tool_completed", { tool: "e-rechnung-generator" });
+    trackEvent("result", { tool: "e-rechnung-generator" });
   }
 
   function onExample() {
-    trackEvent("tool_started", { tool: "e-rechnung-generator" });
+    trackEvent("tool_start", { tool: "e-rechnung-generator" });
     setForm((f) => ({ ...EMPTY, ...draftToForm(EXAMPLE_FORM) }));
   }
 
