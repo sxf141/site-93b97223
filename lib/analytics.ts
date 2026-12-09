@@ -36,6 +36,8 @@ export function trackEvent(
       body: payload,
       keepalive: true,
     }).then((response) => response.body?.cancel()).catch(() => {});
+    window.clarity?.("event", name);
+    window.clarity?.("set", "funnel_step", name);
   } catch {
     // events must never break the tool
   }
