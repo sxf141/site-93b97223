@@ -14,7 +14,7 @@
     {
       "id": "tool",
       "title": "Create an E-Invoice",
-      "body": "Start with the details of the sale. The form maps them to EN 16931 business terms, the standard fields used by invoicing software; your browser generates the file without uploading your invoice data.",
+      "body": "Start with the details of the sale. The form maps them to EN 16931 business terms, the standard fields used by invoicing software; your browser generates the file without uploading your invoice data. Since 1 January 2025, businesses in Germany must be able to receive e-invoices, so E-Rechnung erstellen means producing this kind of structured file rather than a plain PDF.",
       "steps": [
         {
           "title": "Identify both businesses",
@@ -125,6 +125,10 @@
     {
       "question": "What if the buyer needs an extra copy?",
       "answer": "Mark it as a copy and keep the original invoice number so the buyer can identify it as the same bill rather than a second charge."
+    },
+    {
+      "question": "What does E-Rechnung erstellen mean?",
+      "answer": "E-Rechnung erstellen is German for creating an electronic invoice: producing a structured file such as XRechnung or ZUGFeRD that the buyer's software can process without anyone retyping it. On this page, E-Rechnung erstellen is free and needs no account; the file is generated in your browser."
     }
   ],
   "schema": {
@@ -154,6 +158,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Mark it as a copy and keep the original invoice number so the buyer can identify it as the same bill rather than a second charge."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does E-Rechnung erstellen mean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "E-Rechnung erstellen is German for creating an electronic invoice: producing a structured file such as XRechnung or ZUGFeRD that the buyer's software can process without anyone retyping it. On this page, E-Rechnung erstellen is free and needs no account; the file is generated in your browser."
             }
           }
         ]
