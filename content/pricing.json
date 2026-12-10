@@ -2,7 +2,7 @@
   "title": "E-Rechnung Tool Kosten: Free und Pro – E Rechnung Erstellen",
   "description": "E-Rechnung kostenlos erstellen oder mit Pro (coming soon) PDF-Rechnungen importieren: 20 Konvertierungen im Monat für $9/Monat oder $90/Jahr.",
   "h1": "Preise: Free und Pro",
-  "heroText": "E Rechnung Erstellen kommt in zwei Stufen: Free erzeugt XRechnung und ZUGFeRD direkt in Ihrem Browser, ohne Anmeldung und ohne Kosten. Pro importiert bestehende PDF-Rechnungen und macht daraus prüffähige E-Rechnungen, mit 20 Konvertierungen im Monat — für $9 pro Monat oder $90 pro Jahr.",
+  "heroText": "E Rechnung Erstellen kommt in zwei Stufen: Free erzeugt XRechnung und ZUGFeRD direkt in Ihrem Browser, ohne Anmeldung und ohne Kosten. Pro importiert bestehende PDF-Rechnungen und macht daraus prüffähige E-Rechnungen, mit 20 Konvertierungen im Monat. Pro gibt es als Monatsabo oder als Jahresabo.",
   "ctas": [
     {
       "label": "Kostenlos E-Rechnung erstellen",
@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Free und Pro",
-      "body": "Wählen Sie Free, wenn Sie Ihre Rechnungsdaten selbst eingeben. Wählen Sie Pro, wenn eine fertige PDF-Rechnung die Grundlage sein soll. Pro gibt es als Monatsabo oder als Jahresabo.",
+      "body": "Wählen Sie Free, wenn Sie Ihre Rechnungsdaten selbst eingeben. Wählen Sie Pro, wenn eine fertige PDF-Rechnung die Grundlage sein soll.",
       "items": [
         {
           "title": "Free",
@@ -22,11 +22,11 @@
         },
         {
           "title": "Pro",
-          "body": "Pro: $9 pro Monat, monatlich abrechnet — oder $90 pro Jahr (jährlich abgerechnet) als Alternative direkt daneben. Für Neukunden kostet der erste Monat $1 statt $9. 20 Cloud-Konvertierungen pro Monat: PDF hochladen, erkannte Felder prüfen, fertige E-Rechnung herunterladen."
+          "body": "20 Cloud-Konvertierungen pro Monat: PDF hochladen, erkannte Felder prüfen, fertige E-Rechnung herunterladen."
         },
         {
           "title": "Pro",
-          "body": "Pro: $90 pro Jahr, jährlich abgerechnet. Derselbe Umfang wie das Monatsabo, inklusive 20 Cloud-Konvertierungen pro Monat."
+          "body": "Derselbe Umfang wie das Monatsabo, inklusive 20 Cloud-Konvertierungen pro Monat."
         }
       ]
     },
@@ -42,16 +42,6 @@
           "Pro"
         ],
         "rows": [
-          {
-            "cells": [
-              "Preis",
-              "$0",
-              "$9 pro Monat oder $90 pro Jahr"
-            ],
-            "status": "working",
-            "recordKey": "cmp-price",
-            "observedAt": "2026-11-29"
-          },
           {
             "cells": [
               "XRechnung und ZUGFeRD im Browser erstellen",

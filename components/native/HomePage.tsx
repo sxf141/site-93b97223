@@ -5,7 +5,7 @@
 // action sits in the upper half of the first screen.
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { PageView } from "@/components/site/PageView";
-import { SectionBlock, FaqBlock, PageCss, Rich, inlineCopy } from "@/components/site/PageBits";
+import { SectionBlock, FaqBlock, PageCss, inlineCopy } from "@/components/site/PageBits";
 import { LastUpdated } from "@/components/site/PageBits";
 import { GeneratorTool } from "@/components/tools/GeneratorTool";
 import { ProfileCard } from "@/components/tools/ProfileCard";
@@ -13,12 +13,8 @@ import { ValidatorTool } from "@/components/tools/ValidatorTool";
 import { PdfImportTool } from "@/components/tools/PdfImportTool";
 import { ContactFormTool } from "@/components/tools/ContactFormTool";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
-import type { PageSection } from "@/lib/content";
 import type { NativeRouteProps } from "./registry";
 
-// The figure beside the first copy section: the same field→BT mapping the
-// form above prints as its margin note, so the table proves the section's
-// claim with the tool's own data.
 const BT_ROWS: Array<[keyof UiStrings, string]> = [
   ["fldInvoiceNumber", "BT-1"],
   ["fldInvoiceDate", "BT-2"],
@@ -32,26 +28,10 @@ const BT_ROWS: Array<[keyof UiStrings, string]> = [
   ["fldKleinunternehmer", "BT-121"],
 ];
 
-function BtMapSection({ s, t }: { s: PageSection; t: UiStrings }) {
+function FieldReference({ t }: { t: UiStrings }) {
   return (
-    <section className="section section-split" id={s.id}>
-      <div className="split-text">
-        <div className="section-head">
-          <h2>{s.title}</h2>
-        </div>
-        <Rich text={s.body} className="prose" />
-        {s.items && s.items.length > 0 && (
-          <div className="cards-grid">
-            {s.items.map((it) => (
-              <article className="card" key={it.title}>
-                <h3 className="card-title">{it.title}</h3>
-                <Rich text={it.body} className="card-body" />
-              </article>
-            ))}
-          </div>
-        )}
-      </div>
-      <figure className="split-figure">
+    <details>
+      <summary>{t.btMapCaption}</summary>
         <div className="table-wrap">
           <table className="table">
             <thead>
@@ -70,15 +50,13 @@ function BtMapSection({ s, t }: { s: PageSection; t: UiStrings }) {
             </tbody>
           </table>
         </div>
-        <figcaption className="media-caption">{t.btMapCaption}</figcaption>
-      </figure>
-    </section>
+    </details>
   );
 }
 
 export default function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
-  const [ctaMain, ctaSecond] = content.ctas ?? [];
+
   return (
     <>
       <a className="skip-link" href="#main">
@@ -133,25 +111,31 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             <ContactFormTool t={t} />
           </div>
         </div>
-        <p className="cluster hero-ctas">
-          {ctaMain && (
-            <a className="quiet-link" href={ctaMain.href}>
-              {ctaMain.label}
-            </a>
-          )}
-          {ctaSecond && (
-            <a className="quiet-link" href={ctaSecond.href}>
-              {ctaSecond.label}
-            </a>
-          )}
-        </p>
         <div className="container">
-          {(content.sections ?? []).map((s) =>
-            s.id === "tool" ? <BtMapSection key={s.id} s={s} t={t} /> : <SectionBlock key={s.id} s={s} />,
-          )}
+          {(content.sections ?? []).map((s) => {
+            if (s.id === "how-it-works") return (
+              <details className="section" key={s.id} id={s.id}>
+                <summary>{s.title}</summary>
+                <ol className="plain-steps">
+                  {s.steps?.map((step) => <li key={step.title}><strong>{step.title}</strong><p>{step.body}</p></li>)}
+                </ol>
+              </details>
+            );
+            if (s.id === "tool") return (
+              <div key={s.id}>
+                <SectionBlock s={{ ...s, id: "dateiformate" }} />
+                <FieldReference t={t} />
+              </div>
+            );
+            return <SectionBlock key={s.id} s={s} />;
+          })}
           <FaqBlock faq={content.faq} label={t.faqTitle} />
         </div>
         <LastUpdated />
+        <section className="container section" aria-label="Rechnung erstellen">
+          <p>Füllen Sie das Formular aus und laden Sie die fertige Datei herunter.</p>
+          <a className="btn btn-primary" href="#tool">E-Rechnung erzeugen</a>
+        </section>
       </main>
       <SiteFooter config={config} />
     </>

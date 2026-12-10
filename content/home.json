@@ -2,7 +2,7 @@
   "title": "E-rechnung erstellen – E Rechnung Erstellen, kostenlos ohne Anmeldung",
   "description": "E-Rechnung erstellen: XRechnung und ZUGFeRD direkt im Browser erzeugen, kostenlos und ohne Anmeldung. Ihre Rechnungsdaten verlassen Ihr Gerät nicht.",
   "h1": "E-Rechnung erstellen – kostenlos, ohne Anmeldung",
-  "heroText": "Sie brauchen jetzt eine elektronische Rechnung, die der Kunde annimmt: Dieses Tool erzeugt eine E-Rechnung nach EN 16931 als XRechnung oder ZUGFeRD PDF, direkt im Browser. Keine Anmeldung, kein Limit, keine Kosten – und Ihre Rechnungsdaten verlassen Ihr Gerät nicht.",
+  "heroText": "Erstellen Sie eine XRechnung oder ein ZUGFeRD-PDF nach EN 16931 direkt im Browser.",
   "ctas": [
     {
       "label": "E-Rechnung jetzt erstellen",
@@ -19,21 +19,7 @@
     {
       "id": "tool",
       "title": "Rechnungsformular",
-      "body": "Füllen Sie das Formular aus und laden Sie die fertige Datei herunter. Der erste Schritt ist das Formular: Verkäufer, Käufer, Rechnungspositionen und Steuersatz werden auf die festen Feldnummern (BT) des Standards EN 16931 abgebildet.",
-      "items": [
-        {
-          "title": "Zwei Dateien, ein Durchlauf",
-          "body": "Sie erhalten eine XRechnung als XML (in UBL und in CII) und eine ZUGFeRD-Rechnung als PDF/A-3 mit eingebettetem XML. Jede Datei wird direkt zum Download erzeugt."
-        },
-        {
-          "title": "Firmenprofil auf Ihrem Gerät",
-          "body": "Speichern Sie Ihre Firmendaten einmal lokal im Browser. Das Formular ist beim nächsten Mal schon ausgefüllt – die Daten liegen auf Ihrem Gerät, nicht auf einem Server."
-        },
-        {
-          "title": "Ohne Anmeldung",
-          "body": "Kein Konto, keine E-Mail-Adresse, kein Kostenhinweis vor dem ersten Download. Das Formular arbeitet ab dem ersten Bildschirm."
-        }
-      ]
+      "body": "Sie erhalten eine XRechnung als XML (UBL und CII) und ein ZUGFeRD-PDF mit eingebettetem XML."
     },
     {
       "id": "how-it-works",
@@ -61,25 +47,7 @@
     {
       "id": "limitations",
       "title": "Was dieses Tool nicht tut",
-      "body": "Das Tool ist auf das Erzeugen einer einzelnen E-Rechnung ausgelegt. Diese drei Punkte bewusst ausgespart:\n\nEntscheidungshilfe vor einem Kauf: [Was ein E-Rechnung-Tool kostet – die Kosten im Vergleich](/e-rechnung-tool-kosten/).",
-      "items": [
-        {
-          "title": "Kein Peppol-Versand",
-          "body": "Die Dateien werden zum Download erzeugt. Den Versand über ein Netzwerk wie Peppol übernimmt dieses Tool nicht."
-        },
-        {
-          "title": "Keine Archivierung",
-          "body": "Es gibt kein Server-Konto und kein Dokumentenarchiv. Verwahren Sie die heruntergeladenen Dateien selbst, so wie es Ihre Buchhaltung verlangt."
-        },
-        {
-          "title": "Kein PDF-Import im Gratisbereich",
-          "body": "Aus einer vorhandenen PDF-Rechnung eine E-Rechnung zu machen, gehört zur Pro-Version. [Mehr zum PDF-Import](/e-rechnung-aus-pdf/)."
-        },
-        {
-          "title": "Keine Buchhaltung",
-          "body": "Das Tool schreibt keine Rechnungen weg, mahnt nicht und führt keine Bücher. [Was die Pro-Version kostet](/pricing/) und was die Gratisversion dafür bleibt, steht auf der Preisseite."
-        }
-      ]
+      "body": "Das Tool erstellt einzelne Rechnungen. Versand, Archivierung und Buchhaltung übernehmen Sie selbst. [Kosten im Vergleich](/e-rechnung-tool-kosten/) · [PDF-Import](/e-rechnung-aus-pdf/) · [Free und Pro](/pricing/)"
     }
   ],
   "faq": [

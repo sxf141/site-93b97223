@@ -329,6 +329,7 @@ export function GeneratorTool({ t }: { t: UiStrings }) {
 
   return (
     <section
+      id="tool"
       className="tool-card generator-card gen-layout"
       data-tool="e-rechnung-generator"
       data-capability="e-rechnung-generator"
