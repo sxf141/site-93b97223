@@ -15,6 +15,21 @@
       "id": "access",
       "title": "Working on this device",
       "body": "Open the [free invoice generator](/) and enter the seller and buyer details. Download the finished invoice before leaving the page."
+    },
+    {
+      "id": "purchase",
+      "title": "Restore a purchase",
+      "body": "If access is still missing, [contact support](/contact/) with the purchase reference, not your invoice or card details."
+    },
+    {
+      "id": "device",
+      "title": "Using another device?",
+      "body": "Invoice data stays in the browser where you entered it. Read the [privacy policy](/privacy/) for details."
+    },
+    {
+      "id": "operator",
+      "title": "Site operator",
+      "body": "E Rechnung Erstellen is an independent site run by its owner."
     }
   ],
   "schema": {

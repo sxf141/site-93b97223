@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { trackEvent } from "@/lib/analytics";
 import siteConfig from "../lib/site-config.json";
 
 type Tags = {
@@ -20,6 +22,15 @@ declare global {
 let started = false;
 
 export default function Analytics() {
+  const path = usePathname();
+  useEffect(() => {
+    let entrance = true;
+    try {
+      entrance = !sessionStorage.getItem("invoice-visit");
+      sessionStorage.setItem("invoice-visit", "1");
+    } catch { /* Storage is optional. */ }
+    trackEvent("page_view", { entrance });
+  }, [path]);
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production" || started) return;
     const tags: Tags | undefined = siteConfig.analyticsTags;
