@@ -1,1 +1,162 @@
-{}
+{
+  "/images/home-desk-invoice.png": {
+    "width": 1733,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/home-desk-invoice.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/home-desk-invoice.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/home-desk-invoice.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/home-desk-invoice.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/home-desk-invoice.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/home-desk-invoice.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/home-form-handwriting.png": {
+    "width": 1880,
+    "height": 1253,
+    "variants": [
+      {
+        "src": "/images/derived/home-form-handwriting.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/home-form-handwriting.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/home-form-handwriting.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/home-form-handwriting.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/home-form-handwriting.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/home-form-handwriting.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/home-how-paperwork.png": {
+    "width": 1880,
+    "height": 1253,
+    "variants": [
+      {
+        "src": "/images/derived/home-how-paperwork.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/home-how-paperwork.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/home-how-paperwork.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/home-how-paperwork.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/home-how-paperwork.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/home-how-paperwork.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/home-limitations-archive.png": {
+    "width": 1880,
+    "height": 1253,
+    "variants": [
+      {
+        "src": "/images/derived/home-limitations-archive.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/home-limitations-archive.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/home-limitations-archive.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/home-limitations-archive.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/home-limitations-archive.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/home-limitations-archive.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/pruefen-report-desk.png": {
+    "width": 867,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/pruefen-report-desk.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/pruefen-report-desk.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  }
+}

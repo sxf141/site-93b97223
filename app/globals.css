@@ -47,3 +47,4 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+.invoice-body,.invoice-nav{max-width:68rem;margin:auto;padding:1.4rem clamp(1rem,4vw,3rem)}.invoice-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-block-end:1px solid #b5c8c3}.invoice-body section{padding-block:1.5rem;border-block-start:1px solid #ccd8d3}.invoice-body header{margin-bottom:2rem}.invoice-body p{max-width:76ch}.invoice-body table{display:block;overflow-x:auto}

@@ -5,32 +5,9 @@
   "heroText": "Choose a plan if you invoice the same customers often or prepare several invoices together. For a one-off invoice, [use the free generator](/).",
   "ctas": [
     {
-      "label": "Choose monthly Repeat",
-      "href": "/pricing/?plan=repeat",
-      "primary": true,
-      "action": "checkout",
-      "product": "repeat"
-    },
-    {
-      "label": "Choose yearly Repeat",
-      "href": "/pricing/?plan=repeat-yearly",
-      "primary": false,
-      "action": "checkout",
-      "product": "repeat-yearly"
-    },
-    {
-      "label": "Choose monthly Batch",
-      "href": "/pricing/?plan=batch",
-      "primary": false,
-      "action": "checkout",
-      "product": "batch"
-    },
-    {
-      "label": "Choose yearly Batch",
-      "href": "/pricing/?plan=batch-yearly",
-      "primary": false,
-      "action": "checkout",
-      "product": "batch-yearly"
+      "label": "Create a free invoice",
+      "href": "/",
+      "primary": true
     }
   ],
   "sections": [

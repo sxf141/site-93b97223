@@ -1,1 +1,8 @@
-{}
+{
+  "/images/home-desk-invoice.png": {
+    "src": "/images/derived/share/home-desk-invoice.3fa6db27.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "3fa6db279c0b62fca995f49905e8067109e54269aac2b823e076eb92b2541436"
+  }
+}

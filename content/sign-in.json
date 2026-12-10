@@ -1,31 +1,20 @@
 {
-  "title": "E Rechnung Erstellen | Sign In",
-  "description": "Sign in to manage billing or restore access to your invoice subscription.",
-  "h1": "Sign In",
-  "heroText": "Sign in to manage your subscription. Just need to issue an invoice? [Return to the invoice form](/).",
+  "title": "Free access | E Rechnung Erstellen",
+  "description": "Create an invoice on your device without an account.",
+  "h1": "Use the tool without an account",
+  "heroText": "Free invoice preparation takes place on your device.",
   "ctas": [
     {
-      "label": "Sign in with Google",
-      "href": "/anmelden/",
-      "primary": true,
-      "action": "google_login"
+      "label": "Create a free invoice",
+      "href": "/",
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "purchase",
-      "title": "Restore a purchase",
-      "body": "Use the same Google account you used when you bought your plan. If access is still missing, [contact support](/contact/) with the purchase reference, not your invoice or card details."
-    },
-    {
       "id": "device",
       "title": "Using another device?",
-      "body": "Signing in does not transfer invoice data between browsers. Read the [privacy policy](/privacy/) for the distinction between account information and invoice data."
-    },
-    {
-      "id": "operator",
-      "title": "Site operator",
-      "body": "E Rechnung Erstellen is an independent site run by its owner."
+      "body": "Download your invoice before leaving this device. Your invoice fields are not stored in an account."
     }
   ],
   "schema": {
@@ -37,5 +26,6 @@
       "@type": "Organization",
       "name": "E Rechnung Erstellen"
     }
-  }
+  },
+  "faq": []
 }
