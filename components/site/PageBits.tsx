@@ -164,9 +164,6 @@ export function LegalSections({ sections }: { sections?: PageSection[] }) {
     <div className="stack-lg">
       {(sections ?? []).map((s) => (
         <section className="section" key={s.id || s.title} id={s.id || undefined}>
-          {(s.anchorAliases ?? []).map((a) => (
-            <span key={a} id={a} />
-          ))}
           <div className="section-head">
             <h2>{s.title}</h2>
           </div>

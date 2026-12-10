@@ -6,14 +6,13 @@
     "/images/home-limitations-archive.png",
     "/images/pruefen-report-desk.png",
     "/images/vision-manifest.json",
-    "/images/entities/cmp-price.svg",
-    "/images/entities/cmp-browser.svg",
-    "/images/entities/cmp-validate.svg",
-    "/images/entities/cmp-profile.svg",
-    "/images/entities/cmp-pdfimport.svg",
-    "/images/entities/cmp-signin.svg",
-    "/images/beispielrechnung-druckbild.webp",
-    "/images/xrechnung-xml-kopfdaten.webp"
+    "/images/entities/preparation.svg",
+    "/images/entities/customer-profiles.svg",
+    "/images/entities/saved-items.svg",
+    "/images/entities/saved-templates.svg",
+    "/images/entities/rechnex-free.svg",
+    "/images/entities/rechnex-conversion.svg",
+    "/images/entities/rechnex-pro.svg"
   ],
   "missing": []
 }

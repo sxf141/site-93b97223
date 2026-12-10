@@ -5,15 +5,20 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
+import AboutPage from "./AboutPage";
+import SignInPage from "./SignInPage";
 import ContactPage from "./ContactPage";
-import ERechnungPflichtenPage from "./ERechnungPflichtenPage";
-import ComparePage from "./ComparePage";
+import CookiesPage from "./CookiesPage";
 import ERechnungAusPdfPage from "./ERechnungAusPdfPage";
+import ERechnungPflichtenPage from "./ERechnungPflichtenPage";
 import ERechnungPruefenPage from "./ERechnungPruefenPage";
+import ERechnungToolKostenPage from "./ERechnungToolKostenPage";
 import ImpressumPage from "./ImpressumPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPolicyPage from "./RefundPolicyPage";
+import RefundPage from "./RefundPage";
+import RefundsPage from "./RefundsPage";
 import TermsPage from "./TermsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -28,15 +33,20 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/about/": AboutPage,
+  "/anmelden/": SignInPage,
   "/contact/": ContactPage,
-  "/e-rechnung-pflichten/": ERechnungPflichtenPage,
-  "/e-rechnung-tool-kosten/": ComparePage,
+  "/cookies/": CookiesPage,
   "/e-rechnung-aus-pdf/": ERechnungAusPdfPage,
+  "/e-rechnung-pflichten/": ERechnungPflichtenPage,
   "/e-rechnung-pruefen/": ERechnungPruefenPage,
+  "/e-rechnung-tool-kosten/": ERechnungToolKostenPage,
   "/impressum/": ImpressumPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refund-policy/": RefundPolicyPage,
+  "/refund/": RefundPage,
+  "/refunds/": RefundsPage,
   "/terms/": TermsPage,
 };
 

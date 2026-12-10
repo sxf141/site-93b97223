@@ -1,65 +1,97 @@
 {
-  "title": "E-Rechnung Tool Kosten im Vergleich – E Rechnung Erstellen",
-  "description": "Was kostet ein E-Rechnung-Tool? Vergleichen Sie den kostenlosen Browser-Generator mit den Angeboten von easybill, sevdesk, Lexware Office und PDF24.",
-  "h1": "E-Rechnung Tool Kosten im Vergleich: kostenloses Tool, Pro und Software-Suiten",
-  "heroText": "Was ein E-Rechnung-Tool kostet, hängt davon ab, wie viel Sie selbst machen wollen: Auf dieser Seite läuft die Erzeugung und Prüfung kostenlos im Browser, weil Ihre Daten Ihr Gerät nie verlassen. Bezahlt wird vor allem der bequeme PDF-Import und die Buchhaltungs-Umgebung drumherum. Diese Seite stellt die Kosten der gängigen Anbieter daneben.",
-  "ctas": [
-    { "label": "E-Rechnung kostenlos erstellen", "href": "/", "primary": true },
-    { "label": "Preise im Detail", "href": "/pricing/", "primary": false }
-  ],
+  "title": "E-Rechnung Tool Kosten: Compare | E Rechnung Erstellen",
+  "description": "E-Rechnung Tool Kosten: compare free creation, pay-per-file PDF conversion and subscriptions by the work you need done.",
+  "h1": "E-Invoice Tool Costs (E-Rechnung Tool Kosten)",
+  "heroText": "Comparing ‘E-Rechnung Tool Kosten’? RechneX offers an advantage if your starting point is a stack of existing PDFs: it sells conversion. E Rechnung Erstellen is a fit when you want to enter invoice data and download the result for free.",
+  "ctas": [],
   "sections": [
     {
-      "id": "kosten-ueberblick",
-      "title": "Wo E-Rechnung-Kosten überhaupt entstehen",
-      "body": "Seit dem 1. Januar 2025 müssen Unternehmen im B2B elektronische Rechnungen empfangen können und selbst ausstellen (EN 16931). Die Kosten dafür spannen sich in drei Stufen auf: Browser-Tools wie dieses sind kostenlos, weil die Erzeugung und Prüfung auf Ihrem eigenen Gerät läuft. Einstiegspakete gehosteter Anbieter liegen je nach Umfang zwischen rund 2 € und 15 € im Monat (Lexware Office Basic ca. 2,20 €, easybill Starter 12 €), vollständige Buchhaltungs-Suiten wie sevdesk Buchhaltung bei 25,90 € Listenpreis pro Monat. Bezahlt wird fast immer dieselbe Sache: die Automatisierung und die Umgebung drumherum, nicht die Erzeugung der Rechnungsdatei selbst.\n\n[Wer muss wann E-Rechnungen empfangen oder ausstellen?](/e-rechnung-pflichten/)"
-    },
-    {
-      "id": "tool-vergleich",
-      "title": "Die Kosten im direkten Vergleich",
-      "body": "Alle genannten Preise wurden auf den jeweils angegebenen Stände-Tage auf den verlinkten Preisseiten so ausgewiesen; Tarife ändern sich, prüfen Sie vor einer Bestellung die aktuelle Seite des Anbieters. Der Anbieter xrechnung-erstellen.com bot bei der letzten Nachschau (29.11.2026) Formular-Generator und Prüfung kostenlos an; dessen KI-PDF-Import ist registrierungspflichtig, ein Preis war dort nicht ausgewiesen.\n\nFür diese Seite gilt: Free ist und bleibt kostenlos, Pro mit dem automatischen PDF-Import ist in Vorbereitung (coming soon) – es gibt heute nichts zu bezahlen.",
+      "id": "compare",
+      "title": "What you pay for",
+      "body": "The [RechneX price list](https://rechnex.de/preise) was checked on 10 December 2026. Compare prices in their stated currencies and match each offer to the same starting material before weighing the totals.",
       "table": {
-        "columns": ["Anbieter", "Kosten", "E-Rechnung erzeugen", "PDF übernehmen", "Ohne Anmeldung"],
+        "caption": "RechneX by job",
+        "columns": [
+          "Job",
+          "Price",
+          "What you get"
+        ],
         "rows": [
-          { "cells": ["Diese Seite: Free", "0 $", "Ja – im Browser: XRechnung, ZUGFeRD, Factur-X", "von Hand, Feld für Feld", "Ja"] },
-          { "cells": ["Diese Seite: Pro (coming soon)", "9 $ pro Monat oder 90 $ pro Jahr; erster Monat 1 $ für Neukunden", "Ja – wie in Free", "automatisch: 20 KI-Konvertierungen pro Monat, bis zu 10 PDFs pro Upload", "Ja"] },
-          { "cells": ["PDF24 E-Rechnung-Generator", "0 €", "Ja", "–", "Ja"], "sourceUrl": "https://tools.pdf24.org/de/elektronische-rechnung-erstellen", "observedAt": "2026-11-29" },
-          { "cells": ["easybill", "Free: 0 € (50 Belege pro Monat); Starter: 12 € pro Monat, bei Jahreszahlung 9 € pro Monat; Professional 39 €, Premium 45 €", "Ja (im Paket)", "je nach Paket", "Nein"], "sourceUrl": "https://www.easybill.de/preise/", "observedAt": "2026-11-29" },
-          { "cells": ["sevdesk", "Kostenlos: 3 E-Rechnungen pro Monat; Buchhaltung: 25,90 € pro Monat (Listenpreis), für Neukunden 9,95 € pro Monat", "Ja (mit Buchhaltung)", "je nach Paket", "Nein"], "sourceUrl": "https://sevdesk.de/", "observedAt": "2026-06-02" },
-          { "cells": ["Lexware Office", "Gratis-Stufe; Basic ca. 2,20 € pro Monat (Neukunden ab ca. 1,98 €), Standard 12,90 € pro Monat", "Ja (je nach Paket)", "je nach Paket", "Nein"], "sourceUrl": "https://www.lexware.de/", "observedAt": "2026-06-02" }
-        ]
+          {
+            "cells": [
+              "Create and check occasionally",
+              "€0",
+              "1 manual invoice and 50 technical checks per day"
+            ],
+            "status": "working",
+            "recordKey": "rechnex-free",
+            "evidenceRefs": [
+              "ev_290"
+            ],
+            "observedAt": "2026-12-10",
+            "sourceUrl": "https://rechnex.de/preise"
+          },
+          {
+            "cells": [
+              "Convert a PDF once",
+              "€3.99 per invoice",
+              "One conversion without a subscription"
+            ],
+            "status": "working",
+            "recordKey": "rechnex-conversion",
+            "evidenceRefs": [
+              "ev_290"
+            ],
+            "observedAt": "2026-12-10",
+            "sourceUrl": "https://rechnex.de/preise"
+          },
+          {
+            "cells": [
+              "Convert and validate routinely",
+              "€19 per month or €149 per year",
+              "Pro includes PDF batch upload for up to 10 files per run"
+            ],
+            "status": "working",
+            "recordKey": "rechnex-pro",
+            "evidenceRefs": [
+              "ev_290"
+            ],
+            "observedAt": "2026-12-10",
+            "sourceUrl": "https://rechnex.de/preise"
+          }
+        ],
+        "lastCheckedAt": "2026-12-10"
       }
     },
     {
-      "id": "kostenlos",
-      "title": "Was die kostenlose Stufe auf dieser Seite abdeckt",
-      "items": [
-        { "title": "Erzeugen ohne Anmeldung", "body": "XRechnung, ZUGFeRD und Factur-X entstehen im Browser. Ein Konto gibt es nicht, und Ihre Rechnungsdaten verlassen Ihr Gerät nicht." },
-        { "title": "Prüfung mit Regelnummer", "body": "Der Prüfbericht läuft gegen die EN-16931-Regeln und nennt zu jedem Befund die Regelnummer und den lesbaren Grund." },
-        { "title": "Download und lokale Ablage", "body": "Die fertige Datei laden Sie direkt herunter, ohne E-Mail-Sperre; ein Firmenprofil legen Sie lokal auf Ihrem Gerät an und nutzen es wieder." },
-        { "title": "PDF-Felder von Hand übernehmen", "body": "Aus einer PDF-Rechnung lesen Sie Beträge und Ansprechpartner mit dem eingebauten Betrachter ab und übertragen die Felder von Hand – kostenlos, nur eben nicht automatisch." }
+      "id": "choose",
+      "title": "Price your own workload",
+      "body": "Compare [Repeat and Batch plans](/pricing/) if your bottleneck is rebuilding the same customer and product details or preparing several invoices in one run. Count that work separately from the cost of digitising old files.",
+      "steps": [
+        {
+          "title": "Time a real draft",
+          "body": "Use a typical invoice with a few recurring items and one unusual charge. Time the whole job, including the time spent looking up customer data and checking the download, not just typing the lines."
+        },
+        {
+          "title": "Check which limit matters",
+          "body": "A daily limit matters if you need to clear a backlog by Friday. A per-run limit matters when you want to produce several files together. Neither number tells you how many PDF pages can be converted."
+        },
+        {
+          "title": "Account for switching",
+          "body": "Ask what happens to the customer and item records you rely on if you change services. Keep a separate budget for moving those records or re-entering them, especially if prices change after your first term."
+        }
       ]
     },
     {
-      "id": "wann-pro",
-      "title": "Wann sich Pro lohnt",
-      "body": "Pro ist für alle gedacht, die regelmäßig Rechnungen aus PDF übernehmen: 20 KI-Konvertierungen im Monat, bis zu 10 PDFs in einem Schwung und eine Cloud-Ablage für 200 Rechnungen, ab 9 $ pro Monat – als Einführung der erste Monat für 1 $ (nur Neukunden), im Jahrespreis 90 $. Wenn Sie nur ein paar Rechnungen pro Quartal stellen, ist die kostenlose Stufe im Alltag meist schneller eingerichtet als jedes Konto: Formular ausfüllen, prüfen, herunterladen. Pro befindet sich in Vorbereitung (coming soon); bis dahin gibt es auf dieser Seite nichts zu bezahlen."
-    },
-    {
-      "id": "wann-suit",
-      "title": "Wann eine Buchhaltungs-Suite die bessere Wahl ist",
-      "body": "Eine Suite wie sevdesk oder Lexware Office kostet monatlich mehr, legt aber gleich das ganze Belegwesen drumherum an: Ausgangsrechnungen fortlaufend nummerieren, Eingangsrechnungen verbuchen, Umsatzsteuer-Voranmeldung und Auswertungen in einem Konto. Wenn Sie ohnehin eine Buchhaltungssoftware suchen, ist deren E-Rechnungs-Funktion im Preis enthalten – dann lohnt kein zweites Werkzeug daneben. Wenn Sie dagegen nur die E-Rechnung selbst brauchen und die Buchhaltung bei Ihrem Steuerberater oder in einem anderen System liegt, ist ein kostenloses Browser-Werkzeug die schlanke Wahl."
+      "id": "test",
+      "title": "Test before subscribing",
+      "body": "[Create an e-invoice](/) from an ordinary order and test it against your recipient’s requirements. Ask for the required format, reference and delivery channel before judging whether the download fits your process."
     }
   ],
   "faq": [
-    { "question": "Ist das Erzeugen von E-Rechnungen wirklich kostenlos?", "answer": "Ja. Die Free-Stufe erzeugt XRechnung, ZUGFeRD und Factur-X im Browser, ohne Anmeldung und ohne Zähler im Interface; geprüft und heruntergeladen wird ebenfalls kostenlos." },
-    { "question": "Warum kostet der automatische PDF-Import etwas?", "answer": "Weil er auf Servern läuft: Das PDF wird in der Cloud ausgelesen und strukturiert, was Rechenkosten pro Konvertierung verursacht. Wer die Felder stattdessen von Hand übernimmt, zahlt nichts – die manuelle Übernahme bleibt in der Free-Stufe." },
-    { "question": "Stimmen die genannten Preise der anderen Anbieter so?", "answer": "Die Preise stammen von den verlinkten Preisseiten der Anbieter und wurden an den in der Tabelle genannten Tagen so ausgewiesen. Tarife ändern sich häufig, deshalb steht hinter jeder Zeile die Quelle mit dem Nachschau-Datum – prüfen Sie vor einer Bestellung die aktuelle Seite des Anbieters." },
-    { "question": "Brauche ich für Pro ein Konto?", "answer": "Für die Free-Stufe nicht. Ein Kundenkonto brauchen Sie erst, wenn Sie Pro kaufen – die kostenlose Erzeugung, Prüfung und der Download laufen ganz ohne Anmeldung." }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "E-Rechnung Tool Kosten im Vergleich: kostenloses Tool, Pro und Software-Suiten",
-    "description": "Was kostet ein E-Rechnung-Tool? Vergleich: Browser-Generator kostenlos, Pro mit PDF-Import (coming soon) und die Preise von easybill, sevdesk, Lexware Office und PDF24."
-  }
+    {
+      "question": "What if I only need a technical check?",
+      "answer": "Compare validation separately from creation. A subscription for reusable customer records will not fix a rejected file; start with the [file check guide](/e-rechnung-pruefen/) to work out what the rejection means."
+    }
+  ]
 }

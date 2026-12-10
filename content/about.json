@@ -1,0 +1,39 @@
+{
+  "title": "About E Rechnung Erstellen",
+  "description": "Find out who runs E Rechnung Erstellen and how the invoice generator makes downloadable files.",
+  "h1": "About E Rechnung Erstellen",
+  "heroText": "E Rechnung Erstellen is for freelancers and small businesses that need to issue structured invoices without adopting an accounting suite.",
+  "ctas": [
+    {
+      "label": "Create an e-invoice",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "method",
+      "title": "From details to file",
+      "body": "The generator maps seller, buyer, item and payment details to EN 16931 fields in your browser. Download XRechnung XML in UBL or CII, or a ZUGFeRD PDF/A-3 with embedded invoice data."
+    },
+    {
+      "id": "scope",
+      "title": "Sending stays with you",
+      "body": "The generator does not deliver the invoice or confirm acceptance. Check the recipient requirements before sending the file."
+    },
+    {
+      "id": "operator",
+      "title": "Who runs the site",
+      "body": "E Rechnung Erstellen is an independent site run by its owner. [Write to the owner](/contact/) with product questions."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "About E Rechnung Erstellen",
+    "publisher": {
+      "@type": "Organization",
+      "name": "E Rechnung Erstellen"
+    }
+  }
+}

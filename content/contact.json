@@ -1,47 +1,46 @@
 {
-  "title": "Kontakt – E Rechnung Erstellen",
-  "description": "Schreiben Sie uns über das Formular: ein falsches Ergebnis, ein fehlendes Detail oder eine Frage zu Pro. Wir antworten in der Regel innerhalb weniger Werktage.",
-  "h1": "Kontakt",
-  "heroText": "Schreiben Sie uns über das Formular auf dieser Seite. Wir lesen jede Nachricht und antworten in der Regel innerhalb weniger Werktage. Je konkreter Ihre Angabe, desto schneller können wir helfen. Sie erreichen uns auch direkt per E-Mail an hello@einvoicecheck.com.",
-  "ctas": [
-    {
-      "label": "Nachricht über das Formular senden",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "title": "E Rechnung Erstellen support and contact",
+  "description": "Write to E Rechnung Erstellen about an invoice file, a feature, a payment or a privacy request.",
+  "h1": "Contact and support",
+  "heroText": "Use the form to tell the owner what happened and what you need help with.",
+  "ctas": [],
   "sections": [
     {
-      "id": "topics",
-      "title": "Worüber Sie uns schreiben",
-      "body": "Für jede Art von Nachricht hilft eine kleine Angabe zusätzlich, damit wir direkt prüfen können.",
+      "id": "message",
+      "title": "What to include",
+      "body": "Use sample data instead of sending a real invoice or bank details.",
       "items": [
         {
-          "title": "Falsches oder unerwartetes Ergebnis",
-          "body": "Nennen Sie die eingegebenen Daten, also Verkäufer, Käufer und Positionen, und das Ergebnis, das Sie erwartet hatten. Dann können wir den Fall nachvollziehen."
+          "title": "File problem",
+          "body": "Give the export format, sample input, actual result and expected result. For example, show which VAT amount you expected and which amount appeared."
         },
         {
-          "title": "Fehlende Funktion",
-          "body": "Beschreiben Sie kurz, was Sie erreichen wollten und an welcher Stelle es hakte. Ein konkreter Wunsch hilft mehr als eine allgemeine Anmerkung."
+          "title": "Feature request",
+          "body": "Describe the invoicing task you could not finish and how you handle it now."
         },
         {
-          "title": "Frage zu Pro, Zahlung oder Kündigung",
-          "body": "Nennen Sie den gebuchten Plan und bei Zahlungsfragen das Kaufdatum. Bitte senden Sie keine Kreditkartendaten; diese sehen wir ohnehin nie."
+          "title": "Payment question",
+          "body": "Include your purchase reference and the charge date. For a disputed payment, see the [refund request instructions](/refunds/)."
         },
         {
-          "title": "Datenschutz und Löschung",
-          "body": "Fragen zu Ihren Daten und Bitten um Löschung beantwortet die [Datenschutzerklärung](/privacy/) im Detail, und wir setzen Löschungen über das Formular um."
+          "title": "Privacy request",
+          "body": "Tell us what information the request concerns and what you want done. See the [privacy policy](/privacy/)."
         }
       ]
     },
     {
-      "id": "not-helped",
-      "title": "Womit wir nicht helfen können",
-      "body": "Wir sind ein unabhängiger Werkzeugdienst, keine Steuerkanzlei. Fragen zu Ihrem Steuerstatus, etwa zur Kleinunternehmerregelung, beantwortet Ihr Steuerberater. Für die richtigen Pflichtangaben auf Ihren Rechnungen wenden Sie sich an Ihre beratende Stelle; wir prüfen die technische Form, nicht die steuerliche Richtigkeit."
+      "id": "scope",
+      "title": "Questions for your recipient",
+      "body": "Ask your customer or authority to confirm its delivery address and submission rules. This form cannot send an invoice to them or provide tax advice."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "Article",
+    "headline": "Contact and support",
+    "publisher": {
+      "@type": "Organization",
+      "name": "E Rechnung Erstellen"
+    }
   }
 }

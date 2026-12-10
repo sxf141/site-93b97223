@@ -1,28 +1,60 @@
 {
-  "title": "Nutzungsbedingungen – E Rechnung Erstellen",
-  "description": "Nutzungsbedingungen dieser Seite: Was das Werkzeug leistet, was es nicht leistet, und wie sich Free und Pro unterscheiden.",
-  "h1": "Nutzungsbedingungen",
-  "heroText": "Diese Bedingungen regeln die Nutzung von E Rechnung Erstellen in der Free- und der Pro-Stufe. Kurz gesagt: Sie prüfen jede erzeugte E-Rechnung, bevor sie Ihren Kunden erreicht.",
+  "title": "Terms of Service — E Rechnung Erstellen",
+  "description": "Terms of Service for E Rechnung Erstellen: data practices, commitments, and how to reach the operator.",
+  "h1": "Terms of Service",
+  "heroText": "This page states the terms of service for E Rechnung Erstellen. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "service",
-      "title": "Was der Dienst leistet",
-      "body": "E Rechnung Erstellen erzeugt auf Ihrem Gerät XRechnung-XML im UBL- oder CII-Format sowie ZUGFeRD als PDF/A-3 nach EN 16931 und validiert hochgeladene Dateien dagegen. Pro erlaubt zusätzlich den Import von PDF-Rechnungen über eine Cloud-Konvertierung, begrenzt auf 20 Konvertierungen pro Monat. Der Upload einer PDF (nur Scan-PDFs im Pro-Import) erfolgt nur mit Ihrer ausdrücklichen Zustimmung."
+      "id": "acceptable-use",
+      "title": "Acceptable Use",
+      "body": "Use the site lawfully. Only process files and content you have the right to use, do not use it to infringe anyone else's copyright or other rights, do not try to disrupt, overload or get around how the site works, and do not scrape it at volume with automated tools. Use that breaks these rules may be blocked."
     },
     {
-      "id": "responsibility",
-      "title": "Ihre Verantwortung",
-      "body": "Sie prüfen jede erzeugte E-Rechnung vor dem Versand an Ihren Kunden. Die inhaltlichen Angaben einer Rechnung, Beträge, Steuersätze und Pflichtangaben, bleiben Ihre Angabe. Stellen Sie sicher, dass Sie über die verarbeiteten Rechnungsdaten verfügen dürfen. Für Fehler aus ungeprüft übernommenen Feldern haften wir nicht."
+      "id": "warranty-boundary",
+      "title": "Warranty Boundary",
+      "body": "The site is provided “as is”, without warranties of any kind, express or implied, including accuracy of results, fitness for a particular purpose, or uninterrupted availability. Treat results as a starting point and check them before relying on them for anything important."
     },
     {
-      "id": "availability",
-      "title": "Verfügbarkeit und Änderungen",
-      "body": "Der Dienst wird ohne Verfügbarkeitszusage angeboten; Wartungsarbeiten können den Zugriff kurz unterbrechen. Wir dürfen diese Bedingungen und den Funktionsumfang mit Wirkung für die Zukunft anpassen. Pro kündigen Sie jederzeit mit sofortiger Wirkung, Erstattungen regelt die Seite [Widerruf und Erstattungen](/refund-policy/)."
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the extent the law allows, the operator is not liable for any indirect, incidental or consequential loss arising from using or being unable to use the site, including loss of data or files. Keep a copy of your original files."
+    },
+    {
+      "id": "termination",
+      "title": "Termination",
+      "body": "You can stop using the site at any time. The operator may suspend or end access for use that breaks these terms, and may change or close the site or any feature of it; what happens to the remaining period of a paid plan is set out in the refund policy."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "terms",
+      "title": "Terms",
+      "body": "By using E Rechnung Erstellen you agree to these terms. If you do not agree, please stop using the site. The basic tool is free to use; use beyond the free allowance needs an account, and the price, renewal, cancellation and refund of a paid plan are as stated on the pricing page and in the refund policy."
+    },
+    {
+      "id": "your-content",
+      "title": "Your Content",
+      "body": "Files, text and settings you provide stay yours. The site uses them only to do the processing you asked for, and processing that runs in your browser does not send your content to the operator. You are responsible for the content you provide and for how you use the results."
+    },
+    {
+      "id": "intellectual-property",
+      "title": "Intellectual Property",
+      "body": "The site's text, design, code and images belong to the operator of E Rechnung Erstellen or its licensors. You may use the results you create with the site's tools for personal or commercial purposes; you may not copy or resell the site itself without permission."
+    },
+    {
+      "id": "changes-to-these-terms",
+      "title": "Changes To These Terms",
+      "body": "These terms may change as the site changes. The updated terms are published on this page and apply from then on; continuing to use the site after an update means you accept them."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "dateModified": "2026-12-10"
   }
 }
