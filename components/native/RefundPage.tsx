@@ -2,8 +2,7 @@ import type { NativeRouteProps } from "./registry";
 import { SectionBlock, FaqBlock, Rich } from "../site/PageBits";
 import { Frame } from "./Frame";
 export default function RefundPage({content}: NativeRouteProps){
-function section(id:string){const s=content.sections.find(item=>item.id===id);return s ? <SectionBlock s={s}/> : null;}
-return <Frame><header><h1>{content.h1}</h1><Rich text={content.heroText}/></header>
-{section("refund")}
-{section("non-affiliation")}
-<FaqBlock faq={content.faq}/></Frame>;}
+
+return <Frame><article><header><h1>{content.h1}</h1><Rich text={content.heroText}/></header>
+{content.sections.map(s=><SectionBlock key={s.id} s={s}/>)}
+<FaqBlock faq={content.faq}/></article></Frame>;}

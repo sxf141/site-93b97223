@@ -428,6 +428,24 @@ function paymentPausedAnswer(request) {
   return json({ error: "payment_not_configured", detail: "Der Verkauf ist derzeit pausiert." }, 503);
 }
 
+// Waffo public verification keys and signing format: @waffo/pancake-ts, src/webhooks.ts.
+// Use Worker-native WebCrypto; do not load the Node SDK into the request runtime.
+const waffoKeys = {
+  "test": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxnmRY6yMMA3lVqmAU6ZGb1sjL/+r/z6E+ZjkXaDAKiqOhk9rpazni0bNsGXwmftTPk9jy2wn+j6JHODD/WH/SCnSfvKkLIjy4Hk7BuCgB174C0ydan7J+KgXLkOwgCAxxB68t2tezldwo74ZpXgnF49opzMvQ9prEwIAWOE+kV9iK6gx/AckSMtHIHpUesoPDkldpmFHlB2qpf1vsFTZ5kD6DmGl+2GIVK01aChy2lk8pLv0yUMu18v44sLkO5M44TkGPJD9qG09wrvVG2wpOTVCn1n5pP8P+HRLcgzbUB3OlZVfdFurn6EZwtyL4ZD9kdkQ4EZE/9inKcp3c1h4xwIDAQAB",
+  "prod": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAz+xApdTIb4ua+DgZKQ54iBsD82ybyhGCLRETONW4Jgbb3A8DUM1LqBk6r/CmTOCHqLalTQHNigvP3R5zkDNXiRJz6gA4MJ/+8K0+mnEE2RISQzN+Qu65TNd6svb+INm/kMaftY4uIXr6y6kchtTJdwnQhcKdAL2v7h7IFnkVelQsKxDdb2PqX8xX/qwd01iXvMcpCCaXovUwZsxH2QN5ZKBTseJivbhUeyJCco4fdUyxOMHe2ybCVhyvim2uxAl1nkvL5L8RCWMCAV55LLo09OhmLahz/DYNu13YLVP6dvIT09ZFBYU6Owj1NxdinTynlJCFS9VYwBgmftosSE1UdwIDAQAB"
+};
+async function verifyWaffo(payload, signature, mode) {
+  const t = signature.match(/(?:^|,)\s*t=(\d+)(?=,|$)/)?.[1];
+  const v1 = signature.match(/(?:^|,)\s*v1=([a-zA-Z0-9+/]+=*)(?=,|$)/)?.[1];
+  const age = Date.now() - Number(t);
+  if (!t || !v1 || !Number.isFinite(age) || age < -60000 || age > 45 * 60000) throw new Error('Invalid signature metadata');
+  const decode = str => Uint8Array.from(atob(str), c => c.charCodeAt(0));
+  const algorithm = {name:'RSASSA-PKCS1-v1_5', hash:'SHA-256'};
+  const key = await crypto.subtle.importKey('spki', decode(waffoKeys[mode]), algorithm, false, ['verify']);
+  if (!await crypto.subtle.verify(algorithm, key, decode(v1), new TextEncoder().encode(`${t}.${payload}`))) throw new Error('Invalid signature');
+  return JSON.parse(payload);
+}
+
 // Only Waffo's signed initial paid subscription cycle is a conversion. A
 // checkout session by itself can complete without a charge (e.g. a trial).
 async function handlePayWebhook(request, env) {
@@ -439,8 +457,7 @@ async function handlePayWebhook(request, env) {
   if (!signature) return json({ error: "invalid_signature" }, 401);
   let event;
   try {
-    const { verifyWebhook } = await import("@waffo/pancake-ts");
-    event = verifyWebhook(await request.text(), signature, { environment: mode });
+    event = await verifyWaffo(await request.text(), signature, mode);
   } catch {
     return json({ error: "invalid_signature" }, 401);
   }
@@ -480,6 +497,8 @@ export async function handleApiRequest(request, env, ctx) {
         return handleEventPost(request, env);
       case route === "POST /api/_site/contact":
         return handleContactPost(request, env);
+      case route === "GET /api/auth/config":
+        return json({ sign_in_ready: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) });
       case route === "GET /api/auth/google/start":
         return handleAuthStart(request, env);
       case route === "GET /api/auth/google/callback":

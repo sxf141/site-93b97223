@@ -52,3 +52,10 @@ export function formatNumber(value: number, language: string, options?: Intl.Num
 export function formatPrice(amount: number, currency: string, language: string): string {
   return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }
+
+export const chromeWords = { brand: 'E Rechnung Erstellen', skip:'Skip to content', menu:'Menu' };
+export const invoiceWords = {
+ editor:'Invoice editor', steps:['Seller details','Buyer details','Charges','Payment'],
+ fields:{seller:'Legal name',street:'Street address',postcode:'Postal code',city:'City',buyer:'Buyer name',buyerStreet:'Street address',buyerPostcode:'Postal code',buyerCity:'City',reference:'Buyer reference (optional)',number:'Invoice number',date:'Invoice date',description:'Description',quantity:'Quantity',price:'Unit price (€)',vat:'VAT rate (%)',payment:'Payment terms (optional)'},
+ wait:['Add seller details to continue','Add buyer details to continue','Add charges to continue','Add invoice details to continue'], next:['Continue to buyer details','Continue to charges','Continue to payment','Review invoice'],example:'Load example',files:'Invoice files',net:'Net',tax:'VAT',total:'Amount payable',downloads:['Download XRechnung UBL','Download XRechnung CII','Download ZUGFeRD PDF/A-3'],return:'Create an e-invoice'
+};
