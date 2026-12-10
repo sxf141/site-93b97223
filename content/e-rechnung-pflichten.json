@@ -1,0 +1,124 @@
+{
+  "title": "E-Rechnung: Wer ist ab wann dazu verpflichtet?",
+  "description": "Wann müssen Unternehmen in Deutschland E-Rechnungen empfangen oder ausstellen? Mit Fristen bis 2028, Ausnahmen und zwei konkreten Beispielen.",
+  "h1": "E-Rechnungspflicht: Wer muss wann E-Rechnungen empfangen oder ausstellen?",
+  "heroText": "Ob Sie eine E-Rechnung brauchen, hängt zuerst davon ab, an wen Sie abrechnen. Lesen Sie in der Schnellübersicht die passende Zeile: Empfang und Ausstellung sind zwei verschiedene Pflichten.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "schnelluebersicht",
+      "title": "Schnellübersicht: Welche Rechnung stellen Sie?",
+      "body": "| Rechnung an … | Empfang | Ausstellung |\n| --- | --- | --- |\n| Unternehmen im Inland (B2B) | Seit 2025 müssen Unternehmen für erfasste Umsätze E-Rechnungen empfangen können. | Die Übergangsregeln richten sich nach Leistung, Rechnungsdatum und gegebenenfalls Umsatz. |\n| Verbraucher | Keine Empfangspflicht nach der inländischen B2B-Regel. | Keine Pflicht zur E-Rechnung nach dieser Regel. |\n| Öffentliche Auftraggeber | Maßgeblich sind die Annahmeregeln der zuständigen Stelle. | Neben dem Umsatzsteuerrecht gelten je nach Auftraggeber eigene Vorgaben für die Einreichung. |"
+    },
+    {
+      "id": "fristen-im-inland",
+      "title": "Inländisches B2B: Prüfen Sie Leistung und Rechnungsdatum",
+      "body": "Für die Ausstellung sind zwei Daten wichtig: Wann wurde der Umsatz ausgeführt, und wann wird die Rechnung ausgestellt? Das Leistungsdatum bestimmt, welche Übergangsregel in Betracht kommt. Das Rechnungsdatum entscheidet, ob Sie sie noch nutzen können. Eine spätere Rechnung verlängert das Übergangsfenster nicht. Für die Umsatzgrenze zählt der Gesamtumsatz des leistenden Unternehmers im vorangegangenen Kalenderjahr, nicht der Umsatz des Kunden oder der Betrag der einzelnen Rechnung. Grundlage sind [§ 14 UStG](https://www.gesetze-im-internet.de/ustg_1980/__14.html) und [§ 27 Abs. 38 UStG](https://www.gesetze-im-internet.de/ustg_1980/__27.html).",
+      "items": [
+        {
+          "title": "Bis Ende 2026: allgemeine Übergangsregel",
+          "body": "Für Umsätze, die 2025 oder 2026 ausgeführt werden, dürfen Sie bis Ende 2026 noch eine Papierrechnung ausstellen. Ein gewöhnliches PDF oder ein anderes nicht als E-Rechnung qualifiziertes elektronisches Format braucht die Zustimmung des Empfängers."
+        },
+        {
+          "title": "2027: Umsatzgrenze und gesonderte EDI-Regel",
+          "body": "Für einen 2027 ausgeführten Umsatz bleibt diese Wahl bis Ende 2027 offen, wenn der maßgebliche Vorjahresumsatz höchstens 800.000 € beträgt. Genau an der Grenze greift die Erleichterung also noch. Unabhängig vom Umsatz darf für solche Leistungen bis zum selben Stichtag mit Zustimmung des Empfängers auch ein EDI-Verfahren genutzt werden, das die gesetzlichen Anforderungen an eine E-Rechnung noch nicht erfüllt."
+        },
+        {
+          "title": "Ab 2028: Übergangsregeln enden",
+          "body": "Bei erfassten Inlandsumsätzen ist jetzt grundsätzlich eine E-Rechnung auszustellen. Das gilt auch bei einer späteren Abrechnung älterer, bereits von der Neuregelung erfasster Umsätze, wenn das jeweils anwendbare Übergangsfenster abgelaufen ist. Gesetzliche Ausnahmen bleiben bestehen."
+        }
+      ]
+    },
+    {
+      "id": "verbraucher-und-oeffentliche-auftraggeber",
+      "title": "Prüfen Sie bei Behörden zuerst den Auftrag",
+      "body": "Bei einem Privatkauf ist die Person kein B2B-Empfänger – auch wenn sie für andere Geschäfte Unternehmer ist. Bei einer Behörde sind dagegen zwei Fragen getrennt zu klären: Fällt der konkrete Umsatz unter die umsatzsteuerliche B2B-Regel, und verlangt der öffentliche Auftrag eine elektronische Einreichung? Auch wenn die erste Antwort Nein lautet, kann die zweite Ja lauten.",
+      "items": [
+        {
+          "title": "Bund",
+          "body": "Für Auftraggeber im Anwendungsbereich des Bundesrechts regeln [§ 4a EGovG](https://www.gesetze-im-internet.de/egovg/__4a.html) und die [E-Rechnungsverordnung des Bundes](https://www.gesetze-im-internet.de/erechv/) die elektronische Rechnung. Prüfen Sie insbesondere die Ausnahmen von der Ausstellungspflicht und die Vorgaben zur Übermittlung."
+        },
+        {
+          "title": "Länder und Kommunen",
+          "body": "Die Bundesverordnung gilt hier nicht automatisch. Maßgeblich sind die Vorschriften des jeweiligen Landes und die Vorgaben für die konkrete Landes- oder Kommunalstelle. Klären Sie vor dem Versand anhand der Bestell- oder Vergabeunterlagen, welches Format akzeptiert wird, ob und welche Leitweg-ID einzutragen ist und über welchen Weg Sie einreichen müssen."
+        }
+      ]
+    },
+    {
+      "id": "ausnahmen",
+      "title": "Ausnahmen: Was gilt beim Ausstellen, was beim Empfang?",
+      "body": "Prüfen Sie die Ausnahme für den konkreten Umsatz oder Beleg. Eine Erleichterung für Ihre Ausgangsrechnung ändert nicht automatisch, was Sie bei Eingangsrechnungen annehmen können müssen.",
+      "items": [
+        {
+          "title": "Kleinunternehmer",
+          "body": "Für eigene nach § 19 UStG steuerfreie Umsätze dürfen Kleinunternehmer nach [§ 34a UStDV](https://www.gesetze-im-internet.de/ustdv_1980/__34a.html) eine sonstige Rechnung ausstellen. Als Empfänger müssen sie für erfasste Einkäufe dennoch E-Rechnungen annehmen können."
+        },
+        {
+          "title": "Kleinbetragsrechnungen und Fahrausweise",
+          "body": "Erfüllt der Beleg die Voraussetzungen von [§ 33 UStDV](https://www.gesetze-im-internet.de/ustdv_1980/__33.html) oder [§ 34 UStDV](https://www.gesetze-im-internet.de/ustdv_1980/__34.html), darf der Aussteller eine sonstige Rechnung verwenden. Der Empfänger muss für diesen Beleg keine E-Rechnung verlangen; für seine übrigen Eingangsrechnungen gelten die allgemeinen Regeln."
+        },
+        {
+          "title": "Bestimmte steuerfreie Umsätze",
+          "body": "§ 14 UStG nimmt die dort genannten steuerfreien Umsätze nach § 4 UStG von der umsatzsteuerlichen Pflicht zur Rechnungsausstellung aus. Für einen solchen Umsatz besteht damit auch keine Pflicht, eine E-Rechnung auszustellen oder ihren Empfang sicherzustellen. Prüfen Sie den konkreten Befreiungstatbestand: Nicht jeder steuerfreie Umsatz fällt unter diese Regel."
+        }
+      ]
+    },
+    {
+      "id": "dateiformat-und-pruefung",
+      "title": "Woran Sie eine E-Rechnung erkennen",
+      "body": "Eine E-Rechnung enthält strukturierte Daten, die sich maschinell verarbeiten lassen. Ein gewöhnliches PDF zeigt die Rechnung nur an und gilt auch dann als sonstige Rechnung, wenn Sie den Text daraus kopieren können. EN 16931 beschreibt das europäische Datenmodell. Ein abweichendes, zwischen den Parteien vereinbartes Format kann ebenfalls genügen, wenn sich die gesetzlich erforderlichen Angaben richtig und vollständig in ein normkonformes oder damit interoperables Format extrahieren lassen.",
+      "items": [
+        {
+          "title": "XRechnung und ZUGFeRD/Factur-X unterscheiden",
+          "body": "XRechnung setzt EN 16931 in einer strukturierten XML-Datei um. Bei ZUGFeRD/Factur-X verbindet ein PDF/A-3-Container die sichtbare Rechnung mit eingebetteten XML-Daten. Entscheidend ist das Profil der XML-Daten: Das Profil EN 16931 ist dafür ausgelegt; MINIMUM und BASIC WL reichen für sich genommen nicht aus. PDF/A-3 allein macht eine Datei nicht zur E-Rechnung."
+        },
+        {
+          "title": "Vor dem Versand technisch prüfen",
+          "body": "Wenn Sie bereits eine Datei haben, können Sie unter [E-Rechnung prüfen](/e-rechnung-pruefen/) die technischen Befunde mit den zugehörigen Regeln nachlesen. Ein unauffälliger Prüfbericht ersetzt weder die rechtliche Prüfung des konkreten Umsatzes noch die Einreichung beim Empfänger."
+        }
+      ]
+    },
+    {
+      "id": "zwei-inlandsfaelle",
+      "title": "Zwei Fälle: Vom Auftrag zur passenden Rechnung",
+      "body": "Beide Fälle sind hypothetisch. Die Feldansichten zeigen, welche Angaben Sie beim Übertragen des Falls in eine Rechnung kontrollieren; sie sind keine heruntergeladenen oder validierten Beispieldateien.",
+      "items": [
+        {
+          "title": "Fall A · Beratungsleistung an eine GmbH",
+          "body": "Eine in Deutschland ansässige Agentur schließt 2027 eine steuerpflichtige Beratung für eine ebenfalls hier ansässige GmbH ab. Die GmbH kauft für ihr Unternehmen. Die Agentur rechnet noch im selben Jahr ab und lag mit ihrem Gesamtumsatz im Vorjahr über der Grenze. Es greift weder eine Ausnahme noch eine nutzbare EDI-Übergangsregel. **Ergebnis:** Die Agentur stellt eine E-Rechnung aus. **Feldansicht:** Käufer → GmbH; Rechnungsposition → „Beratung laut Auftrag“; Leistungsdatum → tatsächlicher Abschluss der Beratung; Rechnungsdatum → Tag der Ausstellung. Übertragen Sie diese Angaben jetzt in [E-Rechnung erstellen](/)."
+        },
+        {
+          "title": "Fall B · Übersetzung durch eine Kleinunternehmerin",
+          "body": "Eine in Deutschland ansässige Übersetzerin erbringt und berechnet 2028 eine Übersetzung für das Unternehmen eines inländischen Kunden. Ihr Umsatz ist nach § 19 UStG steuerfrei. Der Kunde ist kein öffentlicher Auftraggeber, hat kein bestimmtes Rechnungsformat vereinbart und stimmt dem PDF-Versand zu. **Ergebnis:** Sie kann eine gewöhnliche PDF-Rechnung schicken. **Feldansicht:** Rechnungsposition → „Übersetzung laut Auftrag“; Steuerhinweis → „Steuerbefreiung für Kleinunternehmer gemäß § 19 UStG“; Umsatzsteuer → kein gesonderter Ausweis. Entscheidet sie sich freiwillig für einen strukturierten Export, prüft sie dort insbesondere den Steuerhinweis."
+        }
+      ]
+    },
+    {
+      "id": "amtliche-quellen",
+      "title": "Amtliche Hinweise zum Nachlesen",
+      "body": "Das Bundesfinanzministerium erläutert die Anwendung in seinen [FAQ zur E-Rechnung](https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html), im [Einführungsschreiben zur obligatorischen E-Rechnung](https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/2024-10-15-einfuehrung-e-rechnung.html) und im [ergänzenden BMF-Schreiben](https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/2025-10-15-einfuehrung-e-rechnung.html). Ein redaktionelles Prüfdatum für den aktuellen Stand der verlinkten Fassungen ist nicht ausgewiesen."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Reicht ein E-Mail-Postfach für den Empfang?",
+      "answer": "Ja. Für den umsatzsteuerlichen Empfang genügt ein E-Mail-Postfach. Stimmen Sie mit Ihren Lieferanten ab, an welche Adresse sie die Dateien schicken sollen."
+    },
+    {
+      "question": "Macht eine deutsche Umsatzsteuer-ID meinen Kunden zu einem inländischen Unternehmer?",
+      "answer": "Nein. Die Registrierung allein begründet keine Ansässigkeit. Maßgeblich sind die gesetzlichen Merkmale wie Sitz oder Geschäftsleitung im Inland oder eine inländische Betriebsstätte, die am Umsatz beteiligt ist."
+    },
+    {
+      "question": "Was gilt, wenn Sichtbeleg und XML unterschiedliche Beträge zeigen?",
+      "answer": "Bei einer hybriden E-Rechnung ist der strukturierte Teil maßgeblich. Lassen Sie den Widerspruch vom Aussteller klären, bevor Sie die Rechnung weiterverarbeiten."
+    },
+    {
+      "question": "Kann ich die Originaldatei nach dem Ausdrucken löschen?",
+      "answer": "Nein. Bewahren Sie den strukturierten Teil in seiner ursprünglichen, unveränderten Form auf. Ein Ausdruck ersetzt ihn nicht."
+    },
+    {
+      "question": "Brauche ich für den Einstieg ein kostenpflichtiges Tool?",
+      "answer": "Nein. Für einzelne Rechnungen genügt der kostenlose Browser-Generator. Wenn Sie zusätzlich PDF-Daten automatisch übernehmen oder die Buchhaltung anbinden möchten, hilft der [Vergleich der E-Rechnung-Tool-Kosten](/e-rechnung-tool-kosten/) bei der Auswahl."
+    }
+  ]
+}

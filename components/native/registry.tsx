@@ -6,6 +6,7 @@ import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
+import ERechnungPflichtenPage from "./ERechnungPflichtenPage";
 import ComparePage from "./ComparePage";
 import ERechnungAusPdfPage from "./ERechnungAusPdfPage";
 import ERechnungPruefenPage from "./ERechnungPruefenPage";
@@ -28,6 +29,7 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/contact/": ContactPage,
+  "/e-rechnung-pflichten/": ERechnungPflichtenPage,
   "/e-rechnung-tool-kosten/": ComparePage,
   "/e-rechnung-aus-pdf/": ERechnungAusPdfPage,
   "/e-rechnung-pruefen/": ERechnungPruefenPage,

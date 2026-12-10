@@ -100,6 +100,12 @@ function PlansBlock({
                   {ctaFree.label}
                 </a>
               )}
+              {!salesOn && i === 0 && (
+                <p className="price-note">Bestätigte Ergebnisse vom 3. bis 9. Dezember 2026: 0.</p>
+              )}
+              {!salesOn && i > 0 && (
+                <p className="price-note">Derzeit nicht buchbar. Es entsteht kein Abo, das Sie kündigen müssten, und keine Zahlung, die zu erstatten wäre.</p>
+              )}
               {i > 0 && salesOn && (
                 // Sales open: one checkout call per paid card, leading with
                 // the entry offer, cancel line under it.
