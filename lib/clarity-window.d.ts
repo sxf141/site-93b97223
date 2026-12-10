@@ -1,3 +1,3 @@
 interface Window {
-  clarity?: (...args: string[]) => void;
+  clarity?: ((...args: string[]) => void) & { q?: IArguments[] };
 }

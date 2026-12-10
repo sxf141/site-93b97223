@@ -794,13 +794,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1113,6 +1106,13 @@
     }
   ],
   "footerNote": "Independent of the standard-setting bodies named here. A generated file is not confirmation of receipt.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
   "analyticsTags": {
     "ga4": "G-LMNY443CNW",
     "clarity": "zpw3c6l4r9"
