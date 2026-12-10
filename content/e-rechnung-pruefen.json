@@ -24,7 +24,7 @@
     {
       "id": "tool",
       "title": "Validierungsformular",
-      "body": "Eine Datei auswählen, und der Bericht erscheint direkt unter dem Formular. Die Prüfung läuft in Ihrem Browser gegen EN 16931 und die veröffentlichten Geschäftsregeln – die Datei wird nicht an einen Server gesendet.",
+      "body": "Eine Datei auswählen, und der Bericht erscheint direkt unter dem Formular. Die Prüfung läuft in Ihrem Browser gegen EN 16931 und die veröffentlichten Geschäftsregeln – die Datei wird nicht an einen Server gesendet.\n\n[Wer muss wann E-Rechnungen empfangen oder ausstellen?](/e-rechnung-pflichten/)",
       "items": [
         {
           "title": "Zeilenweiser Bericht",

@@ -293,6 +293,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/e-rechnung-pflichten/",
+      "contentKey": "e-rechnung-pflichten",
+      "role": "guide",
+      "title": "E-Rechnung: Wer ist ab wann dazu verpflichtet?",
+      "description": "Wann müssen Unternehmen in Deutschland E-Rechnungen empfangen oder ausstellen? Mit Fristen bis 2028, Ausnahmen und zwei konkreten Beispielen.",
+      "index": true,
+      "navLabel": "E-Rechnungspflicht",
+      "lastModified": "2026-12-10",
+      "canonical": "/e-rechnung-pflichten/"
     }
   ],
   "nav": [
@@ -320,6 +331,10 @@
         {
           "label": "PDF importieren",
           "href": "/e-rechnung-aus-pdf/"
+        },
+        {
+          "label": "E-Rechnungspflicht",
+          "href": "/e-rechnung-pflichten/"
         }
       ]
     }
