@@ -195,11 +195,11 @@ function pageContent(inv: ComputedInvoice): string {
     `Verkäufer: ${i.sellerName}`,
     i.sellerVatId ? `USt-IdNr.: ${i.sellerVatId}` : "",
     `Rechnungsempfänger: ${i.buyerName}`,
-    i.leitwegId ? `Leitweg-ID: ${i.leitwegId}` : "",
+    i.leitwegId ? `Käuferreferenz: ${i.leitwegId}` : "",
     `Leistung: ${i.item.description}`,
     `Menge: ${i.item.quantity} × ${moneyDe(i.item.unitPrice)} EUR (netto)`,
     `Nettobetrag: ${moneyDe(inv.lineNet)} EUR`,
-    inv.vatAmount > 0
+    inv.taxCategory !== "E"
       ? `Umsatzsteuer ${String(i.vatRate)} %: ${moneyDe(inv.vatAmount)} EUR`
       : inv.exemptionReason ?? "",
     `Gesamtbetrag (brutto): ${moneyDe(inv.grandTotal)} EUR`,
@@ -223,7 +223,7 @@ export function buildZugferd(inv: ComputedInvoice): Uint8Array {
   const pages = `<< /Type /Pages /Kids [3 0 R] /Count 1 >>`;
   const page = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>`;
   const font = `<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>`;
-  const embDict = `<< /Type /EmbeddedFile /Subtype /text#2Fxml /Params << /ModDate (${stamp}) >> >>`;
+  const embDict = `<< /Type /EmbeddedFile /Subtype /text#2Fxml /Length ${xml.length} /Params << /ModDate (${stamp}) >> >>`;
   const filespec = `<< /Type /Filespec /F (${XML_NAME}) /UF (${XML_NAME}) /EF << /F 7 0 R /UF 7 0 R >> /Desc (ZUGFeRD-Rechnungsdaten \\(CII\\)) /AFRelationship /Alternative >>`;
   const outputIntent = `<< /Type /OutputIntent /S /GTS_PDFA1 /OutputConditionIdentifier (sRGB IEC61966-2.1) /Info (sRGB IEC61966-2.1) /RegistryName (http://www.color.org) /DestOutputProfile 10 0 R >>`;
   const info = `<< /Title (Rechnung ${pdfEscape(inv.input.invoiceNumber)}) /Producer (E Rechnung Erstellen) /CreationDate (${stamp}) /ModDate (${stamp}) >>`;
@@ -234,11 +234,11 @@ export function buildZugferd(inv: ComputedInvoice): Uint8Array {
     { dict: page },
     { dict: `<< /Length ${content.length} >>`, payload: content },
     { dict: font },
-    { dict: `<< /Type /Metadata /Subtype /XML >>`, payload: xmp },
+    { dict: `<< /Type /Metadata /Subtype /XML /Length ${xmp.length} >>`, payload: xmp },
     { dict: embDict, payload: xml },
     { dict: filespec },
     { dict: outputIntent },
-    { dict: `<< /N 3 /Alternate /DeviceRGB >>`, payload: icc },
+    { dict: `<< /N 3 /Alternate /DeviceRGB /Length ${icc.length} >>`, payload: icc },
     { dict: info },
   ];
 

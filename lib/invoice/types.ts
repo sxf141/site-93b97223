@@ -35,7 +35,7 @@ export type ComputedInvoice = {
   lineNet: number;
   vatAmount: number;
   grandTotal: number;
-  taxCategory: "S" | "E";
+  taxCategory: "S" | "E" | "Z";
   exemptionReason?: string;
   currency: "EUR";
 };

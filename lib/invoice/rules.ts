@@ -64,10 +64,7 @@ export function effectiveDueDate(inv: ComputedInvoice): string {
   const m = /^(.{1,2})\.(.{1,2})\.(\d{4})$/.exec(raw);
   if (m) return `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
   if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
-  const d = new Date(`${inv.input.invoiceDate}T00:00:00Z`);
-  if (Number.isNaN(d.getTime())) return "";
-  d.setUTCDate(d.getUTCDate() + 14);
-  return d.toISOString().slice(0, 10);
+  return "";
 }
 
 /**

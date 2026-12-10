@@ -26,12 +26,8 @@ export function computeInvoice(input: InvoiceInput): ComputedInvoice {
   const vatAmount = input.kleinunternehmer ? 0 : round2((lineNet * input.vatRate) / 100);
   const grandTotal = round2(lineNet + vatAmount);
   const taxCategory: ComputedInvoice["taxCategory"] =
-    input.kleinunternehmer || input.vatRate <= 0 ? "E" : "S";
+    input.kleinunternehmer ? "E" : input.vatRate === 0 ? "Z" : "S";
   const exemptionReason =
-    taxCategory === "E"
-      ? input.kleinunternehmer
-        ? "Kleinunternehmer gemäß § 19 UStG — keine Umsatzsteuer ausgewiesen"
-        : "Steuerfreie Ausfuhrlieferung gemäß § 4 Abs. 1 Nr. 1 a UStG"
-      : undefined;
+    input.kleinunternehmer ? "Kleinunternehmer gemäß § 19 UStG — keine Umsatzsteuer ausgewiesen" : undefined;
   return { input, lineNet, vatAmount, grandTotal, taxCategory, exemptionReason, currency: "EUR" };
 }

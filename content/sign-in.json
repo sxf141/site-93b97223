@@ -1,8 +1,8 @@
 {
-  "title": "Free access | E Rechnung Erstellen",
-  "description": "Create an invoice on your device without an account.",
-  "h1": "Use the tool without an account",
-  "heroText": "Free invoice preparation takes place on your device.",
+  "title": "Account access | E Rechnung Erstellen",
+  "description": "Create an invoice without an account.",
+  "h1": "Account access",
+  "heroText": "No account is needed to create and download a single invoice.",
   "ctas": [
     {
       "label": "Create a free invoice",
@@ -12,9 +12,9 @@
   ],
   "sections": [
     {
-      "id": "device",
-      "title": "Using another device?",
-      "body": "Download your invoice before leaving this device. Your invoice fields are not stored in an account."
+      "id": "access",
+      "title": "Working on this device",
+      "body": "Open the [free invoice generator](/) and enter the seller and buyer details. Download the finished invoice before leaving the page."
     }
   ],
   "schema": {

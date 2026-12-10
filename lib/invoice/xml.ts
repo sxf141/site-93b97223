@@ -36,7 +36,7 @@ export function buildUbl(inv: ComputedInvoice): string {
   const buyerRef = leitweg ? `\n  <cbc:BuyerReference>${escapeXml(leitweg)}</cbc:BuyerReference>` : "";
   const cat = inv.taxCategory;
   const vatBreakdown =
-    inv.vatAmount > 0
+    cat !== "E"
       ? `
   <cac:TaxSubtotal>
     <cbc:TaxableAmount currencyID="EUR">${money(inv.lineNet)}</cbc:TaxableAmount>
@@ -59,7 +59,7 @@ export function buildUbl(inv: ComputedInvoice): string {
     </cac:TaxCategory>
   </cac:TaxSubtotal>`;
   const itemTax =
-    inv.vatAmount > 0
+    cat !== "E"
       ? `
         <cac:ClassifiedTaxCategory>
           <cbc:ID>${cat}</cbc:ID>
@@ -82,11 +82,11 @@ export function buildUbl(inv: ComputedInvoice): string {
   const endpoint = clean(i.buyerEndpoint)
     ? `\n      <cbc:EndpointID schemeID="${escapeXml(scheme)}">${escapeXml(clean(i.buyerEndpoint))}</cbc:EndpointID>`
     : "";
-  const meansCode = clean(i.paymentMeans) || "30";
+  const meansCode = clean(i.paymentMeans) || (clean(i.paymentIban) ? "30" : "");
   const paymentMeans = meansCode
     ? `\n  <cac:PaymentMeans>\n    <cbc:PaymentMeansCode>${escapeXml(meansCode)}</cbc:PaymentMeansCode>` +
       el("cbc:PaymentID", clean(i.paymentReference) || clean(i.invoiceNumber)) +
-      el("cbc:DueDateDate", dueIso) +
+
       (clean(i.paymentIban)
         ? `\n    <cac:PayeeFinancialAccount><cbc:ID>${escapeXml(clean(i.paymentIban))}</cbc:ID></cac:PayeeFinancialAccount>`
         : "") +
@@ -100,24 +100,27 @@ export function buildUbl(inv: ComputedInvoice): string {
   <cbc:CustomizationID>${GUIDELINE}</cbc:CustomizationID>
   <cbc:ID>${escapeXml(i.invoiceNumber)}</cbc:ID>
   <cbc:IssueDate>${i.invoiceDate}</cbc:IssueDate>
+  ${dueIso ? `<cbc:DueDate>${escapeXml(dueIso)}</cbc:DueDate>` : ""}
   <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
   <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>${buyerRef}
   <cac:AccountingSupplierParty>
     <cac:Party>
       <cac:PartyName><cbc:Name>${escapeXml(i.sellerName)}</cbc:Name></cac:PartyName>
-      ${ublAddress(i.sellerAddress, "      ")}${contact}
-      <cac:PartyTaxScheme>
+      ${ublAddress(i.sellerAddress, "      ")}
+      ${clean(i.sellerVatId) ? `<cac:PartyTaxScheme>
         <cbc:CompanyID>${escapeXml(i.sellerVatId)}</cbc:CompanyID>
         <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
-      </cac:PartyTaxScheme>
+      </cac:PartyTaxScheme>` : ""}
+      <cac:PartyLegalEntity><cbc:RegistrationName>${escapeXml(i.sellerName)}</cbc:RegistrationName></cac:PartyLegalEntity>${contact}
     </cac:Party>
   </cac:AccountingSupplierParty>
   <cac:AccountingCustomerParty>
     <cac:Party>${endpoint}
       <cac:PartyName><cbc:Name>${escapeXml(i.buyerName)}</cbc:Name></cac:PartyName>
       ${ublAddress(i.buyerAddress, "      ")}
+      <cac:PartyLegalEntity><cbc:RegistrationName>${escapeXml(i.buyerName)}</cbc:RegistrationName></cac:PartyLegalEntity>
     </cac:Party>
-  </cac:AccountingCustomerParty>
+  </cac:AccountingCustomerParty>${paymentMeans}${paymentTerms}
   <cac:TaxTotal>
     <cbc:TaxAmount currencyID="EUR">${money(inv.vatAmount)}</cbc:TaxAmount>${vatBreakdown}
   </cac:TaxTotal>
@@ -126,7 +129,7 @@ export function buildUbl(inv: ComputedInvoice): string {
     <cbc:TaxExclusiveAmount currencyID="EUR">${money(inv.lineNet)}</cbc:TaxExclusiveAmount>
     <cbc:TaxInclusiveAmount currencyID="EUR">${money(inv.grandTotal)}</cbc:TaxInclusiveAmount>
     <cbc:PayableAmount currencyID="EUR">${money(inv.grandTotal)}</cbc:PayableAmount>
-  </cac:LegalMonetaryTotal>${paymentTerms}${paymentMeans}
+  </cac:LegalMonetaryTotal>
   <cac:InvoiceLine>
     <cbc:ID>1</cbc:ID>
     <cbc:InvoicedQuantity unitCode="H87">${String(i.item.quantity)}</cbc:InvoicedQuantity>
@@ -168,9 +171,9 @@ export function buildCii(inv: ComputedInvoice): string {
   const i = inv.input;
   const leitweg = i.leitwegId?.trim() ?? "";
   const cat = inv.taxCategory;
-  const rate = inv.vatAmount > 0 ? i.vatRate.toFixed(2) : "0.00";
+  const rate = cat !== "E" ? i.vatRate.toFixed(2) : "0.00";
   const headerTax =
-    inv.vatAmount > 0
+    cat !== "E"
       ? `
       <ram:ApplicableTradeTax>
         <ram:CalculatedAmount>${money(inv.vatAmount)}</ram:CalculatedAmount>
@@ -200,7 +203,7 @@ export function buildCii(inv: ComputedInvoice): string {
       }${due ? `\n        <ram:DueDateDateTime><udt:DateTimeString format="102">${due}</udt:DateTimeString></ram:DueDateDateTime>` : ""}
       </ram:SpecifiedTradePaymentTerms>`
     : "";
-  const meansCode = clean(i.paymentMeans) || "30";
+  const meansCode = clean(i.paymentMeans) || (clean(i.paymentIban) ? "30" : "");
   const paymentMeans = meansCode
     ? `\n      <ram:SpecifiedTradeSettlementPaymentMeans>
         <ram:TypeCode>${escapeXml(meansCode)}</ram:TypeCode>` +
@@ -219,8 +222,8 @@ export function buildCii(inv: ComputedInvoice): string {
   </rsm:ExchangedDocumentContext>
   <rsm:ExchangedDocument>
     <ram:ID>${escapeXml(i.invoiceNumber)}</ram:ID>
-    <ram:IssueDateTime><udt:DateTimeString format="102">${dateCompact}</udt:DateTimeString></ram:IssueDateTime>
     <ram:TypeCode>380</ram:TypeCode>
+    <ram:IssueDateTime><udt:DateTimeString format="102">${dateCompact}</udt:DateTimeString></ram:IssueDateTime>
   </rsm:ExchangedDocument>
   <rsm:SupplyChainTradeTransaction>
     <ram:IncludedSupplyChainTradeLineItem>
@@ -237,7 +240,7 @@ export function buildCii(inv: ComputedInvoice): string {
       <ram:SpecifiedLineTradeSettlement>
         <ram:ApplicableTradeTax>
           <ram:TypeCode>VAT</ram:TypeCode>
-          <ram:CategoryCode>${inv.vatAmount > 0 ? cat : "E"}</ram:CategoryCode>
+          <ram:CategoryCode>${cat !== "E" ? cat : "E"}</ram:CategoryCode>
           <ram:RateApplicablePercent>${rate}</ram:RateApplicablePercent>
         </ram:ApplicableTradeTax>
         <ram:SpecifiedTradeSettlementLineMonetarySummation>
@@ -249,7 +252,7 @@ export function buildCii(inv: ComputedInvoice): string {
       ${leitweg ? `<ram:BuyerReference>${escapeXml(leitweg)}</ram:BuyerReference>` : ""}
       <ram:SellerTradeParty>
         <ram:Name>${escapeXml(i.sellerName)}</ram:Name>${ciiContact(i.sellerContact)}${ciiAddress(i.sellerAddress)}
-        <ram:SpecifiedTaxRegistration><ram:ID schemeID="VA">${escapeXml(i.sellerVatId)}</ram:ID></ram:SpecifiedTaxRegistration>
+        ${clean(i.sellerVatId) ? `<ram:SpecifiedTaxRegistration><ram:ID schemeID="VA">${escapeXml(i.sellerVatId)}</ram:ID></ram:SpecifiedTaxRegistration>` : ""}
       </ram:SellerTradeParty>
       <ram:BuyerTradeParty>${buyerEndpoint}
         <ram:Name>${escapeXml(i.buyerName)}</ram:Name>${ciiAddress(i.buyerAddress)}
@@ -257,7 +260,7 @@ export function buildCii(inv: ComputedInvoice): string {
     </ram:ApplicableHeaderTradeAgreement>
     <ram:ApplicableHeaderTradeDelivery/>
     <ram:ApplicableHeaderTradeSettlement>
-      <ram:InvoiceCurrencyCode>EUR</ram:InvoiceCurrencyCode>${headerTax}${paymentTerms}${paymentMeans}
+      <ram:InvoiceCurrencyCode>EUR</ram:InvoiceCurrencyCode>${paymentMeans}${headerTax}${paymentTerms}
       <ram:SpecifiedTradeSettlementHeaderMonetarySummation>
         <ram:LineTotalAmount>${money(inv.lineNet)}</ram:LineTotalAmount>
         <ram:TaxBasisTotalAmount>${money(inv.lineNet)}</ram:TaxBasisTotalAmount>

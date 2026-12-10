@@ -76,11 +76,11 @@
     {
       "path": "/anmelden/",
       "contentKey": "sign-in",
-      "title": "E Rechnung Erstellen | Sign In",
-      "description": "Sign in to manage billing or restore access to your invoice subscription.",
+      "title": "Account access | E Rechnung Erstellen",
+      "description": "Create an invoice without an account.",
       "index": false,
       "canonical": "/anmelden/",
-      "navLabel": "Sign In",
+      "navLabel": "Account access",
       "role": "feature",
       "routeArchetype": "article_guide",
       "indexPolicy": "noindex",
@@ -474,10 +474,6 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
-    },
-    {
-      "label": "Sign In",
-      "href": "/anmelden/"
     }
   ],
   "navGroups": [
@@ -1043,7 +1039,7 @@
           "href": "/pricing/"
         },
         {
-          "label": "Sign In",
+          "label": "Account access",
           "href": "/anmelden/"
         }
       ]
