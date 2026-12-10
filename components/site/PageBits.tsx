@@ -25,12 +25,13 @@ export function Rich({ text, className }: { text?: string; className?: string })
 
 // One section of approved copy, rendered by shape (body / steps / items /
 // table) so the owner can reorder sections without touching code.
-export function SectionBlock({ s }: { s: PageSection }) {
+export function SectionBlock({ s, media }: { s: PageSection; media?: string }) {
   return (
     <section className="section" id={s.id || undefined}>
       <div className="section-head">
         <h2>{s.title}</h2>
       </div>
+      {media && <img className="card-image" src={media} alt="" loading="lazy" />}
       <Rich text={s.body} className="prose" />
       {s.steps && s.steps.length > 0 && (
         <ol className="plain-steps">
