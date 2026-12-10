@@ -1,19 +1,25 @@
 {
-  "title": "Refund Policy | E Rechnung Erstellen",
-  "description": "Request a refund for a paid plan and find out what information to include.",
+  "title": "Refund Policy — E Rechnung Erstellen",
+  "description": "Refund Policy for E Rechnung Erstellen: data practices, commitments, and how to reach the operator.",
   "h1": "Refund Policy",
-  "heroText": "Use this policy for a payment to E Rechnung Erstellen, not for an invoice you made with the generator.",
+  "heroText": "This page states the refund policy for E Rechnung Erstellen. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "request",
-      "title": "Request a refund",
-      "body": "Use the [contact form](/contact/) with your purchase email, transaction reference and a short explanation. Do not include card details or client invoices."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "delivery",
-      "title": "When delivery fails",
-      "body": "If we take payment for a service we cannot deliver, we refund the payment. Your statutory rights are unaffected."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-10"
+  }
 }

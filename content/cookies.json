@@ -1,28 +1,25 @@
 {
-  "title": "E Rechnung Erstellen cookies and local storage",
-  "description": "Understand browser site data and what clearing it means for invoice files you have already downloaded.",
-  "h1": "Cookies and local storage",
-  "heroText": "Cookies and local storage are ways a website can keep information in your browser. Your downloaded invoice files are kept separately from browser site data.",
+  "title": "Cookie Policy — E Rechnung Erstellen",
+  "description": "Cookie Policy for E Rechnung Erstellen: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for E Rechnung Erstellen. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "manage",
-      "title": "Manage browser site data",
-      "body": "Find this site in your browser’s site data settings if you want to clear its stored data. Finish and download any invoice you still need before clearing data or closing the page."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "questions",
-      "title": "Questions about your data",
-      "body": "Read the [privacy policy](/privacy/) for invoice processing and contact messages. Use the [contact form](/contact/) for a request about information you supplied directly to the site."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookies and local storage",
-    "publisher": {
-      "@type": "Organization",
-      "name": "E Rechnung Erstellen"
-    }
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-10"
   }
 }
