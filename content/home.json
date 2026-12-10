@@ -1,165 +1,159 @@
 {
-  "title": "E-rechnung erstellen – E Rechnung Erstellen, kostenlos ohne Anmeldung",
-  "description": "E-Rechnung erstellen: XRechnung und ZUGFeRD direkt im Browser erzeugen, kostenlos und ohne Anmeldung. Ihre Rechnungsdaten verlassen Ihr Gerät nicht.",
-  "h1": "E-Rechnung erstellen – kostenlos, ohne Anmeldung",
-  "heroText": "Sie brauchen jetzt eine elektronische Rechnung, die der Kunde annimmt: Dieses Tool erzeugt eine E-Rechnung nach EN 16931 als XRechnung oder ZUGFeRD PDF, direkt im Browser. Keine Anmeldung, kein Limit, keine Kosten – und Ihre Rechnungsdaten verlassen Ihr Gerät nicht.",
+  "title": "E-Rechnung erstellen: Free tool | E Rechnung Erstellen",
+  "description": "E-Rechnung erstellen: Create an e-invoice free, one at a time. Download XRechnung or ZUGFeRD without signing in.",
+  "h1": "Create an E-Invoice (E-Rechnung erstellen)",
+  "heroText": "Create and download one e-invoice at a time, free and without an account.",
   "ctas": [
     {
-      "label": "E-Rechnung jetzt erstellen",
-      "href": "/",
+      "label": "Create an E-Invoice",
+      "href": "/#tool",
       "primary": true
-    },
-    {
-      "label": "Vorhandene Datei prüfen",
-      "href": "/e-rechnung-pruefen/",
-      "primary": false
     }
   ],
   "sections": [
     {
       "id": "tool",
-      "title": "Rechnungsformular",
-      "body": "Füllen Sie das Formular aus und laden Sie die fertige Datei herunter. Der erste Schritt ist das Formular: Verkäufer, Käufer, Rechnungspositionen und Steuersatz werden auf die festen Feldnummern (BT) des Standards EN 16931 abgebildet.",
-      "items": [
-        {
-          "title": "Zwei Dateien, ein Durchlauf",
-          "body": "Sie erhalten eine XRechnung als XML (in UBL und in CII) und eine ZUGFeRD-Rechnung als PDF/A-3 mit eingebettetem XML. Jede Datei wird direkt zum Download erzeugt."
-        },
-        {
-          "title": "Firmenprofil auf Ihrem Gerät",
-          "body": "Speichern Sie Ihre Firmendaten einmal lokal im Browser. Das Formular ist beim nächsten Mal schon ausgefüllt – die Daten liegen auf Ihrem Gerät, nicht auf einem Server."
-        },
-        {
-          "title": "Ohne Anmeldung",
-          "body": "Kein Konto, keine E-Mail-Adresse, kein Kostenhinweis vor dem ersten Download. Das Formular arbeitet ab dem ersten Bildschirm."
-        }
-      ]
-    },
-    {
-      "id": "how-it-works",
-      "title": "So geht es",
-      "body": "Vier Schritte von der leeren Seite bis zur fertigen Datei, ohne einen Server zu berühren.",
+      "title": "Create an E-Invoice",
+      "body": "Start with the details of the sale. The form maps them to EN 16931 business terms, the standard fields used by invoicing software; your browser generates the file without uploading your invoice data.",
       "steps": [
         {
-          "title": "Firmendaten ausfüllen",
-          "body": "Name, Adresse, Steuernummer oder Umsatzsteuer-ID und Bankverbindung des Verkäufers eintragen. Speichern Sie das Profil, um es beim nächsten Mal wiederzuverwenden."
+          "title": "Identify both businesses",
+          "body": "Use the seller's billing details and the buyer's legal name and billing address. The billing entity may be different from the contact or branch that ordered the work."
         },
         {
-          "title": "Käufer und Positionen erfassen",
-          "body": "Rechnungsnummer, Datum, Käuferdaten und die einzelnen Rechnungspositionen eintragen. Die Pflichtangaben des Standards sind als Felder vorgegeben."
+          "title": "Identify the invoice",
+          "body": "Use the invoice number from your own records. Keep the date you issue the invoice distinct from the date or period when the goods or services were supplied."
         },
         {
-          "title": "Dateien erzeugen",
-          "body": "Das Tool prüft die Rechenwege und erzeugt die XRechnung als XML und die ZUGFeRD-Rechnung als PDF/A-3."
+          "title": "Describe what you supplied",
+          "body": "Give each charge its own description, quantity, unit and price. Use descriptions the buyer can match to the order or contract, especially when two charges have the same rate."
         },
         {
-          "title": "Herunterladen und senden",
-          "body": "Beide Dateien direkt herunterladen und an den Kunden senden. Nichts wird auf einem Server gespeichert."
+          "title": "Specify payment",
+          "body": "Use the terms agreed with the buyer. For a bank transfer, check the account details against your own records before distributing the invoice."
         }
       ]
     },
     {
-      "id": "limitations",
-      "title": "Was dieses Tool nicht tut",
-      "body": "Das Tool ist auf das Erzeugen einer einzelnen E-Rechnung ausgelegt. Diese drei Punkte bewusst ausgespart:\n\nEntscheidungshilfe vor einem Kauf: [Was ein E-Rechnung-Tool kostet – die Kosten im Vergleich](/e-rechnung-tool-kosten/).",
-      "items": [
+      "id": "example",
+      "title": "Work through an example",
+      "body": "Suppose a freelance editor bills a German publisher for manuscript editing and a separate style sheet. These fictional invoice items illustrate the arithmetic; the sample VAT rate is not a recommendation for your sale.",
+      "steps": [
         {
-          "title": "Kein Peppol-Versand",
-          "body": "Die Dateien werden zum Download erzeugt. Den Versand über ein Netzwerk wie Peppol übernimmt dieses Tool nicht."
+          "title": "Calculate each line",
+          "body": "Enter editing as 6 hours at €80 per hour, giving €480 before VAT. Enter the style sheet as 1 deliverable at €120, giving €120 before VAT."
         },
         {
-          "title": "Keine Archivierung",
-          "body": "Es gibt kein Server-Konto und kein Dokumentenarchiv. Verwahren Sie die heruntergeladenen Dateien selbst, so wie es Ihre Buchhaltung verlangt."
+          "title": "Check the tax base",
+          "body": "Together the lines give a net total of €600. If both attract 19% VAT, the tax is €114. Compare these figures with the agreed quote, which may have been written before tax."
         },
         {
-          "title": "Kein PDF-Import im Gratisbereich",
-          "body": "Aus einer vorhandenen PDF-Rechnung eine E-Rechnung zu machen, gehört zur Pro-Version. [Mehr zum PDF-Import](/e-rechnung-aus-pdf/)."
-        },
-        {
-          "title": "Keine Buchhaltung",
-          "body": "Das Tool schreibt keine Rechnungen weg, mahnt nicht und führt keine Bücher. [Was die Pro-Version kostet](/pricing/) und was die Gratisversion dafür bleibt, steht auf der Preisseite."
+          "title": "Read the final amount",
+          "body": "With no discounts or advance payments, the invoice total and the amount due are both €714. If the buyer expected a different amount, first check whether the quoted rates included tax."
         }
       ]
+    },
+    {
+      "id": "formats",
+      "title": "Choose the recipient’s format",
+      "body": "Ask which format, version and submission channel the buyer accepts. If they say only ‘electronic invoice,’ ask for their supplier instructions before issuing it.",
+      "items": [
+        {
+          "title": "XRechnung",
+          "body": "Download a standalone XML file in UBL or CII. These are two ways to encode structured data. Match the syntax the buyer’s system expects rather than guessing from the file extension."
+        },
+        {
+          "title": "ZUGFeRD",
+          "body": "Download a PDF/A-3 file that people can read as a PDF and software can process using its embedded XML. See the [FeRD format description](https://www.ferd-net.de/standards/zugferd), read 10 December 2026."
+        },
+        {
+          "title": "Routing reference",
+          "body": "If a public-sector recipient supplies a Leitweg-ID for routing, use it as instructed in the buyer reference. Do not substitute your own customer number or assume a purchase order number serves the same purpose."
+        }
+      ]
+    },
+    {
+      "id": "verification",
+      "title": "Check before sending",
+      "body": "Treat technical validation and recipient acceptance as separate checks. A file can pass format rules and still be rejected because it did not arrive through the required channel or did not match the buyer’s order.",
+      "steps": [
+        {
+          "title": "Check the rule set",
+          "body": "For standalone XML, use the [KoSIT XRechnung validation configuration](https://github.com/itplr-kosit/validator-configuration-xrechnung), read 10 December 2026, for the appropriate version. In a validation report, start with the failed rule and the field it names."
+        },
+        {
+          "title": "Compare the two representations",
+          "body": "For a hybrid invoice, check both the PDF container and embedded data. Compare the supplier, line amounts and payable amount across the visible document and the structured data; opening the PDF alone does not test the attachment."
+        },
+        {
+          "title": "Act on a rejection",
+          "body": "Save the rejection message. Correct the source invoice details and export again if a value was wrong. If the file passes but the portal rejects it, ask the buyer to confirm its recipient requirements."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "What happens after download",
+      "body": "You send the exported file through your buyer’s channel and keep the original in your own records. This tool does not send, receive or archive invoices. E Rechnung Erstellen is an independent site run by its owner.",
+      "items": [
+        {
+          "title": "Already have a PDF?",
+          "body": "A plain PDF lacks the structured data required by Germany’s [Federal Ministry of Finance definition](https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html), read 10 December 2026. Use the [manual entry guide](/e-rechnung-aus-pdf/) if that is your starting document."
+        },
+        {
+          "title": "Unsure what rules apply?",
+          "body": "See [German e-invoicing requirements](/e-rechnung-pflichten/) for the scope, transition periods and exceptions. The appropriate tax treatment depends on the sale and cannot be inferred from a file format."
+        }
+      ]
+    },
+    {
+      "id": "repeat",
+      "title": "For repeat billing",
+      "body": "If you bill the same clients regularly, [compare subscription plans](/pricing/) for local reuse of customer profiles, saved items and an invoice template, or for preparing a batch. The subscription pays for less repeated entry, not a better invoice file."
+    },
+    {
+      "id": "create",
+      "title": "Create your invoice",
+      "body": "[Return to the invoice form](/#tool)."
     }
   ],
   "faq": [
     {
-      "question": "Ab wann müssen B2B-E-Rechnungen in Deutschland erstellt werden?",
-      "answer": "Seit dem 1. Januar 2025 muss jedes Unternehmen E-Rechnungen empfangen können. Die Ausstellungspflicht kommt stufenweise: ab 2027 für Unternehmen ab 800.000 Euro Vorjahresumsatz, ab 2028 für alle übrigen B2B-Unternehmen. Details zur [elektronischen Rechnung](https://de.wikipedia.org/wiki/Elektronische_Rechnung) sind dort zusammengestellt. Wer jetzt schon elektronisch stellen will, kann es sofort mit diesem Tool tun."
+      "question": "What should I check if the buyer paid a deposit?",
+      "answer": "Check whether the deposit belongs to this specific invoice and has already been booked. Keep the charge for the work and the amount still due distinct. If you are unsure how to account for the payment or its VAT, ask your accountant before issuing the invoice."
     },
     {
-      "question": "Was ist der Unterschied zwischen XRechnung und ZUGFeRD?",
-      "answer": "Beide sind deutsche E-Rechnungsformate nach EN 16931. Die XRechnung ist eine reine XML-Datei für den Datenverkehr, etwa an Behörden. ZUGFeRD ist ein PDF/A-3, das dieselben Daten als XML eingebettet trägt – der Mensch liest das PDF, das System liest das XML. Für öffentliche Auftraggeber in Deutschland ist die XRechnung üblich, im privaten B2B oft ZUGFeRD. Dieses Tool erzeugt beide."
-    },
-    {
-      "question": "Welche Pflichtangaben muss eine elektronische Rechnung enthalten?",
-      "answer": "Zu den Pflichtangaben gehören Rechnungsnummer, Rechnungsdatum, Name und Adresse von Verkäufer und Käufer, Umsatzsteuer-Identifiknummer oder Steuernummer, Rechnungspositionen mit Menge und Preis, der Steuersatz und -betrag sowie der zu zahlende Gesamtbetrag. Das Formular fragt genau diese Felder ab und bildet sie auf die Standards ab."
-    },
-    {
-      "question": "Werden meine Rechnungsdaten auf einem Server gespeichert?",
-      "answer": "Nein. Beim Erzeugen läuft alles auf Ihrem Gerät: Die Rechnungsdaten werden im Browser verarbeitet, die Dateien dort erzeugt und Ihr Firmenprofil lokal gespeichert. Kein Formularfeld wird an einen Server gesendet. Nur die Pro-Version lässt ein Dokument zu – den PDF-Import –, und das nur nach Ihrer ausdrücklichen Zustimmung."
-    },
-    {
-      "question": "Mein Kunde lehnt die Datei ab – was jetzt?",
-      "answer": "Prüfen Sie die Datei zuerst mit dem [Online-Validator](/e-rechnung-pruefen/). Er zeigt jede abgelehnte Regel mit ihrer Nummer und einem lesbaren Grund, damit Sie das Formular gezielt korrigieren können."
+      "question": "What if the buyer needs an extra copy?",
+      "answer": "Mark it as a copy and keep the original invoice number so the buyer can identify it as the same bill rather than a second charge."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebApplication",
+        "@type": "SoftwareApplication",
         "name": "E Rechnung Erstellen",
+        "url": "https://site.example/",
         "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web",
-        "description": "Erzeugt E-Rechnungen nach EN 16931 als XRechnung (XML) und ZUGFeRD (PDF/A-3) direkt im Browser, kostenlos und ohne Anmeldung.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "EUR"
-        }
+        "operatingSystem": "Web browser"
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Ab wann müssen B2B-E-Rechnungen in Deutschland erstellt werden?",
+            "name": "What should I check if the buyer paid a deposit?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Seit dem 1. Januar 2025 muss jedes Unternehmen E-Rechnungen empfangen können; die Ausstellungspflicht kommt 2027 und 2028 stufenweise nach Umsatz."
+              "text": "Check whether the deposit belongs to this specific invoice and has already been booked. Keep the charge for the work and the amount still due distinct. If you are unsure how to account for the payment or its VAT, ask your accountant before issuing the invoice."
             }
           },
           {
             "@type": "Question",
-            "name": "Was ist der Unterschied zwischen XRechnung und ZUGFeRD?",
+            "name": "What if the buyer needs an extra copy?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "XRechnung ist eine reine XML-Datei, ZUGFeRD ein PDF/A-3 mit eingebettetem XML. Beide folgen EN 16931, und dieses Tool erzeugt beide."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Welche Pflichtangaben muss eine elektronische Rechnung enthalten?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Rechnungsnummer, Datum, Verkäufer- und Käuferdaten, Steuernummer oder USt-IdNr., Positionen mit Menge und Preis, Steuersatz, Steuerbetrag und Gesamtbetrag."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Werden meine Rechnungsdaten auf einem Server gespeichert?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Nein, das Erzeugen läuft vollständig im Browser, das Firmenprofil wird lokal gespeichert."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Mein Kunde lehnt die Datei ab – was jetzt?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Prüfen Sie die Datei mit dem Online-Validator; er zeigt jede abgelehnte Regel mit Nummer und Grund, damit Sie gezielt korrigieren können."
+              "text": "Mark it as a copy and keep the original invoice number so the buyer can identify it as the same bill rather than a second charge."
             }
           }
         ]

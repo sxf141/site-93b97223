@@ -1,11 +1,11 @@
 {
   "name": "E Rechnung Erstellen",
   "short_name": "E Rechnung Erstellen",
-  "description": "XRechnung und ZUGFeRD kostenlos online erstellen, nach EN 16931 prüfen, direkt herunterladen – ohne Registrierung; Ihre Daten bleiben im Browser.",
+  "description": "Create and download an XRechnung or ZUGFeRD invoice in your browser without uploading invoice data.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#f4f6f4",
-  "theme_color": "#f4f6f4",
+  "background_color": "#9ed9de",
+  "theme_color": "#9ed9de",
   "icons": [
     {
       "src": "/favicon.svg",

@@ -1,0 +1,33 @@
+{
+  "title": "E Rechnung Erstellen refund policy",
+  "description": "Request a review of an E Rechnung Erstellen subscription charge and find out what to include.",
+  "h1": "Refund policy",
+  "heroText": "If you believe a subscription charge was incorrect or a paid feature was not delivered, you can ask the owner to review the charge.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Request a review",
+      "body": "Use the [billing contact form](/contact/) with your purchase reference, charge date and reason for the request. Do not include a card number or attach an invoice you generated."
+    },
+    {
+      "id": "renewal",
+      "title": "Refunds and future charges",
+      "body": "A refund request is separate from stopping future renewals. See the [subscription billing questions](/pricing/) if you also need cancellation help."
+    },
+    {
+      "id": "rights",
+      "title": "Undelivered features",
+      "body": "If we cannot deliver a paid feature included in your purchase, we will refund the payment. This policy does not limit your statutory rights."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refund policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "E Rechnung Erstellen"
+    }
+  }
+}

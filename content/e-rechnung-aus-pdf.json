@@ -1,63 +1,33 @@
 {
-  "title": "E-Rechnung aus PDF importieren (Pro) – E Rechnung Erstellen",
-  "description": "PDF-Rechnung hochladen, erkannte Felder prüfen, E-Rechnung herunterladen. PDFs mit Text liest Ihr Browser selbst, Scans liest die KI in Pro.",
-  "h1": "E-Rechnung aus PDF importieren",
-  "heroText": "Wählen Sie eine Rechnung mit markierbarem Text. Prüfen Sie die erkannten Daten und erstellen Sie daraus eine XRechnung oder ein ZUGFeRD-PDF.",
-  "ctas": [
-    {
-      "label": "Was Pro für Scans bieten soll",
-      "href": "/pricing/",
-      "primary": true
-    },
-    {
-      "label": "Stattdessen Daten selbst eingeben",
-      "href": "/",
-      "primary": false
-    },
-    {
-      "label": "Was ein E-Rechnung-Tool kostet",
-      "href": "/e-rechnung-tool-kosten/",
-      "primary": false
-    }
-  ],
+  "title": "Invoice from a PDF | E Rechnung Erstellen",
+  "description": "Use a PDF as a reference to enter the invoice data by hand and reconcile the new file.",
+  "h1": "Invoice from a PDF",
+  "heroText": "Use the PDF as a reference and enter its data by hand. E Rechnung Erstellen does not extract data from uploads.",
+  "ctas": [],
   "sections": [
     {
-      "id": "tool",
-      "title": "Der Import in drei Schritten",
-      "body": "Eine PDF-Rechnung zeigt, was abgerechnet wurde. Für eine E-Rechnung müssen diese Angaben auch als strukturierte Daten vorliegen. Der Import erspart Ihnen das Abtippen der erkannten Felder; die Kontrolle bleibt bei Ihnen.",
-      "items": [
+      "id": "reenter",
+      "title": "Re-enter the invoice",
+      "body": "Start with the original invoice and relevant order. Ask the recipient which format they require before making the replacement.",
+      "steps": [
         {
-          "title": "PDF auswählen",
-          "body": "Öffnen Sie die Rechnung und versuchen Sie, eine Textzeile zu markieren. Gelingt das, wählen Sie die PDF-Datei oben aus. Ihr Browser liest den Text auf Ihrem Gerät. Ein reiner Bildscan lässt sich hier noch nicht auslesen."
+          "title": "Transfer the parties",
+          "body": "Copy the legal names and billing addresses, and compare them against current customer records. If the PDF is a scan, read the original carefully rather than relying on guessed characters."
         },
         {
-          "title": "Felder prüfen",
-          "body": "Vergleichen Sie Rechnungsnummer, Datum, Verkäufer und Käufer mit dem Original. Das Formular hat Platz für eine Position: Prüfen Sie Menge und Netto-Einzelpreis, bevor Sie die Daten übernehmen."
+          "title": "Enter the lines",
+          "body": "Record quantities, units and unit prices separately. On a bill for four units at €25 each, record four and €25 rather than turning the €100 line total into a unit price."
         },
         {
-          "title": "Erzeugen und herunterladen",
-          "body": "Übernehmen Sie die geprüften Felder ins Rechnungsformular. Ergänzen Sie fehlende Angaben, prüfen Sie den Steuersatz und erzeugen Sie die Dateien. Anschließend wählen Sie den Download für Ihren Empfänger."
+          "title": "Reconcile the balance",
+          "body": "Compare discounts, taxes and amounts already paid before accepting a difference in the amount due. Then use the [e-invoice generator](/) to download the new file."
         }
       ]
     },
     {
-      "id": "how-it-works",
-      "title": "Warum die Prüfung dazwischen liegt",
-      "body": "Kein automatischer Import ist fehlerfrei: Ein verrutschter Betrag oder ein falsch zugeordneter Steuersatz wird erst zum Problem, wenn er ungeprüft in der E-Rechnung landet. Deshalb erscheint jede erkannte Angabe einzeln, Sie korrigieren direkt, und die Erzeugung startet erst nach Ihrer Bestätigung. Die erzeugte Datei folgt der XRechnung-Spezifikation, die die KoSIT im Auftrag der öffentlichen Hand pflegt, und damit auch der [E-Rechnungspflicht ab 2027](/) im B2B-Bereich. Im Anschluss steht Ihnen die [Validierung gegen EN 16931](/e-rechnung-pruefen/) offen, dieselbe Prüfung gibt es auch separat."
+      "id": "release",
+      "title": "Avoid duplicate billing",
+      "body": "If the PDF has already been sent, agree with the buyer how to identify the replacement before circulating it. Use the [file check guide](/e-rechnung-pruefen/) for the release review."
     }
-  ],
-  "faq": [
-    {
-      "question": "Kann ich ein eingescanntes PDF verwenden?",
-      "answer": "Nein, der kostenlose Import benötigt eine Textschicht. Wenn Sie nur ein Foto oder einen Scan haben, fragen Sie nach der ursprünglichen PDF-Datei oder geben Sie die Rechnungsdaten im Formular selbst ein. Es wird nichts zur Texterkennung hochgeladen."
-    },
-    {
-      "question": "Brauche ich für den Import ein Konto?",
-      "answer": "Nein. Text-PDFs können Sie ohne Anmeldung einlesen, bearbeiten und als E-Rechnung exportieren. Ihre Rechnungsdaten bleiben dabei auf Ihrem Gerät."
-    }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage"
-  }
+  ]
 }

@@ -1,0 +1,28 @@
+{
+  "title": "E Rechnung Erstellen cookies and local storage",
+  "description": "Understand browser site data and what clearing it means for invoice files you have already downloaded.",
+  "h1": "Cookies and local storage",
+  "heroText": "Cookies and local storage are ways a website can keep information in your browser. Your downloaded invoice files are kept separately from browser site data.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "manage",
+      "title": "Manage browser site data",
+      "body": "Find this site in your browser’s site data settings if you want to clear its stored data. Finish and download any invoice you still need before clearing data or closing the page."
+    },
+    {
+      "id": "questions",
+      "title": "Questions about your data",
+      "body": "Read the [privacy policy](/privacy/) for invoice processing and contact messages. Use the [contact form](/contact/) for a request about information you supplied directly to the site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookies and local storage",
+    "publisher": {
+      "@type": "Organization",
+      "name": "E Rechnung Erstellen"
+    }
+  }
+}

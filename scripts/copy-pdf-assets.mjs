@@ -26,8 +26,6 @@ if (["app", "components", "lib"].some(directory => importsPdf(join(root, directo
   }
   mkdirSync(target, { recursive: true });
   for (const name of resources) cpSync(join(packageRoot, name), join(target, name), { recursive: true, force: true });
-  // The worker file the browser loads (lib/pdf-local.ts sets workerSrc to it).
-  cpSync(join(packageRoot, "build", "pdf.worker.min.mjs"), join(target, "pdf.worker.min.mjs"), { force: true });
   writeFileSync(join(target, "engine-version.json"), JSON.stringify({ package: "pdfjs-dist", version: pkg.version, resources }));
   console.log(`PDF engine resources prepared from pdfjs-dist ${pkg.version}`);
 } else {

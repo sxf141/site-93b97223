@@ -1,0 +1,41 @@
+{
+  "title": "E Rechnung Erstellen | Sign In",
+  "description": "Sign in to manage billing or restore access to your invoice subscription.",
+  "h1": "Sign In",
+  "heroText": "Sign in to manage your subscription. Just need to issue an invoice? [Return to the invoice form](/).",
+  "ctas": [
+    {
+      "label": "Sign in with Google",
+      "href": "/anmelden/",
+      "primary": true,
+      "action": "google_login"
+    }
+  ],
+  "sections": [
+    {
+      "id": "purchase",
+      "title": "Restore a purchase",
+      "body": "Use the same Google account you used when you bought your plan. If access is still missing, [contact support](/contact/) with the purchase reference, not your invoice or card details."
+    },
+    {
+      "id": "device",
+      "title": "Using another device?",
+      "body": "Signing in does not transfer invoice data between browsers. Read the [privacy policy](/privacy/) for the distinction between account information and invoice data."
+    },
+    {
+      "id": "operator",
+      "title": "Site operator",
+      "body": "E Rechnung Erstellen is an independent site run by its owner."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "headline": "Sign In",
+    "url": "https://site.example/anmelden/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "E Rechnung Erstellen"
+    }
+  }
+}

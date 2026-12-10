@@ -1,0 +1,19 @@
+{
+  "title": "Refund Policy | E Rechnung Erstellen",
+  "description": "Request a refund for a paid plan and find out what information to include.",
+  "h1": "Refund Policy",
+  "heroText": "Use this policy for a payment to E Rechnung Erstellen, not for an invoice you made with the generator.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Request a refund",
+      "body": "Use the [contact form](/contact/) with your purchase email, transaction reference and a short explanation. Do not include card details or client invoices."
+    },
+    {
+      "id": "delivery",
+      "title": "When delivery fails",
+      "body": "If we take payment for a service we cannot deliver, we refund the payment. Your statutory rights are unaffected."
+    }
+  ]
+}

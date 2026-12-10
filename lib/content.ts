@@ -58,7 +58,6 @@ export type PageSection = {
   id: string;
   title: string;
   body: string;
-  anchorAliases?: string[];
   items?: { title: string; body: string }[];
   image?: PageImage;
   video?: PageVideo;

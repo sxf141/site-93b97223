@@ -1,227 +1,160 @@
 {
-  "title": "E-Rechnung Tool Kosten: Free und Pro – E Rechnung Erstellen",
-  "description": "E-Rechnung kostenlos erstellen oder mit Pro (coming soon) PDF-Rechnungen importieren: 20 Konvertierungen im Monat für $9/Monat oder $90/Jahr.",
-  "h1": "Preise: Free und Pro",
-  "heroText": "E Rechnung Erstellen kommt in zwei Stufen: Free erzeugt XRechnung und ZUGFeRD direkt in Ihrem Browser, ohne Anmeldung und ohne Kosten. Pro importiert bestehende PDF-Rechnungen und macht daraus prüffähige E-Rechnungen, mit 20 Konvertierungen im Monat — für $9 pro Monat oder $90 pro Jahr.",
+  "title": "E-invoice generator pricing | E Rechnung Erstellen",
+  "description": "Compare Repeat and Batch subscriptions for saved invoice details and batch generation.",
+  "h1": "E-invoice generator pricing",
+  "heroText": "Choose a plan if you invoice the same customers often or prepare several invoices together. For a one-off invoice, [use the free generator](/).",
   "ctas": [
     {
-      "label": "Kostenlos E-Rechnung erstellen",
-      "href": "/",
-      "primary": true
+      "label": "Choose monthly Repeat",
+      "href": "/pricing/?plan=repeat",
+      "primary": true,
+      "action": "checkout",
+      "product": "repeat"
+    },
+    {
+      "label": "Choose yearly Repeat",
+      "href": "/pricing/?plan=repeat-yearly",
+      "primary": false,
+      "action": "checkout",
+      "product": "repeat-yearly"
+    },
+    {
+      "label": "Choose monthly Batch",
+      "href": "/pricing/?plan=batch",
+      "primary": false,
+      "action": "checkout",
+      "product": "batch"
+    },
+    {
+      "label": "Choose yearly Batch",
+      "href": "/pricing/?plan=batch-yearly",
+      "primary": false,
+      "action": "checkout",
+      "product": "batch-yearly"
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Free und Pro",
-      "body": "Wählen Sie Free, wenn Sie Ihre Rechnungsdaten selbst eingeben. Wählen Sie Pro, wenn eine fertige PDF-Rechnung die Grundlage sein soll. Pro gibt es als Monatsabo oder als Jahresabo.",
+      "title": "Subscription plans",
+      "body": "",
       "items": [
         {
-          "title": "Free",
-          "body": "Free: $0, dauerhaft. XRechnung (UBL und CII) und ZUGFeRD PDF/A-3 werden direkt im Browser erzeugt — ohne Anmeldung, ohne Tageslimit. Alles bleibt auf Ihrem Gerät."
+          "title": "Repeat",
+          "body": "$4.50 for your first month for new customers, then $9 monthly. Reuse billing details. 1 invoice per run; 50 customer profiles, 100 saved items, 10 saved templates."
         },
         {
-          "title": "Pro",
-          "body": "Pro: $9 pro Monat, monatlich abrechnet — oder $90 pro Jahr (jährlich abgerechnet) als Alternative direkt daneben. Für Neukunden kostet der erste Monat $1 statt $9. 20 Cloud-Konvertierungen pro Monat: PDF hochladen, erkannte Felder prüfen, fertige E-Rechnung herunterladen."
+          "title": "Repeat (yearly)",
+          "body": "$7.50/mo, billed $90 yearly. Save about 17% against the regular monthly rate. Reuse billing details. 1 invoice per run; 50 customer profiles, 100 saved items, 10 saved templates."
         },
         {
-          "title": "Pro",
-          "body": "Pro: $90 pro Jahr, jährlich abgerechnet. Derselbe Umfang wie das Monatsabo, inklusive 20 Cloud-Konvertierungen pro Monat."
+          "title": "Batch",
+          "body": "$15 a month. Generate multiple invoices together. 25 invoices per run; 200 customer profiles, 500 saved items, 30 saved templates."
+        },
+        {
+          "title": "Batch (yearly)",
+          "body": "$12.50/mo, billed $150 yearly. Save about 17% against the monthly rate. Generate multiple invoices together. 25 invoices per run; 200 customer profiles, 500 saved items, 30 saved templates."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "Was die Stufen unterscheidet",
-      "body": "Eine Zeile pro Unterschied. Alles, was hier nicht steht, ist in beiden Stufen gleich.",
+      "title": "Repeat or Batch?",
+      "body": "Choose by how you prepare invoices.",
       "table": {
-        "caption": "Free und Pro im Vergleich",
+        "caption": "Which plan fits your work?",
         "columns": [
-          "Merkmal",
-          "Free",
-          "Pro"
+          "Decision",
+          "Repeat",
+          "Batch"
         ],
         "rows": [
           {
             "cells": [
-              "Preis",
-              "$0",
-              "$9 pro Monat oder $90 pro Jahr"
-            ],
-            "status": "working",
-            "recordKey": "cmp-price",
-            "observedAt": "2026-11-29"
+              "Preparation",
+              "Work on invoices as jobs finish",
+              "Prepare several invoices at the same time"
+            ]
           },
           {
             "cells": [
-              "XRechnung und ZUGFeRD im Browser erstellen",
-              "Ja",
-              "Ja"
-            ],
-            "status": "working",
-            "recordKey": "cmp-browser",
-            "observedAt": "2026-11-29"
+              "Customer profiles",
+              "Return to a short list of regular customers",
+              "Keep details for a wider customer base"
+            ]
           },
           {
             "cells": [
-              "Datei gegen EN 16931 validieren",
-              "Ja",
-              "Ja"
-            ],
-            "status": "working",
-            "recordKey": "cmp-validate",
-            "observedAt": "2026-11-29"
+              "Saved items",
+              "Reuse a core set of services or products",
+              "Manage a broader catalog"
+            ]
           },
           {
             "cells": [
-              "Verkäuferprofil im Browser speichern",
-              "Ja",
-              "Ja"
-            ],
-            "status": "working",
-            "recordKey": "cmp-profile",
-            "observedAt": "2026-11-29"
-          },
-          {
-            "cells": [
-              "PDF-Import: Text-PDFs kostenlos im Browser, Scans und schwierige Layouts über die Cloud",
-              "Nicht enthalten",
-              "20 pro Monat"
-            ],
-            "status": "working",
-            "recordKey": "cmp-pdfimport",
-            "observedAt": "2026-11-29"
-          },
-          {
-            "cells": [
-              "Anmeldung nötig",
-              "Nein",
-              "Nur beim Kauf"
-            ],
-            "status": "working",
-            "recordKey": "cmp-signin",
-            "observedAt": "2026-11-29"
+              "Saved templates",
+              "Keep a small set of templates",
+              "Keep a larger set of templates"
+            ]
           }
-        ],
-        "lastCheckedAt": "2026-11-29"
+        ]
       }
     },
     {
       "id": "faq",
-      "title": "Vor und nach dem Kauf",
-      "body": "Die Zahlung läuft über einen gesicherten Checkout, und Sie können Pro jederzeit wieder beenden. Die konkreten Antworten zu Zahlung, Einführungsmonat, Kündigung und Erstattung stehen in den Fragen auf dieser Seite."
+      "title": "Billing questions",
+      "body": "Prices are in US dollars."
+    },
+    {
+      "id": "trust",
+      "title": "Before you pay",
+      "body": "Review the charge and billing period at checkout."
     }
   ],
   "faq": [
     {
-      "question": "Wie zahle ich?",
-      "answer": "Über den gesicherten Checkout unseres Zahlungsanbieters Waffo. Ein Konto brauchen Sie erst beim Kauf; die Free-Stufe läuft ganz ohne Anmeldung."
+      "question": "When does my subscription renew?",
+      "answer": "Subscriptions renew on the billing cycle you select unless canceled. The yearly monthly equivalent is a comparison figure, not a monthly installment."
     },
     {
-      "question": "Was gilt nach dem ersten Monat für $1?",
-      "answer": "Der Einführungspreis gilt nur für den ersten Monat und nur für Neukunden. Ab dem zweiten Monat gilt der reguläre Monatspreis, ohne dass Sie etwas tun müssen."
+      "question": "How do I get help canceling?",
+      "answer": "Use the [billing contact form](/contact/) if you need help stopping renewal. Include your purchase reference, not your card details."
     },
     {
-      "question": "Wie kündige ich Pro?",
-      "answer": "Jederzeit mit sofortiger Wirkung. Die Konvertierungen des aktuellen Monats bleiben bis zum Ablauf nutzbar, danach fallen Sie auf Free zurück."
-    },
-    {
-      "question": "Bekomme ich Geld zurück?",
-      "answer": "Widerrufen Sie binnen 14 Tagen nach dem Kauf, erstatten wir den vollen Betrag über den ursprünglichen Zahlungsweg. Details stehen auf der Seite [Widerruf und Erstattungen](/refund-policy/)."
-    },
-    {
-      "question": "Reicht die Free-Stufe für Kleinunternehmer?",
-      "answer": "Ja. Sie geben Ihre Rechnungsdaten selbst ein, validieren die Datei gegen EN 16931 und laden sie herunter, ganz ohne Anmeldung. Auch ein gespeichertes Verkäuferprofil bleibt auf Ihrem Gerät."
-    },
-    {
-      "question": "Kann ich monatlich und jährlich wechseln?",
-      "answer": "Ja. Sie wechseln zum Ende der laufenden Periode, vom Monats- zum Jahresabo oder zurück. Ihr Kontingent von 20 Konvertierungen pro Monat bleibt dabei gleich."
+      "question": "How do I request a refund?",
+      "answer": "Follow the [refund request instructions](/refunds/) and include the payment reference when you write."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Wie zahle ich?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Über den gesicherten Checkout unseres Zahlungsanbieters Waffo. Ein Konto brauchen Sie erst beim Kauf; die Free-Stufe läuft ganz ohne Anmeldung."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Was gilt nach dem ersten Monat für $1?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Der Einführungspreis gilt nur für den ersten Monat und nur für Neukunden. Ab dem zweiten Monat gilt der reguläre Monatspreis, ohne dass Sie etwas tun müssen."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Wie kündige ich Pro?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Jederzeit mit sofortiger Wirkung. Die Konvertierungen des aktuellen Monats bleiben bis zum Ablauf nutzbar, danach fallen Sie auf Free zurück."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Bekomme ich Geld zurück?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Widerrufen Sie binnen 14 Tagen nach dem Kauf, erstatten wir den vollen Betrag über den ursprünglichen Zahlungsweg. Details stehen auf der Seite [Widerruf und Erstattungen](/refund-policy/)."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Reicht die Free-Stufe für Kleinunternehmer?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Ja. Sie geben Ihre Rechnungsdaten selbst ein, validieren die Datei gegen EN 16931 und laden sie herunter, ganz ohne Anmeldung. Auch ein gespeichertes Verkäuferprofil bleibt auf Ihrem Gerät."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Kann ich monatlich und jährlich wechseln?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Ja. Sie wechseln zum Ende der laufenden Periode, vom Monats- zum Jahresabo oder zurück. Ihr Kontingent von 20 Konvertierungen pro Monat bleibt dabei gleich."
-        }
-      }
-    ],
     "@graph": [
       {
         "@type": "Product",
-        "name": "E Rechnung Erstellen Pro",
-        "description": "PDF-Import zu XRechnung und ZUGFeRD, 20 Cloud-Konvertierungen pro Monat.",
+        "name": "E Rechnung Erstellen",
         "offers": [
           {
             "@type": "Offer",
-            "name": "Pro",
-            "price": "9.00",
-            "priceCurrency": "USD",
-            "priceSpecification": {
-              "@type": "UnitPriceSpecification",
-              "price": "9.00",
-              "priceCurrency": "USD",
-              "billingDuration": 1,
-              "unitCode": "MON"
-            }
+            "name": "Repeat",
+            "price": 9,
+            "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
-            "name": "Pro",
-            "price": "90.00",
-            "priceCurrency": "USD",
-            "priceSpecification": {
-              "@type": "UnitPriceSpecification",
-              "price": "90.00",
-              "priceCurrency": "USD",
-              "billingDuration": 1,
-              "unitCode": "ANN"
-            }
+            "name": "Repeat (yearly)",
+            "price": 90,
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Batch",
+            "price": 15,
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Batch (yearly)",
+            "price": 150,
+            "priceCurrency": "USD"
           }
         ]
       },
@@ -230,83 +163,30 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Wie zahle ich?",
+            "name": "When does my subscription renew?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Über den gesicherten Checkout unseres Zahlungsanbieters Waffo. Ein Konto brauchen Sie erst beim Kauf; die Free-Stufe läuft ganz ohne Anmeldung."
+              "text": "Subscriptions renew on the billing cycle you select unless canceled. The yearly monthly equivalent is a comparison figure, not a monthly installment."
             }
           },
           {
             "@type": "Question",
-            "name": "Was gilt nach dem ersten Monat für $1?",
+            "name": "How do I get help canceling?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Der Einführungspreis gilt nur für den ersten Monat und nur für Neukunden. Ab dem zweiten Monat gilt der reguläre Monatspreis, ohne dass Sie etwas tun müssen."
+              "text": "Use the [billing contact form](/contact/) if you need help stopping renewal. Include your purchase reference, not your card details."
             }
           },
           {
             "@type": "Question",
-            "name": "Wie kündige ich Pro?",
+            "name": "How do I request a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Jederzeit mit sofortiger Wirkung. Die Konvertierungen des aktuellen Monats bleiben bis zum Ablauf nutzbar, danach fallen Sie auf Free zurück."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Bekomme ich Geld zurück?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Widerrufen Sie binnen 14 Tagen nach dem Kauf, erstatten wir den vollen Betrag über den ursprünglichen Zahlungsweg. Details stehen auf der Seite [Widerruf und Erstattungen](/refund-policy/)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Reicht die Free-Stufe für Kleinunternehmer?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Ja. Sie geben Ihre Rechnungsdaten selbst ein, validieren die Datei gegen EN 16931 und laden sie herunter, ganz ohne Anmeldung. Auch ein gespeichertes Verkäuferprofil bleibt auf Ihrem Gerät."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Kann ich monatlich und jährlich wechseln?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Ja. Sie wechseln zum Ende der laufenden Periode, vom Monats- zum Jahresabo oder zurück. Ihr Kontingent von 20 Konvertierungen pro Monat bleibt dabei gleich."
+              "text": "Follow the [refund request instructions](/refunds/) and include the payment reference when you write."
             }
           }
         ]
       }
     ]
-  },
-  "plans": [
-    {
-      "id": "free",
-      "name": "Free",
-      "billing_period": "none",
-      "price_usd": 0
-    },
-    {
-      "id": "pro",
-      "name": "Pro",
-      "billing_period": "month",
-      "price_usd": 9,
-      "intro_offer": {
-        "first_period_price_usd": 1,
-        "label": "Erster Monat $1 für Neukunden",
-        "first_time_customers_only": true,
-        "no_countdown": true
-      },
-      "most_popular": true
-    },
-    {
-      "id": "pro-annual",
-      "name": "Pro",
-      "billing_period": "year",
-      "price_usd": 90,
-      "annual_of": "pro",
-      "shown_as": "$7.50 pro Monat, rund 17% gespart"
-    }
-  ]
+  }
 }
