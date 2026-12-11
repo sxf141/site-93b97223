@@ -115,6 +115,16 @@
       "id": "create",
       "title": "Create your invoice",
       "body": "[Return to the invoice form](/#tool)."
+    },
+    {
+      "id": "buyer-format-decision",
+      "title": "XRechnung or ZUGFeRD? Read the buyer’s delivery instructions",
+      "body": "“Upload an XRechnung XML file to our portal” means choose XRechnung. “Email us a ZUGFeRD PDF with embedded invoice XML” means choose ZUGFeRD, not a plain PDF."
+    },
+    {
+      "id": "ask-buyer-format",
+      "title": "When the request just says “send an e-invoice”",
+      "body": "Ask: “Which invoice format and profile do you accept, and where should I send the file?” Once confirmed, enter the invoice details in the form above and download the matching format."
     }
   ],
   "faq": [

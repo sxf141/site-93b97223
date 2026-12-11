@@ -53,6 +53,21 @@
       "id": "next",
       "title": "Regenerate after a correction",
       "body": "If your starting point is a plain PDF, follow the [PDF re-entry guide](/e-rechnung-aus-pdf/) before another check."
+    },
+    {
+      "id": "rounding-check",
+      "title": "Trace a one-cent rounding difference",
+      "body": "Suppose two lines share a 19% VAT rate. Line A: 2 × €0.10 = €0.20 net; unrounded VAT €0.038. Line B: 1 × €0.20 = €0.20 net; unrounded VAT €0.038. Rounding VAT on each line gives €0.04 + €0.04 = €0.08. Applying VAT to the category net instead gives €0.40 × 19% = €0.076, also €0.08. Now change line B to 1 × €0.08: its VAT is €0.0152. Separately rounded taxes total €0.06, but the category calculation is €0.28 × 19% = €0.0532, rounded to €0.05. The extra cent came from rounding before summing."
+    },
+    {
+      "id": "buyer-reference-check",
+      "title": "Check the buyer reference (BT-10) against the order",
+      "body": "If a company’s order names “AP-West” as its buyer reference, compare BT-10 with that exact value. If only a purchase order number appears, ask the buyer’s accounts payable contact which reference belongs in BT-10. For a public recipient requiring a Leitweg-ID, use the routing ID supplied by that recipient, including its separators."
+    },
+    {
+      "id": "recheck-and-save",
+      "title": "Regenerate and repeat the same check",
+      "body": "Return to the invoice form, correct the source data and regenerate the XRechnung or ZUGFeRD file in your browser. Recheck that download with the same rule set and keep the corrected file with its matching report."
     }
   ],
   "faq": [
