@@ -60,7 +60,7 @@ export function SectionBlock({ s, media, disclosure = false }: { s: PageSection;
       {s.table && <TableBlock table={s.table} />}
   </>;
   return disclosure ? (
-    <details className="faq-item" id={s.id}><summary className="faq-q">{s.title}</summary>{body}</details>
+    <details className="faq-item ss-full" id={s.id}><summary className="faq-q">{s.title}</summary>{body}</details>
   ) : (
     <section className="section" id={s.id || undefined}><div className="section-head"><h2>{s.title}</h2></div>{body}</section>
   );
@@ -88,7 +88,7 @@ function TableBlock({ table }: { table: NonNullable<PageSection["table"]> }) {
   const stand = observed.length > 0 ? observed[observed.length - 1] : undefined;
   return (
     <>
-      <div className="table-wrap">
+      <div className="table-wrap ss-section">
         <table className="table">
           <thead>
             <tr>
