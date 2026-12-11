@@ -189,8 +189,8 @@ async function handleEventPost(request, env) {
   await ensureSchema(env);
   const props = body?.props && typeof body.props === "object" ? body.props : {};
   const path = typeof body?.path === "string" ? body.path.slice(0, 300) : "";
-  await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)")
-    .bind(`evt_${hex(8)}`, name, path, JSON.stringify(props), new Date().toISOString())
+  await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(`evt_${hex(8)}`, name, path, JSON.stringify(props), new Date().toISOString(), typeof body.sid === "string" ? body.sid.slice(0, 128) : null)
     .run();
   if (Math.random() < 0.02) {
     await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?")
@@ -212,7 +212,7 @@ async function ensureSchema(env) {
       ),
       // Bootstrap the 0001 shape; 0002 adds sid when migrations run.
       env.DB.prepare(
-        "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL)",
+        "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL, sid TEXT)",
       ),
     ]).catch((error) => {
       schemaReady = null;
