@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
 
+// Production release note: this site goes live on the owner's custom domain
+// einvoicecheck.com (apex + www, attached by the go-live deploy from
+// [env.production] routes in wrangler.toml). No content or copy change.
 const nextConfig: NextConfig = {
   output: "export",
   distDir: "dist",
