@@ -25,12 +25,8 @@ export function Rich({ text, className }: { text?: string; className?: string })
 
 // One section of approved copy, rendered by shape (body / steps / items /
 // table) so the owner can reorder sections without touching code.
-export function SectionBlock({ s, media }: { s: PageSection; media?: string }) {
-  return (
-    <section className="section" id={s.id || undefined}>
-      <div className="section-head">
-        <h2>{s.title}</h2>
-      </div>
+export function SectionBlock({ s, media, disclosure = false }: { s: PageSection; media?: string; disclosure?: boolean }) {
+  const body = <>
       {media && <img className="card-image" src={media} alt="" loading="lazy" />}
       <Rich text={s.body} className="prose" />
       {s.steps && s.steps.length > 0 && (
@@ -62,7 +58,11 @@ export function SectionBlock({ s, media }: { s: PageSection; media?: string }) {
         </div>
       )}
       {s.table && <TableBlock table={s.table} />}
-    </section>
+  </>;
+  return disclosure ? (
+    <details className="faq-item" id={s.id}><summary className="faq-q">{s.title}</summary>{body}</details>
+  ) : (
+    <section className="section" id={s.id || undefined}><div className="section-head"><h2>{s.title}</h2></div>{body}</section>
   );
 }
 
