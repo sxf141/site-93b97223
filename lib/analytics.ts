@@ -1,7 +1,4 @@
-// Site events → POST /api/_site/events (the site's own Worker, D1 table).
-// No import of lib/site-config here: client tools import this module, and
-// a client component never pulls site config into its bundle. The vendor
-// tags live in lib/analytics-tags.ts (server-side only).
+import { track } from "./shipsite-events";
 
 export type SiteEventName =
   | "page_view"
@@ -25,19 +22,11 @@ export function trackEvent(
   props?: Record<string, unknown>,
 ): void {
   try {
-    const payload = JSON.stringify({
-      name,
-      path: window.location.pathname,
-      props: props ?? {},
-    });
-    void fetch("/api/_site/events", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: payload,
-      keepalive: true,
-    }).then((response) => response.body?.cancel()).catch(() => {});
-    window.clarity?.("event", name);
-    window.clarity?.("set", "funnel_step", name);
+    const fields: Record<string, string | number | boolean> = {};
+    for (const [key, value] of Object.entries(props ?? {})) {
+      if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") fields[key] = value;
+    }
+    track(name, fields);
   } catch {
     // events must never break the tool
   }
