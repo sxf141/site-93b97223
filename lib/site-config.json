@@ -1141,6 +1141,7 @@
       ]
     }
   },
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1148,7 +1149,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-LMNY443CNW",
     "clarity": "zpw3c6l4r9",
