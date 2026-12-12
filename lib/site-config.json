@@ -1152,6 +1152,7 @@
   "analyticsTags": {
     "ga4": "G-LMNY443CNW",
     "clarity": "zpw3c6l4r9",
+    "cloudflare": "6aa1168e7c18418582334f2615905a0f",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "einvoicecheck.com"
