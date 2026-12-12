@@ -1148,8 +1148,13 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-LMNY443CNW",
-    "clarity": "zpw3c6l4r9"
+    "clarity": "zpw3c6l4r9",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "einvoicecheck.com"
+    }
   }
 }
