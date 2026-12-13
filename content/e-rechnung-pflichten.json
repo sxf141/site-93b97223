@@ -40,6 +40,31 @@
       ]
     },
     {
+      "id": "january",
+      "title": "Which date counts if you invoice in January 2027?",
+      "body": "For the E-Rechnungspflicht 2027, check the delivery note or service completion record. The supply date determines which transition applies. The date you send the invoice also matters: each concession has a deadline."
+    },
+    {
+      "id": "delivery",
+      "title": "December delivery vs January delivery: same invoice date",
+      "body": "You invoice two ordinary domestic B2B deliveries on 15 January 2027. For goods delivered on 18 December 2026, the general transition ended on 31 December. The 2027 turnover concession does not cover that December supply. Use a structured invoice. For goods delivered on 8 January 2027, check the turnover test below. Assume no exceptions or special EDI arrangements."
+    },
+    {
+      "id": "turnover",
+      "title": "2026 turnover: €800,000 vs €800,001",
+      "body": "For the January delivery, use the supplier’s [statutory total turnover](https://www.gesetze-im-internet.de/ustg_1980/__19.html), not the order value. At €800,000, a plain PDF is possible with the buyer’s consent through 31 December 2027. At €800,001, the supplier exceeds the limit by €1. Send a structured invoice even if the buyer would accept a PDF."
+    },
+    {
+      "id": "buyer",
+      "title": "Can the buyer still ask for a structured file?",
+      "body": "Yes. If the purchase order specifies XRechnung, check the agreed terms before sending a PDF. A tax concession does not override a contractual format requirement."
+    },
+    {
+      "id": "confirm",
+      "title": "What to confirm before you create the invoice",
+      "body": "Match the delivery date and buyer reference to the order. Check which format the buyer accepts. In the generator below, enter the transaction details to generate and download XRechnung or ZUGFeRD in your browser."
+    },
+    {
       "id": "handoff",
       "title": "Agree the handoff",
       "body": "Confirm the recipient’s format, routing details and delivery channel before you [create an e-invoice](/). Assign someone to capture recipient rejections and make sure corrections reach the same accounts-payable contact."
