@@ -23,6 +23,7 @@ binding = "CF_VERSION_METADATA"
 
 [vars]
 SHIPSITE_PROJECT_ID = "prj_2ff87fe8-688"
+WAFFO_STORE_ID = "STO_082uNn7DiOz73DEpIpP1tZ"
 NEXT_PUBLIC_SITE_URL = "https://prj-2ff87fe8-688-site-93b97223.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
@@ -46,6 +47,7 @@ binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
 SHIPSITE_PROJECT_ID = "prj_2ff87fe8-688"
+WAFFO_STORE_ID = "STO_082uNn7DiOz73DEpIpP1tZ"
 NEXT_PUBLIC_SITE_URL = "https://prj-2ff87fe8-688-site-93b97223.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
@@ -70,5 +72,6 @@ binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
 SHIPSITE_PROJECT_ID = "prj_2ff87fe8-688"
+WAFFO_STORE_ID = "STO_082uNn7DiOz73DEpIpP1tZ"
 NEXT_PUBLIC_SITE_URL = "https://einvoicecheck.com"
 SHIPSITE_ENVIRONMENT = "production"

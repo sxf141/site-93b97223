@@ -791,9 +791,9 @@
       "Map the visitor's form fields (seller, buyer, line items, payment) to EN 16931 BT fields and generate an XRechnung XML (UBL and CII) and a ZUGFeRD PDF/A-3 embedding it, in the browser, each file directly downloadable."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1142,13 +1142,6 @@
     }
   },
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-LMNY443CNW",
     "clarity": "zpw3c6l4r9",

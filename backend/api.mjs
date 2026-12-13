@@ -1,3 +1,4 @@
+import { billing } from "./payments.mjs";
 // The site's own API. worker.mjs routes every /api/* request here before the
 // static-asset fallback. JSON answers carry honest errors; a browser that
 // opens an account route (Accept text/html / navigate) is sent on its way,
@@ -507,6 +508,7 @@ export async function handleApiRequest(request, env, ctx) {
         return handleAuthMe(request, env);
       case route === "POST /api/auth/logout":
         return handleAuthLogout(request, env);
+      case route === "GET /api/pay/status": return json(billing(env).status);
       case route === "GET /api/pay/plan":
         return handlePayPlan(request, env);
       case route === "POST /api/pdf-import":
