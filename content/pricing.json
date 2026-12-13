@@ -94,8 +94,8 @@
       "answer": "Subscriptions renew on the billing cycle you select unless canceled. The yearly monthly equivalent is a comparison figure, not a monthly installment."
     },
     {
-      "question": "How do I get help canceling?",
-      "answer": "Use the [billing contact form](/contact/) if you need help stopping renewal. Include your purchase reference, not your card details."
+      "question": "How do I cancel my subscription?",
+      "answer": "On Pricing, select “Manage or cancel your plan” and sign in with the account you used to subscribe. Use the [billing contact form](/contact/) if you need help stopping renewal. Include your purchase reference, not your card details."
     },
     {
       "question": "How do I request a refund?",
@@ -148,10 +148,10 @@
           },
           {
             "@type": "Question",
-            "name": "How do I get help canceling?",
+            "name": "How do I cancel my subscription?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Use the [billing contact form](/contact/) if you need help stopping renewal. Include your purchase reference, not your card details."
+              "text": "On Pricing, select “Manage or cancel your plan” and sign in with the account you used to subscribe. Use the [billing contact form](/contact/) if you need help stopping renewal. Include your purchase reference, not your card details."
             }
           },
           {

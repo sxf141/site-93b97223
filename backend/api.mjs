@@ -515,7 +515,26 @@ export async function handleApiRequest(request, env, ctx) {
         return handlePdfImport(request, env);
       case route === "GET /api/pdf-import/usage":
         return handlePdfImportUsage(request, env);
-      case route === "GET /api/pay/checkout" || route === "GET /api/pay/portal" || route === "GET /api/pay/return":
+      case route === "GET /api/pay/portal": {
+        const session = await sessionFromRequest(env, request);
+        const headers = { "cache-control": "no-store", "referrer-policy": "no-referrer" };
+        if (!session?.sub || session.sub === "oauth_state") {
+          return new Response(null, { status: 302, headers: {
+            ...headers, location: "/api/auth/google/start?next=%2Fapi%2Fpay%2Fportal"
+          } });
+        }
+        try {
+          const { portalUrl } = await billing(env).client().auth.createCustomerPortalLink({
+            storeId: env.WAFFO_STORE_ID, buyerIdentity: session.sub
+          });
+          return new Response(null, { status: 302, headers: { ...headers, location: portalUrl } });
+        } catch {
+          return new Response('Billing is temporarily unavailable. <a href="/api/pay/portal">Try again</a> or <a href="/contact/">contact support</a> for help cancelling.', {
+            status: 503, headers: { ...headers, "content-type": "text/html; charset=utf-8" }
+          });
+        }
+      }
+      case route === "GET /api/pay/checkout" || route === "GET /api/pay/return":
         return paymentPausedAnswer(request);
       case route === "POST /api/pay/webhook":
         return await handlePayWebhook(request, env);
