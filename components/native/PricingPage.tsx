@@ -1,12 +1,30 @@
 import type {NativeRouteProps} from './registry';
 import {Frame} from './Frame';
-import {Section} from '../Layout';
+import {Section, Plans, PlanCard} from '../Layout';
 import {InvoiceEditor} from './InvoiceEditor';
 import {SectionBlock,FaqBlock,Rich} from '../site/PageBits';
+
 const tiers = ['regular','regular-year','batch','batch-year'];
-export default function PricingPage({content}:NativeRouteProps){return <Frame className="[&>:is(header,.section,#plans)_div:has(>p)]:max-w-lg"><header><h1>{content.h1}</h1><Rich text={content.heroText}/><p>Last updated: <time dateTime="2026-12-11" itemProp="dateModified">December 11, 2026</time></p></header>{content.sections.map(s=>s.id === "plans" && s.items ? <Section key={s.id} id={s.id} title={s.title}>
-  {s.body}
-  <p><a data-shipsite-billing-portal="true" href="/api/pay/portal">Manage or cancel your plan</a></p>
-  <dl>{s.items.map((item,index)=><div key={item.title}><dt><strong>{item.title}</strong></dt><dd><Rich text={item.body}/>
-    <a href={`/api/pay/checkout?plan=${tiers[index]}`} data-shipsite-checkout="true" data-product={tiers[index]}>{index===0?'Get Repeat — $4.50 first month, then $9/month':`Get ${item.title}`}</a></dd></div>)}</dl>
-</Section> : <SectionBlock key={s.id} s={s}/>)}<InvoiceEditor/><FaqBlock faq={content.faq}/></Frame>}
+const prices = ['$4.50', '$7.50', '$15', '$12.50'];
+const features = [
+  ['1 invoice per run', '50 customer profiles', '100 saved items', '10 saved templates'],
+  ['25 invoices per run', '200 customer profiles', '500 saved items', '30 saved templates'],
+];
+
+export default function PricingPage({content}:NativeRouteProps){
+  return <Frame>
+    <header><h1>{content.h1}</h1><Rich text={content.heroText}/><p>Last updated: <time dateTime="2026-12-11" itemProp="dateModified">December 11, 2026</time></p></header>
+    {content.sections.map(s=>s.id === 'plans' && s.items ? <Section key={s.id} id={s.id} title={s.title}>
+      {s.body}
+      <Plans periods={{month:'Monthly',year:'Yearly'}}>
+        <PlanCard name="Free" price="$0" features={['1 invoice per run', 'No saved details']} action={<a href="/">Use the free generator</a>}/>
+        {s.items.map((item,index)=> <PlanCard key={item.title} name={item.title} price={prices[index]}
+          period={index===0?'first month':'/mo'} billing={index%2?'year':'month'} featured={index<2}
+          terms={item.body} features={features[Math.floor(index/2)]}
+          action={<a href={`/api/pay/checkout?plan=${tiers[index]}`} data-shipsite-checkout="true" data-product={tiers[index]}>{index===0?'Get Repeat — $4.50 first month, then $9/month':`Get ${item.title}`}</a>}/>)}
+      </Plans>
+      <p><a data-shipsite-billing-portal="true" href="/api/pay/portal">Manage or cancel your plan</a></p>
+    </Section> : <SectionBlock key={s.id} s={s}/>)}
+    <FaqBlock faq={content.faq}/><InvoiceEditor/>
+  </Frame>;
+}

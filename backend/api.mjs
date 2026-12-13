@@ -1,4 +1,4 @@
-import { billing } from "./payments.mjs";
+import { billing, checkoutOptions, subscription } from "./payments.mjs";
 // The site's own API. worker.mjs routes every /api/* request here before the
 // static-asset fallback. JSON answers carry honest errors; a browser that
 // opens an account route (Accept text/html / navigate) is sent on its way,
@@ -420,13 +420,29 @@ async function handlePdfImportUsage(request, env) {
   return json({ tier: "free", used, limit: PLAN_LIMITS.free.pdf_imports.per_month });
 }
 
-// --- payments (sales paused: no checkout, no portal) ----------------------
+// --- payments -------------------------------------------------------------
+function paymentRedirect(location) {
+  return new Response(null, { status: 302, headers: { location, 'cache-control': 'no-store' } });
+}
 
-function paymentPausedAnswer(request) {
-  if (isBrowser(request)) {
-    return new Response(null, { status: 302, headers: { location: "/pricing/", "cache-control": "no-store" } });
+async function handleCheckout(request, env) {
+  const url = new URL(request.url);
+  const tier = url.searchParams.get('plan');
+  const payment = billing(env);
+  if (!Object.hasOwn(payment.products, tier)) return json({error:'unknown_plan'}, 400);
+  const session = await sessionFromRequest(env, request);
+  if (!session) {
+    const next = '/api/pay/checkout?plan=' + tier;
+    return paymentRedirect('/api/auth/google/start?next=' + encodeURIComponent(next));
   }
-  return json({ error: "payment_not_configured", detail: "Der Verkauf ist derzeit pausiert." }, 503);
+  try {
+    const previous = await subscription(env, session.sub);
+    const options = checkoutOptions(env, session, tier, previous, url.origin);
+    const {checkoutUrl} = await payment.client().checkout.authenticated.create(options);
+    return paymentRedirect(checkoutUrl);
+  } catch {
+    return json({error:'checkout_unavailable'}, 502);
+  }
 }
 
 // Waffo public verification keys and signing format: @waffo/pancake-ts, src/webhooks.ts.
@@ -534,8 +550,8 @@ export async function handleApiRequest(request, env, ctx) {
           });
         }
       }
-      case route === "GET /api/pay/checkout" || route === "GET /api/pay/return":
-        return paymentPausedAnswer(request);
+      case route === "GET /api/pay/checkout": return handleCheckout(request, env);
+      case route === "GET /api/pay/return": return paymentRedirect("/pricing/");
       case route === "POST /api/pay/webhook":
         return await handlePayWebhook(request, env);
       default:
