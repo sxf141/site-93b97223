@@ -8,12 +8,12 @@
     {
       "id": "contact",
       "title": "Legal correspondence",
-      "body": "Use the [contact form](/contact/) to send a notice. Identify the page or service concerned and give a reply address."
+      "body": "Use the [contact form](/contact/) to send a notice about the [operator’s contact information](https://www.gesetze-im-internet.de/ddg/__5.html) or another issue. Identify the page or service concerned and give a reply address."
     },
     {
       "id": "independence",
       "title": "Independent service",
-      "body": "The site is not a government portal and is not affiliated with the providers named in its comparisons."
+      "body": "The site is not a [government portal](https://www.e-rechnung-bund.de/) and is not affiliated with the providers named in its comparisons ([RechneX](https://rechnex.de/preise), for example)."
     }
   ]
 }

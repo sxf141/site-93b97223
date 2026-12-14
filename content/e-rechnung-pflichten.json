@@ -31,7 +31,7 @@
         },
         {
           "title": "Supplies in 2027",
-          "body": "The option continues through 2027 for issuers with preceding-year turnover of no more than €800,000. A separate transition applies to qualifying electronic data interchange. Check the statutory conditions if you rely on that route."
+          "body": "Issuers whose preceding-year turnover was no more than €800,000 may send a plain PDF with the buyer’s consent through 31 December 2027. A separate transition applies to qualifying electronic data interchange. Check the statutory conditions if you rely on that route."
         },
         {
           "title": "Supplies from 2028",
@@ -52,7 +52,7 @@
     {
       "id": "turnover",
       "title": "2026 turnover: €800,000 vs €800,001",
-      "body": "For the January delivery, use the supplier’s [statutory total turnover](https://www.gesetze-im-internet.de/ustg_1980/__19.html), not the order value. At €800,000, a plain PDF is possible with the buyer’s consent through 31 December 2027. At €800,001, the supplier exceeds the limit by €1. Send a structured invoice even if the buyer would accept a PDF."
+      "body": "For the January delivery, use the supplier’s [statutory total turnover](https://www.gesetze-im-internet.de/ustg_1980/__19.html), not the order value. At the limit, the supplier still qualifies. Just €1 more puts the supplier over the limit. Send a structured invoice even if the buyer would accept a PDF."
     },
     {
       "id": "buyer",
