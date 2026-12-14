@@ -50,6 +50,31 @@
       ]
     },
     {
+      "id": "delivery-status",
+      "title": "Prüfung bestanden, aber die Rechnung ist beim Käufer nicht angekommen – was tun?",
+      "body": "Ein fehlerfreier Prüfbericht bestätigt weder den Versand noch den Eingang beim Käufer. Steckt die Rechnung etwa mit dem Hinweis „Nächster automatischer Versandversuch um 14:30 Uhr“ im Postausgang fest, prüfen Sie nach 14:30 Uhr den Status, statt die Rechnung doppelt zu senden.",
+      "items": [
+        {
+          "title": "Noch nicht versendet",
+          "body": "Suchen Sie die Rechnung in der Warteschlange. Prüfen Sie im Versandprotokoll, warum der letzte Versuch gescheitert ist und ob ein weiterer ansteht."
+        },
+        {
+          "title": "Versendet, aber kein Eingang bestätigt",
+          "body": "Vergleichen Sie die Zieladresse oder Empfänger-ID mit den Angaben des Käufers. Fragen Sie bei seiner Buchhaltung unter Angabe der Rechnungsnummer und der Versandzeit nach, ob die Datei eingegangen ist."
+        },
+        {
+          "title": "Ausdrücklich abgelehnt",
+          "body": "Lesen Sie den Ablehnungsgrund. Verlangt der Käufer einen anderen Versandweg oder beanstandet er ein Rechnungsfeld? Gleichen Sie das genannte Feld mit der Bestellung ab."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Nur bei einem bestätigten Fehler im Rechnungsfeld",
+          "body": "Korrigieren Sie die Daten im [Rechnungsgenerator auf der Startseite](/). Erstellen Sie die XRechnung oder ZUGFeRD-Rechnung neu und laden Sie sie herunter. Prüfen Sie die neue Datei vor dem Versand erneut mit einem unabhängigen Prüfprogramm."
+        }
+      ]
+    },
+    {
       "id": "next",
       "title": "Regenerate after a correction",
       "body": "If your starting point is a plain PDF, follow the [PDF re-entry guide](/e-rechnung-aus-pdf/) before another check."
