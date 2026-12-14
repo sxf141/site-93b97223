@@ -55,6 +55,14 @@ export function formatPrice(amount: number, currency: string, language: string):
 
 export const chromeWords = { brand: 'E Rechnung Erstellen', skip:'Skip to content', menu:'Menu' };
 export const invoiceWords = {
+  reuse: {
+    select: 'Reuse customer and item details next time',
+    title: 'What you could reuse with Repeat',
+    fields: ['Example customer: Atelier West, Marktstraße 4, 50667 Köln', 'Example item: Design consultation, €100 per hour'],
+    button: 'Get Repeat — $4.50 first month, then $9/month',
+    terms: 'First-month discount for new customers only.',
+    free: 'You can still enter details manually and download individual invoices for free.',
+  },
  editor:'Invoice editor', steps:['Seller details','Buyer details','Charges','Payment'],
  fields:{seller:'Legal name',street:'Street address',postcode:'Postal code',city:'City',buyer:'Buyer name',buyerStreet:'Street address',buyerPostcode:'Postal code',buyerCity:'City',reference:'Buyer reference (optional)',number:'Invoice number',date:'Invoice date',description:'Description',quantity:'Quantity',price:'Unit price (€)',vat:'VAT rate (%)',payment:'Payment terms (optional)'},
  wait:['Add seller details to continue','Add buyer details to continue','Add charges to continue','Add invoice details to continue'], next:['Continue to buyer details','Continue to charges','Continue to payment','Review invoice'],example:'Load example',files:'Invoice files',net:'Net',tax:'VAT',total:'Amount payable',downloads:['Download XRechnung UBL','Download XRechnung CII','Download ZUGFeRD PDF/A-3'],return:'Create an e-invoice'
