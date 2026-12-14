@@ -7,9 +7,9 @@ import {SectionBlock,FaqBlock,Rich} from '../site/PageBits';
 const tiers = ['regular','regular-year','batch','batch-year'];
 const prices = ['$4.50', '$7.50', '$15', '$12.50'];
 const features = [
-  ['1 invoice per run', '50 customer profiles', '100 saved items', '10 saved templates'],
-  ['25 invoices per run', '200 customer profiles', '500 saved items', '30 saved templates'],
-];
+  ['Bill regular customers without retyping their details.', '1 invoice per run', '50 customer profiles', '100 saved items', '10 saved templates'],
+  ['Prepare several invoices at once instead of one by one.', '25 invoices per run', '200 customer profiles', '500 saved items', '30 saved templates'],
+].map(([benefit, ...limits]) => [<strong key="benefit">{benefit}</strong>, ...limits.map(limit => <small key={limit}>{limit}</small>)]);
 
 export default function PricingPage({content}:NativeRouteProps){
   return <Frame>
