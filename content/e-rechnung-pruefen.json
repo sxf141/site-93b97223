@@ -22,7 +22,7 @@
         },
         {
           "title": "Customer routing",
-          "body": "Match the buyer reference to the value supplied by the recipient. If that value is a Leitweg-ID, copy it exactly, including separators, rather than substituting a company registration number."
+          "body": "Match the [buyer reference](https://docs.peppol.eu/poacc/billing/3.0/syntax/ubl-invoice/cbc-BuyerReference/) to the value supplied by the recipient. If that value is a Leitweg-ID, copy it exactly, including separators, rather than substituting a company registration number."
         },
         {
           "title": "Line and tax totals",
@@ -41,7 +41,7 @@
         },
         {
           "title": "Locate the failed rule",
-          "body": "In the validation report, note the rule identifier and the referenced field or line. EN 16931 rules concern structured invoice data; a valid file can still name the wrong buyer or contain an incorrect agreed price."
+          "body": "In the validation report, note the rule identifier and the referenced field or line. [EN 16931 rules](https://github.com/ConnectingEurope/eInvoicing-EN16931) concern structured invoice data; a valid file can still name the wrong buyer or contain an incorrect agreed price."
         },
         {
           "title": "Fix the source and rerun",
