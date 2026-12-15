@@ -22,7 +22,7 @@ const features = [
 
 export default function PricingPage({content}:NativeRouteProps){
   return <Frame>
-    <header><h1>{content.h1}</h1><Rich text={content.heroText}/><p>Last updated: <time dateTime="2026-12-11" itemProp="dateModified">December 11, 2026</time></p></header>
+    <header><h1 className="text-display">{content.h1}</h1><Rich text={content.heroText}/><p>Last updated: <time dateTime="2026-12-11" itemProp="dateModified">December 11, 2026</time></p></header>
     {content.sections.map(s=>s.id === 'plans' && s.items ? <Section key={s.id} id={s.id} title={s.title}>
       {s.body}
       <Plans periods={{month:'Monthly',year:'Yearly'}}>
