@@ -60,7 +60,7 @@ export function SectionBlock({ s, media, disclosure = false }: { s: PageSection;
       {s.table && <TableBlock table={s.table} />}
   </>;
   return disclosure ? (
-    <details className="faq-item ss-full" id={s.id}><summary className="faq-q">{s.title}</summary>{body}</details>
+    <div className="faq-list"><details className="ss-faq-item" id={s.id}><summary>{s.title}</summary><div className="ss-faq-answer">{body}</div></details></div>
   ) : (
     <section className="section" id={s.id || undefined}><div className="section-head"><h2>{s.title}</h2></div>{body}</section>
   );
@@ -145,11 +145,11 @@ export function FaqBlock({ faq, label }: { faq?: FaqEntry[]; label?: string }) {
           <h2>{label}</h2>
         </div>
       )}
-      <div className="faq-list">
+      <div className="ss-faq">
         {faq.map((f) => (
-          <details className="faq-item" key={f.question}>
-            <summary className="faq-q">{f.question}</summary>
-            <div className="faq-a">
+          <details className="ss-faq-item" key={f.question}>
+            <summary>{f.question}</summary>
+            <div className="ss-faq-answer">
               <Rich text={f.answer} />
             </div>
           </details>
