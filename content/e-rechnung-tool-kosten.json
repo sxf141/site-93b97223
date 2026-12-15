@@ -84,8 +84,22 @@
     },
     {
       "id": "test",
-      "title": "Test before subscribing",
-      "body": "[Create an e-invoice](/) from an ordinary order and test it against your recipient’s requirements. Ask for the required format, reference and delivery channel before judging whether the download fits your process."
+      "title": "Welcher Weg macht weniger Arbeit? Korrekturen zählen mit",
+      "body": "Wenn Sie die Kosten für ein E-Rechnungs-Tool vergleichen, rechnen Sie auch Ihre Arbeitszeit ein. Eine PDF-Konvertierung spart Tipparbeit, solange Sie nur wenig nachbessern müssen. Messen Sie bei beiden Wegen die Zeit bis zur geprüften Datei und notieren Sie die Minuten für Korrekturen separat.",
+      "steps": [
+        {
+          "title": "Dieselbe zweiseitige Rechnung auf beiden Wegen testen",
+          "body": "Klären Sie vorab mit dem Empfänger, welches Format, welche Referenz und welchen Übermittlungsweg er verlangt. Wählen Sie eine typische Rechnung, deren Positionen sich über zwei Seiten erstrecken.\n\nLassen Sie die PDF von einem Konvertierungsdienst umwandeln. Erfassen Sie anschließend dieselbe Rechnung von Hand in einem dafür geeigneten Formular. Nutzen Sie dafür das Original, damit Sie keine Erkennungsfehler aus der Konvertierung übernehmen."
+        },
+        {
+          "title": "Seitenumbruch, Positionen und Summen prüfen",
+          "body": "Vergleichen Sie die letzte Position auf Seite eins und die erste auf Seite zwei mit beiden Ergebnissen. Überlappt die Kopfzeile auf Seite zwei die erste Rechnungszeile? Dann kann diese Position nach der Konvertierung fehlen oder mit der vorherigen verschmolzen sein.\n\nZählen Sie die Positionen und gleichen Sie je Zeile Menge, Einzelpreis und Steuersatz ab. Vergleichen Sie danach Nettosumme, Steuerbetrag und Bruttosumme mit dem Original. Prüfen Sie nach jeder Korrektur auch die neu erzeugte Datei."
+        },
+        {
+          "title": "Wann lohnt es sich, die Rechnung neu zu erfassen?",
+          "body": "Fehlen mehrere Zeilen oder müssen Sie Beträge wiederholt neu zuordnen, kann die manuelle Eingabe schneller sein. Stimmen dagegen alle Positionen und fehlt nur die Referenz, genügt oft eine einzelne Korrektur.\n\nDer Generator auf der Startseite wandelt keine PDF um. Für Rechnungen mit einer Position können Sie [die Originalposition im Browser eingeben](/), die E-Rechnung im geforderten Format erzeugen und herunterladen."
+        }
+      ]
     }
   ],
   "faq": [
