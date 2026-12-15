@@ -5,7 +5,7 @@ import { Frame } from "./Frame";
 const media: Record<string,string> = {tool:"/images/home-how-paperwork.png", example:"/images/home-desk-invoice.png", verification:"/images/home-form-handwriting.png", scope:"/images/home-limitations-archive.png"};
 export default function HomePage({content}: NativeRouteProps){
 
-return <Frame><header><h1>{content.h1}</h1></header>
+return <Frame><header><h1 className="text-display">{content.h1}</h1></header>
 <InvoiceEditor/><div> 
 <div className="prose"><Rich text={content.heroText}/></div>
 {content.sections.map(s => s.id === 'buyer-format-decision' && s.body ? (
