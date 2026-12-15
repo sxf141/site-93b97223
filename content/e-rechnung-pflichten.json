@@ -61,13 +61,49 @@
     },
     {
       "id": "confirm",
-      "title": "What to confirm before you create the invoice",
-      "body": "Match the delivery date and buyer reference to the order. Check which format the buyer accepts. In the generator below, enter the transaction details to generate and download XRechnung or ZUGFeRD in your browser."
+      "title": "Was tun, wenn der Käufer keine Lieferantennummer angegeben hat?",
+      "body": "Fehlt die Lieferantennummer, müssen Sie deshalb keine Leitweg-ID beantragen. Auch wenn eine E-Rechnung Pflicht ist, kommt es für die Zuordnung der Rechnung darauf an, welche Referenz der Käufer vorgibt.",
+      "table": {
+        "columns": [
+          "Angabe",
+          "Quelle und Zweck"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Lieferantennummer",
+              "Der Käufer vergibt sie und führt Sie unter dieser Nummer als Lieferanten."
+            ]
+          },
+          {
+            "cells": [
+              "Käuferreferenz (BT-10)",
+              "Der Käufer nennt z. B. das Kürzel des Teams, das die Rechnung prüft."
+            ]
+          },
+          {
+            "cells": [
+              "Leitweg-ID",
+              "Die Behörde teilt sie Ihnen mit. In BT-10 weist die ID der Rechnung den Weg zur richtigen Stelle."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-order",
+      "title": "Auftrag eines Unternehmens ohne Lieferantennummer",
+      "body": "Vergleichen Sie das Lieferdatum und die Angaben zum Rechnungsempfang mit der Bestellung. Hat der Käufer keine Lieferantennummer vergeben, erfinden Sie keine. Fragen Sie die Buchhaltung, welches Format sie erwartet und welche Käuferreferenz Sie eintragen sollen. Bei einer XRechnung ist BT-10 ein Pflichtfeld."
+    },
+    {
+      "id": "public-order",
+      "title": "Auftrag einer öffentlichen Stelle",
+      "body": "Prüfen Sie in den Versandhinweisen des Auftraggebers, ob er eine Leitweg-ID verlangt. Übernehmen Sie die angegebene ID einschließlich aller Bindestriche in BT-10. Prüfen Sie auch, über welches Portal oder an welche Adresse Sie die Datei senden sollen. Die Leitweg-ID ersetzt diese Versandangabe nicht."
     },
     {
       "id": "handoff",
-      "title": "Agree the handoff",
-      "body": "Confirm the recipient’s format, routing details and delivery channel before you [create an e-invoice](/). Assign someone to capture recipient rejections and make sure corrections reach the same accounts-payable contact."
+      "title": "So fragen Sie fehlende Angaben an",
+      "body": "„Können Sie uns bitte die Käuferreferenz (ggf. Leitweg-ID), eine eventuell vergebene Lieferantennummer sowie das gewünschte Rechnungsformat und den Versandweg nennen?“\n\nLegen Sie intern fest, wer bei einer Ablehnung die Rückmeldung erfasst und die korrigierte Rechnung an dieselbe Ansprechperson in der Buchhaltung schickt.\n\n[Im Rechnungsgenerator die Käuferdaten eintragen](/): Füllen Sie zuerst „Seller details“ aus. Geben Sie unter „Buyer details“ die bestätigte Referenz oder Leitweg-ID in „Buyer reference (optional)“ ein. Ergänzen Sie die Rechnungspositionen und Zahlungsangaben. Anschließend können Sie die Rechnung als XRechnung oder ZUGFeRD erstellen und herunterladen."
     }
   ],
   "faq": [
