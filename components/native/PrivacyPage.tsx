@@ -3,7 +3,7 @@ import { SectionBlock, FaqBlock, Rich } from "../site/PageBits";
 import { Frame } from "./Frame";
 export default function PrivacyPage({content}: NativeRouteProps){
 
-return <Frame><article className="reading-col ss-container"><header><h1>{content.h1}</h1><Rich text={content.heroText}/></header>
+return <Frame><article className="reading-col ss-container"><div className="ss-container"><div className="ss-container"><header><h1>{content.h1}</h1><Rich text={content.heroText}/></header>
 {content.sections.map(s=>{
   const parts = s.id === 'data-categories' && s.body?.match(/^(.+?data:) (.+?\)\.) (.+)$/);
   if (!parts) return <SectionBlock key={s.id} s={s}/>;
@@ -17,4 +17,4 @@ return <Frame><article className="reading-col ss-container"><header><h1>{content
     </tbody></table></div><p>{parts[3]}</p>
   </section>;
 })}
-<FaqBlock faq={content.faq}/></article></Frame>;}
+<FaqBlock faq={content.faq}/></div></div></article></Frame>;}
