@@ -6,7 +6,7 @@ export default function ERechnungPruefenPage({content}: NativeRouteProps){
 return <Frame><article><header><h1>{content.h1}</h1><Rich text={content.heroText}/>
 <p>Last updated: <time dateTime="2026-12-11" itemProp="dateModified">December 11, 2026</time></p></header>
 {content.sections.map(s => s.id === "delivery-status" ? (
-  <section key={s.id} id={s.id} className="section" lang="de">
+  <section key={s.id} id={s.id} className="section" lang="en">
     <div className="section-head"><h2>{s.title}</h2></div>
     <Rich text={s.body} className="prose" />
     <div className="cards-grid">

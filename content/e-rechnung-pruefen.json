@@ -51,26 +51,26 @@
     },
     {
       "id": "delivery-status",
-      "title": "Prüfung bestanden, aber die Rechnung ist beim Käufer nicht angekommen – was tun?",
-      "body": "Ein fehlerfreier Prüfbericht bestätigt weder den Versand noch den Eingang beim Käufer. Steckt die Rechnung etwa mit dem Hinweis „Nächster automatischer Versandversuch um 14:30 Uhr“ im Postausgang fest, prüfen Sie nach 14:30 Uhr den Status, statt die Rechnung doppelt zu senden.",
+      "title": "Validation passed, but the buyer hasn’t received the invoice",
+      "body": "Passing technical validation doesn’t mean the invoice was sent or that the buyer received it. If your outbox says “Next automatic send attempt at 14:30”, check the status after 14:30 instead of sending a second copy.",
       "items": [
         {
-          "title": "Noch nicht versendet",
-          "body": "Suchen Sie die Rechnung in der Warteschlange. Prüfen Sie im Versandprotokoll, warum der letzte Versuch gescheitert ist und ob ein weiterer ansteht."
+          "title": "Still in the outbox",
+          "body": "Find the invoice in the queue. Check the log to see why the last attempt failed and whether another is scheduled."
         },
         {
-          "title": "Versendet, aber kein Eingang bestätigt",
-          "body": "Vergleichen Sie die Zieladresse oder Empfänger-ID mit den Angaben des Käufers. Fragen Sie bei seiner Buchhaltung unter Angabe der Rechnungsnummer und der Versandzeit nach, ob die Datei eingegangen ist."
+          "title": "Sent, but receipt is unconfirmed",
+          "body": "Check the destination address or recipient ID against the details the buyer provided. Give their accounts payable team the invoice number and the time you sent it, and ask whether they received the file."
         },
         {
-          "title": "Ausdrücklich abgelehnt",
-          "body": "Lesen Sie den Ablehnungsgrund. Verlangt der Käufer einen anderen Versandweg oder beanstandet er ein Rechnungsfeld? Gleichen Sie das genannte Feld mit der Bestellung ab."
+          "title": "Rejected by the recipient",
+          "body": "Read the rejection message. Does the buyer require a different delivery method, or did they flag an invoice field? Compare any flagged field with the order."
         }
       ],
       "steps": [
         {
-          "title": "Nur bei einem bestätigten Fehler im Rechnungsfeld",
-          "body": "Korrigieren Sie die Daten im [Rechnungsgenerator auf der Startseite](/). Erstellen Sie die XRechnung oder ZUGFeRD-Rechnung neu und laden Sie sie herunter. Prüfen Sie die neue Datei vor dem Versand erneut mit einem unabhängigen Prüfprogramm."
+          "title": "When to correct and regenerate the invoice",
+          "body": "Regenerate the invoice only if you’ve confirmed an error in the original invoice data. Enter the corrected details in the [invoice generator](/). Download the new XRechnung or ZUGFeRD file and check it with an independent validator before sending it."
         }
       ]
     },
