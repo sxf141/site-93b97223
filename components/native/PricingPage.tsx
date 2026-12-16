@@ -25,8 +25,8 @@ export default function PricingPage({content}:NativeRouteProps){
     <header><h1 className="text-display">{content.h1}</h1><Rich text={content.heroText}/><p>Last updated: <time dateTime="2026-12-11" itemProp="dateModified">December 11, 2026</time></p></header>
     {content.sections.map(s=>s.id === 'plans' && s.items ? <Section key={s.id} id={s.id} title={s.title}>
       {s.body}
+      <PlanCard name="Free" price="$0" features={['1 invoice per run', 'No saved details']} action={<a href="/">Use the free generator</a>}/>
       <Plans periods={{month:'Monthly',year:'Yearly'}}>
-        <PlanCard name="Free" price="$0" features={['1 invoice per run', 'No saved details']} action={<a href="/">Use the free generator</a>}/>
         {s.items.map((item,index)=> <PlanCard key={item.title} name={item.title} price={<VisiblePrice marks={pricingMarks(tiers[index])} price={prices[index]}/>}
           period={index===0?'first month':'/mo'} billing={index%2?'year':'month'} featured={index<2}
           terms={item.body} features={features[Math.floor(index/2)]}
