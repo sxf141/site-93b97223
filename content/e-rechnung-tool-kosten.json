@@ -84,20 +84,20 @@
     },
     {
       "id": "test",
-      "title": "Welcher Weg macht weniger Arbeit? Korrekturen zählen mit",
-      "body": "Wenn Sie die Kosten für ein E-Rechnungs-Tool vergleichen, rechnen Sie auch Ihre Arbeitszeit ein. Eine PDF-Konvertierung spart Tipparbeit, solange Sie nur wenig nachbessern müssen. Messen Sie bei beiden Wegen die Zeit bis zur geprüften Datei und notieren Sie die Minuten für Korrekturen separat.",
+      "title": "Which takes less work once you include corrections?",
+      "body": "Include your time when comparing the cost of e-invoicing tools. Converting a PDF saves typing, but fixing errors can eat up those savings. Time each method from the start until you’ve checked the final file. Record the minutes spent on corrections separately.",
       "steps": [
         {
-          "title": "Dieselbe zweiseitige Rechnung auf beiden Wegen testen",
-          "body": "Klären Sie vorab mit dem Empfänger, welches Format, welche Referenz und welchen Übermittlungsweg er verlangt. Wählen Sie eine typische Rechnung, deren Positionen sich über zwei Seiten erstrecken.\n\nLassen Sie die PDF von einem Konvertierungsdienst umwandeln. Erfassen Sie anschließend dieselbe Rechnung von Hand in einem dafür geeigneten Formular. Nutzen Sie dafür das Original, damit Sie keine Erkennungsfehler aus der Konvertierung übernehmen."
+          "title": "Try both methods on the same two-page invoice",
+          "body": "First, ask the recipient which format, reference and delivery method they require. Choose a typical invoice with line items that span two pages.\n\nConvert the PDF using a conversion service. Then enter the same invoice by hand in a form that supports all its lines. Work from the original PDF so you don’t copy any conversion errors."
         },
         {
-          "title": "Seitenumbruch, Positionen und Summen prüfen",
-          "body": "Vergleichen Sie die letzte Position auf Seite eins und die erste auf Seite zwei mit beiden Ergebnissen. Überlappt die Kopfzeile auf Seite zwei die erste Rechnungszeile? Dann kann diese Position nach der Konvertierung fehlen oder mit der vorherigen verschmolzen sein.\n\nZählen Sie die Positionen und gleichen Sie je Zeile Menge, Einzelpreis und Steuersatz ab. Vergleichen Sie danach Nettosumme, Steuerbetrag und Bruttosumme mit dem Original. Prüfen Sie nach jeder Korrektur auch die neu erzeugte Datei."
+          "title": "Check line items across the page break and reconcile totals",
+          "body": "Check the last item on page one and the first on page two against both results. Does the header on page two overlap the first line item? The converter may have skipped that item or merged it with the previous one.\n\nCount the items and check the quantity, unit price and tax rate on each line. Then compare the net total, tax amount and gross total with the original. After each correction, generate a new file and check it again."
         },
         {
-          "title": "Wann lohnt es sich, die Rechnung neu zu erfassen?",
-          "body": "Fehlen mehrere Zeilen oder müssen Sie Beträge wiederholt neu zuordnen, kann die manuelle Eingabe schneller sein. Stimmen dagegen alle Positionen und fehlt nur die Referenz, genügt oft eine einzelne Korrektur.\n\nDer Generator auf der Startseite wandelt keine PDF um. Für Rechnungen mit einer Position können Sie [die Originalposition im Browser eingeben](/), die E-Rechnung im geforderten Format erzeugen und herunterladen."
+          "title": "When does manual entry make sense?",
+          "body": "If several lines are missing or you keep having to match amounts to the right items, entering the invoice by hand may be faster. If every item is correct and only the reference is missing, one correction may be enough.\n\nThe homepage generator doesn’t convert PDFs. For a single-line invoice, [enter the line item by hand on the homepage](/), then generate and download the e-invoice in the required format."
         }
       ]
     }
