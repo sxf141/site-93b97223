@@ -15,7 +15,7 @@ export function Rich({ text, className }: { text?: string; className?: string })
   if (!text) return null;
   const paras = text.split(/\n\n+/).filter(Boolean);
   return (
-    <div className={className}>
+    <div className={paras.length > 1 ? [className, "ss-stack"].filter(Boolean).join(" ") : className}>
       {paras.map((p, i) => (
         <p key={i}>{inlineCopy(p, `p${i}`)}</p>
       ))}
