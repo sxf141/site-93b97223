@@ -69,8 +69,8 @@
       "body": "Compare [Repeat and Batch plans](/pricing/) if your bottleneck is rebuilding the same customer and product details or preparing several invoices in one run. Count that work separately from the cost of digitising old files.",
       "steps": [
         {
-          "title": "Time a real draft",
-          "body": "Use a typical invoice with a few recurring items and one unusual charge. Time the whole job, including the time spent looking up customer data and checking the download, not just typing the lines."
+          "title": "Time a second invoice for the same buyer",
+          "body": "[Draft an invoice](/) from a repeat order. Compare typing from scratch with reusing customer details. Stop each timer only after checking the downloaded file against the new order. If the buyer specifies FIN-42 as the buyer reference (BT-10), check that last month’s FIN-41 hasn’t carried over. If a correction takes two of the three minutes you saved, count just one minute per invoice."
         },
         {
           "title": "Check which limit matters",
