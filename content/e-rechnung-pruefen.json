@@ -86,8 +86,18 @@
     },
     {
       "id": "buyer-reference-check",
-      "title": "Check the buyer reference (BT-10) against the order",
-      "body": "If a company’s order names “AP-West” as its buyer reference, compare BT-10 with that exact value. If only a purchase order number appears, ask the buyer’s accounts payable contact which reference belongs in BT-10. For a public recipient requiring a Leitweg-ID, use the routing ID supplied by that recipient, including its separators."
+      "title": "No supplier number? Don’t reuse the buyer reference",
+      "body": "If your software won’t export without a Lieferantennummer (supplier number), check the export settings first. A required field in your software doesn’t prove the buyer requires it. Leave the seller identifier (BT-29) out only if both the invoice profile and the buyer’s instructions allow it. If export still fails, ask your software provider how to omit the field."
+    },
+    {
+      "id": "order-identifiers",
+      "title": "One order, two different identifiers",
+      "body": "Order PO-4821 lists “AP-West” as the buyer reference (BT-10) and “S-731” as your Lieferantennummer. The buyer uses AP-West to route the invoice to the right team and S-731 to find your supplier record. If the buyer asks for the supplier number in BT-29, enter S-731 there. Keep AP-West in BT-10."
+    },
+    {
+      "id": "ask-the-buyer",
+      "title": "When to ask the buyer instead of changing the invoice",
+      "body": "If the order leaves the supplier number blank or the rejection notice conflicts with the order, ask accounts payable: “Do you require a supplier number in BT-29 for PO-4821? If so, which number have you assigned us?” Don’t change the invoice while you wait. Once you’ve confirmed a correction such as a mistyped buyer reference, [enter the corrected details in the invoice generator](/#invoice-editor) to generate and download a fresh file in your browser for a pre-invoice check. If you need to supply BT-29, use invoicing software that supports that field."
     },
     {
       "id": "recheck-and-save",
