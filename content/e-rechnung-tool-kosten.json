@@ -69,8 +69,16 @@
       "body": "Compare [Repeat and Batch plans](/pricing/) if your bottleneck is rebuilding the same customer and product details or preparing several invoices in one run. Count that work separately from the cost of digitising old files.",
       "steps": [
         {
-          "title": "Time a second invoice for the same buyer",
-          "body": "[Draft an invoice](/) from a repeat order. Compare typing from scratch with reusing customer details. Stop each timer only after checking the downloaded file against the new order. If the buyer specifies FIN-42 as the buyer reference (BT-10), check that last month’s FIN-41 hasn’t carried over. If a correction takes two of the three minutes you saved, count just one minute per invoice."
+          "title": "What will you have to enter again?",
+          "body": "Suppose Linden Studio bills Hafen Books twice. Both businesses keep the same name and address. That’s eight fields you could reuse: name, street, postcode and city for each business."
+        },
+        {
+          "title": "Try a second order from the same buyer",
+          "body": "Order FIN-41: two hours of proofreading on 3 March, invoice LS-101. Order FIN-42: five hours of proofreading on 17 March, invoice LS-102. Use the same hourly rate for both.\n\nOpen the [homepage invoice generator](/) for each order. Enter the seller, buyer and transaction details, then generate and download each invoice. Time the second order from first entry through review of the download. Compare starting from scratch with reusing details."
+        },
+        {
+          "title": "Count retyped fields and corrections separately",
+          "body": "On the second order, count only unchanged fields you typed again. If you retyped just the buyer’s name and address, that’s four. The new reference, hours, invoice number and date are new work. Fixing a stale FIN-41 is one correction. If corrections take two of the three minutes you saved, you save one minute per invoice."
         },
         {
           "title": "Check which limit matters",
@@ -92,8 +100,8 @@
           "body": "First, ask the recipient which format, reference and delivery method they require. Choose a typical invoice with line items that span two pages.\n\nConvert the PDF using a conversion service. Then enter the same invoice by hand in a form that supports all its lines. Work from the original PDF so you don’t copy any conversion errors."
         },
         {
-          "title": "Check line items across the page break and reconcile totals",
-          "body": "Check the last item on page one and the first on page two against both results. Does the header on page two overlap the first line item? The converter may have skipped that item or merged it with the previous one.\n\nCount the items and check the quantity, unit price and tax rate on each line. Then compare the net total, tax amount and gross total with the original. After each correction, generate a new file and check it again."
+          "title": "Include the time spent fixing the page break",
+          "body": "If the converter merges the last item on page one with the first on page two, keep the timer running while you separate them and download the corrected file. Include that time in the conversion total."
         },
         {
           "title": "When does manual entry make sense?",
