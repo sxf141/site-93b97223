@@ -2,7 +2,7 @@
   "title": "E-Rechnung prüfen: File checks | E Rechnung Erstellen",
   "description": "E-Rechnung prüfen: review the downloaded file, read a technical report and decide what to fix before sending.",
   "h1": "Check an E-Invoice (E-Rechnung prüfen)",
-  "heroText": "For an ‘E-Rechnung prüfen’ check before sending, review the file against your order and then run a separate technical check. E Rechnung Erstellen generates downloads; it does not accept existing files for validation.",
+  "heroText": "Before sending a long ZUGFeRD invoice, check the first line on the second page. If the header hides a charge, compare its quantity and amount in the embedded XML with the order. If they match, fix the PDF layout rather than adding the charge again. If the data is wrong, correct the source entry. Export again and check both versions. This site creates invoices; it does not validate uploaded files.",
   "ctas": [
     {
       "label": "Create a file to check",
