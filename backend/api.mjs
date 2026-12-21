@@ -336,14 +336,11 @@ async function handleAuthLogout(request, env) {
 
 async function handlePayPlan(request, env) {
   const session = await sessionFromRequest(env, request).catch(() => null);
-  let used = 0;
-  if (session && env.DB) {
-    used = await usedInPeriod(env, session.sub, monthPeriod()).catch(() => 0);
-  }
+  const free = { paid: false, plan: "free", limits: PLAN_LIMITS.free };
+  if (!session) return json(free);
+  const used = await usedInPeriod(env, session.sub, monthPeriod()).catch(() => 0);
   return json({
-    paid: false,
-    plan: session ? "free" : null,
-    limits: PLAN_LIMITS.free,
+    ...free,
     used: { pdf_imports: used },
     plans: PLAN_CATALOG,
   });
