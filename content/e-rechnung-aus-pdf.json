@@ -20,7 +20,26 @@
         },
         {
           "title": "Reconcile the balance",
-          "body": "Compare discounts, taxes and amounts already paid before accepting a difference in the amount due. Then use the [e-invoice generator](/) to download the new file."
+          "body": "Compare discounts, taxes and payments with the PDF. If the [e-invoice generator](/) lacks a field you need, stop and use a tool that supports it. Never change a unit price to force the balance to match."
+        }
+      ]
+    },
+    {
+      "id": "balance-example",
+      "title": "Worked example: why €89 is due",
+      "body": "Check each figure by hand. The 19% VAT rate is illustrative.",
+      "steps": [
+        {
+          "title": "Net amount: 4 × €25 = €100",
+          "body": "If the line shows €400, you entered the €100 line total as the unit price. Enter €25 per unit instead."
+        },
+        {
+          "title": "Gross amount: €100 + €19 = €119",
+          "body": "Calculate VAT on the net amount: 19% of €100 is €19. Add it before accounting for payments."
+        },
+        {
+          "title": "Amount due: €119 − €30 = €89",
+          "body": "The buyer already paid €30. If the PDF shows €89 due, that payment is already included. A balance of €59 means you deducted it twice."
         }
       ]
     },

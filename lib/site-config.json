@@ -386,12 +386,12 @@
       "contentKey": "e-rechnung-aus-pdf",
       "title": "Invoice from a PDF | E Rechnung Erstellen",
       "description": "Use a PDF as a reference to enter the invoice data by hand and reconcile the new file.",
-      "index": false,
+      "index": true,
       "canonical": "/e-rechnung-aus-pdf/",
       "navLabel": "Invoice from a PDF",
       "role": "guide",
       "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
+      "indexPolicy": "index",
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": null,
       "coverageMode": "inherited_template",
@@ -407,7 +407,7 @@
       "copyContractRef": "copy:82f720bb53fe3d3ce65b71ced9067f742d242c18c59342083d5a5efd0849ecfc",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-10"
+      "lastModified": "2026-12-22"
     },
     {
       "path": "/e-rechnung-tool-kosten/",
