@@ -26,7 +26,7 @@
     },
     {
       "id": "balance-example",
-      "title": "Worked example: why €89 is due",
+      "title": "Worked example: calculating the balance due",
       "body": "Check each figure by hand. The 19% VAT rate is illustrative.",
       "steps": [
         {
@@ -34,12 +34,12 @@
           "body": "If the line shows €400, replace the line total in the unit price field with the price for one unit."
         },
         {
-          "title": "Gross amount: €100 + €19 = €119",
-          "body": "Calculate VAT on the net amount and add it before deducting any payments."
+          "title": "Gross amount: €119",
+          "body": "Add €19 in VAT to the net amount before deducting any payments."
         },
         {
-          "title": "Amount due: €119 − €30 = €89",
-          "body": "The buyer already paid €30. If the PDF shows €89 due, that payment is already included. A balance of €59 means you deducted it twice."
+          "title": "Amount due: €89",
+          "body": "Subtract the buyer’s €30 payment from the gross amount. If the PDF already shows this balance due, don’t subtract the payment again. A balance of €59 means you deducted it twice."
         }
       ]
     },
