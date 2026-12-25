@@ -379,7 +379,7 @@
       "copyContractRef": "copy:31dd744b085952ef72ff6fc8a56f4a8b92fee9aeb3736cd3b5317f036e24ac80",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-20"
+      "lastModified": "2026-12-24"
     },
     {
       "path": "/e-rechnung-aus-pdf/",
