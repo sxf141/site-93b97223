@@ -464,6 +464,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/xrechnung-or-zugferd/",
+      "contentKey": "xrechnung-or-zugferd",
+      "role": "compare",
+      "title": "XRechnung or ZUGFeRD? Which File to Send",
+      "description": "Choose XRechnung XML or a ZUGFeRD PDF based on your buyer’s submission rules. See two realistic examples and learn what to check before sending.",
+      "index": true,
+      "navLabel": "Compare invoice formats",
+      "lastModified": "2026-12-25",
+      "canonical": "/xrechnung-or-zugferd/"
     }
   ],
   "nav": [
@@ -483,6 +494,10 @@
         {
           "label": "File checks",
           "href": "/e-rechnung-pruefen/"
+        },
+        {
+          "label": "Compare invoice formats",
+          "href": "/xrechnung-or-zugferd/"
         },
         {
           "label": "PDF re-entry",
@@ -1043,6 +1058,10 @@
         {
           "label": "File checks",
           "href": "/e-rechnung-pruefen/"
+        },
+        {
+          "label": "Compare invoice formats",
+          "href": "/xrechnung-or-zugferd/"
         },
         {
           "label": "Invoice from a PDF",

@@ -33,7 +33,7 @@
     {
       "id": "technical",
       "title": "Read the technical result",
-      "body": "The [Federal Ministry of Finance’s FAQ](https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html) explains structured invoices and technical validation. Choose an external validator that supports your format and version; check its data handling before sharing a real invoice.",
+      "body": "The [Federal Ministry of Finance’s FAQ](https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html) explains structured invoices and technical validation. Choose an external validator that supports your format and version; check its data handling before sharing a real invoice. [Compare XRechnung and ZUGFeRD](/xrechnung-or-zugferd/) before choosing a validator.",
       "steps": [
         {
           "title": "Identify the input",

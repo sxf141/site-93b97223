@@ -13,6 +13,7 @@ import ERechnungAusPdfPage from "./ERechnungAusPdfPage";
 import ERechnungPflichtenPage from "./ERechnungPflichtenPage";
 import ERechnungPruefenPage from "./ERechnungPruefenPage";
 import ERechnungToolKostenPage from "./ERechnungToolKostenPage";
+import FormatComparisonPage from "./FormatComparisonPage";
 import ImpressumPage from "./ImpressumPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
@@ -41,6 +42,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/e-rechnung-pflichten/": ERechnungPflichtenPage,
   "/e-rechnung-pruefen/": ERechnungPruefenPage,
   "/e-rechnung-tool-kosten/": ERechnungToolKostenPage,
+  "/xrechnung-or-zugferd/": FormatComparisonPage,
   "/impressum/": ImpressumPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,

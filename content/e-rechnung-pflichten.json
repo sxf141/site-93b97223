@@ -57,7 +57,7 @@
     {
       "id": "buyer",
       "title": "Can the buyer still ask for a structured file?",
-      "body": "Yes. If the purchase order specifies XRechnung, check the agreed terms before sending a PDF. A tax concession does not override a contractual format requirement."
+      "body": "Yes. If the purchase order specifies XRechnung, check the agreed terms before sending a PDF. A tax concession does not override a contractual format requirement. [Compare XRechnung and ZUGFeRD](/xrechnung-or-zugferd/) to match the file to the buyer’s instructions."
     },
     {
       "id": "confirm",
