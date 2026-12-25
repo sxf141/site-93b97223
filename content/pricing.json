@@ -106,34 +106,80 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
+        "@type": "SoftwareApplication",
         "name": "E Rechnung Erstellen",
         "offers": [
           {
             "@type": "Offer",
+            "name": "Free generator",
+            "price": 0,
+            "priceCurrency": "USD",
+            "description": "1 invoice per run. No saved details."
+          },
+          {
+            "@type": "Offer",
             "name": "Repeat",
             "price": 9,
-            "priceCurrency": "USD"
+            "priceCurrency": "USD",
+            "description": "New customers pay $4.50 for the first month, then $9 monthly unless canceled.",
+            "priceSpecification": [
+              {
+                "@type": "UnitPriceSpecification",
+                "price": 4.5,
+                "priceCurrency": "USD",
+                "billingDuration": "P1M",
+                "name": "First month for new customers only"
+              },
+              {
+                "@type": "UnitPriceSpecification",
+                "price": 9,
+                "priceCurrency": "USD",
+                "billingDuration": "P1M",
+                "name": "Regular monthly rate and renewals"
+              }
+            ]
           },
           {
             "@type": "Offer",
             "name": "Repeat (yearly)",
             "price": 90,
-            "priceCurrency": "USD"
+            "priceCurrency": "USD",
+            "description": "Billed $90 yearly until canceled ($7.50 monthly average).",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 90,
+              "priceCurrency": "USD",
+              "billingDuration": "P1Y"
+            }
           },
           {
             "@type": "Offer",
             "name": "Batch",
             "price": 15,
-            "priceCurrency": "USD"
+            "priceCurrency": "USD",
+            "description": "Billed $15 monthly from the start until canceled.",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 15,
+              "priceCurrency": "USD",
+              "billingDuration": "P1M"
+            }
           },
           {
             "@type": "Offer",
             "name": "Batch (yearly)",
             "price": 150,
-            "priceCurrency": "USD"
+            "priceCurrency": "USD",
+            "description": "Billed $150 yearly until canceled ($12.50 monthly average).",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 150,
+              "priceCurrency": "USD",
+              "billingDuration": "P1Y"
+            }
           }
-        ]
+        ],
+        "applicationCategory": "BusinessApplication"
       },
       {
         "@type": "FAQPage",
