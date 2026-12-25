@@ -16,7 +16,7 @@
         },
         {
           "title": "Enter the lines",
-          "body": "Record quantities, units and unit prices separately. On a bill for four units at €25 each, record four and €25 rather than turning the €100 line total into a unit price."
+          "body": "Record quantities, units and unit prices separately."
         },
         {
           "title": "Reconcile the balance",
@@ -31,11 +31,11 @@
       "steps": [
         {
           "title": "Net amount: 4 × €25 = €100",
-          "body": "If the line shows €400, you entered the €100 line total as the unit price. Enter €25 per unit instead."
+          "body": "If the line shows €400, replace the line total in the unit price field with the price for one unit."
         },
         {
           "title": "Gross amount: €100 + €19 = €119",
-          "body": "Calculate VAT on the net amount: 19% of €100 is €19. Add it before accounting for payments."
+          "body": "Calculate VAT on the net amount and add it before deducting any payments."
         },
         {
           "title": "Amount due: €119 − €30 = €89",
