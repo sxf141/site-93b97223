@@ -458,7 +458,7 @@ function paymentRedirect(location) {
 // Carry the reference separately from the login cookie across hosted return.
 async function reconcile(request, env, session, ref = cookieValue(request, 'invoice_pending')) {
   const payment = billing(env, request, session);
-  if (!session || !ref || !payment.status.ready || payment.live) return;
+  if (!session || !ref || !payment.eligible || payment.live) return;
   const saved = await env.DB.prepare(`SELECT * FROM billing_orders WHERE ref=? AND buyer=? AND project=?
     AND store=? AND mode='test' AND session_id IS NOT NULL AND order_id IS NULL AND created_at>?`)
     .bind(ref,session.sub,env.SHIPSITE_PROJECT_ID,env.WAFFO_STORE_ID,new Date(Date.now()-3600000).toISOString()).first();
@@ -472,7 +472,7 @@ async function handleCheckout(request, env) {
   const tier = url.searchParams.get('plan');
   const session = await sessionFromRequest(env, request);
   const payment = billing(env, request, session);
-  if (!payment.status.ready) return paymentRedirect('/pricing/');
+  if (!payment.eligible) return paymentRedirect('/pricing/');
   if (!Object.hasOwn(payment.products, tier)) return json({error:'unknown_plan'}, 400);
   if (!session) {
     const next = '/api/pay/checkout?plan=' + tier;

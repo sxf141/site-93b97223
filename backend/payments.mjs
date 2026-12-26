@@ -14,15 +14,27 @@ export function billing(env, request, session) {
   const live = env.SHIPSITE_ENVIRONMENT === 'production';
   const merchantId = live ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID;
   const privateKey = live ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY;
-  const products = live ? liveProducts : testProducts;
+  const products = live ? liveProducts : {
+    regular: env.WAFFO_PRODUCT_REGULAR, 'regular-year': env.WAFFO_PRODUCT_REGULAR_YEAR,
+    batch: env.WAFFO_PRODUCT_BATCH, 'batch-year': env.WAFFO_PRODUCT_BATCH_YEAR
+  };
   const keysBound = Boolean(merchantId && privateKey);
   const url = request && new URL(request.url);
   const tester = env.SHIPSITE_ENVIRONMENT === 'preview' && url?.protocol === 'https:' &&
     url.origin === env.WAFFO_PREVIEW_ORIGIN && !url.hostname.endsWith('.shipsite-preview.dev') &&
     !!session?.sub && (env.WAFFO_TESTER_SUBJECTS || '').split(',').map(x=>x.trim()).includes(session.sub);
-  const ready = (live || (tester && env.WAFFO_TEST_CATALOG_VERIFIED === 'true')) && keysBound && Boolean(env.WAFFO_STORE_ID && env.SHIPSITE_PROJECT_ID) && env.WAFFO_CHECKOUT_APPROVED === 'true';
-  const status = {keysBound, ready, mode: !keysBound ? 'setup' : live ? 'live' : 'test', project: env.SHIPSITE_PROJECT_ID, products: live || env.WAFFO_TEST_CATALOG_VERIFIED === 'true' ? Object.values(products) : []};
-  return {live, products, status, couponId: live ? 'CPN_6CSmgX4CoJ7lwB72oBrwVJ' : 'CPN_7OvtcqA8bb2NA5TzxdfobX', client: () => new WaffoPancake({merchantId, privateKey})};
+  const catalog = env.SHIPSITE_ENVIRONMENT === 'preview' && env.WAFFO_TEST_CATALOG_VERIFIED === 'true' &&
+    env.SHIPSITE_PROJECT_ID === 'prj_2ff87fe8-688' && env.WAFFO_STORE_ID === 'STO_082uNn7DiOz73DEpIpP1tZ' &&
+    env.WAFFO_COUPON_REGULAR === 'CPN_7OvtcqA8bb2NA5TzxdfobX' && Object.keys(testProducts).every(k => products[k] === testProducts[k]);
+  const approved = env.WAFFO_CHECKOUT_APPROVED === 'true';
+  const ready = keysBound && Boolean(env.WAFFO_STORE_ID && env.SHIPSITE_PROJECT_ID) &&
+    (live ? approved : catalog && URL.canParse(env.WAFFO_PREVIEW_ORIGIN) &&
+      new URL(env.WAFFO_PREVIEW_ORIGIN).origin === env.WAFFO_PREVIEW_ORIGIN &&
+      env.WAFFO_PREVIEW_ORIGIN.startsWith('https:') && !env.WAFFO_PREVIEW_ORIGIN.endsWith('.shipsite-preview.dev'));
+  const eligible = ready && approved && (live || tester);
+  const status = {keysBound, ready, mode: !keysBound ? 'setup' : live ? 'live' : 'test', project: env.SHIPSITE_PROJECT_ID,
+    products: live || catalog ? Object.values(products) : [], ...(live ? {} : {eligible})};
+  return {live, products, status, eligible, couponId: live ? 'CPN_6CSmgX4CoJ7lwB72oBrwVJ' : env.WAFFO_COUPON_REGULAR, client: () => new WaffoPancake({merchantId, privateKey})};
 }
 
 export async function subscription(env, buyer) {

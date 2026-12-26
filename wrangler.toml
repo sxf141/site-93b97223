@@ -46,6 +46,13 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
+WAFFO_PRODUCT_REGULAR = "PROD_6ssIpUxWEXPF2puWbuBGTd"
+WAFFO_PRODUCT_REGULAR_YEAR = "PROD_2e57FHDKsoOAdgGmp0qawK"
+WAFFO_PRODUCT_BATCH = "PROD_53h1QEVeaBjTPaTp80wwki"
+WAFFO_PRODUCT_BATCH_YEAR = "PROD_3kJ7dtAoCwr0HJRYn7FXQr"
+WAFFO_COUPON_REGULAR = "CPN_7OvtcqA8bb2NA5TzxdfobX"
+WAFFO_PREVIEW_ORIGIN = "https://shipsite-site-prj-2ff87fe8-688-site-93b97223-preview.ksagold.workers.dev"
+WAFFO_TEST_CATALOG_VERIFIED = "true"
 SHIPSITE_PROJECT_ID = "prj_2ff87fe8-688"
 WAFFO_STORE_ID = "STO_082uNn7DiOz73DEpIpP1tZ"
 NEXT_PUBLIC_SITE_URL = "https://prj-2ff87fe8-688-site-93b97223.shipsite-preview.dev"
