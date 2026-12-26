@@ -5,15 +5,6 @@
 // terms and button only. A return query is neither an order nor a price.
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import { checkoutOffline } from '@/lib/ui-strings';
-let readiness: Promise<boolean> | undefined;
-function salesReady(){
-  return readiness ??= fetch('/api/pay/status',{cache:'no-store'}).then(async r=>{
-    if(!r.ok) return false;
-    const status = await r.json();
-    return status.ready === true && status.keysBound === true && ['live','test'].includes(status.mode);
-  }).catch(()=>false);
-}
 const hints: Record<string, string> = {
   en: "To try again, review this plan and its price.",
   zh: "如需重试，请先确认这个套餐和价格。",
@@ -51,8 +42,6 @@ function matches(link: HTMLAnchorElement, plan: string, offer: string | null): b
 }
 
 export function ShipsitePlanAction({ children }: { children: ReactNode }) {
-  const [available, setAvailable] = useState<boolean | null>(null);
-  useEffect(()=>{ void salesReady().then(setAvailable); },[]);
   const action = useRef<HTMLDivElement>(null);
   const [hint, setHint] = useState("");
   useEffect(() => {
@@ -78,10 +67,9 @@ export function ShipsitePlanAction({ children }: { children: ReactNode }) {
     }
     const lang = document.documentElement.lang.toLowerCase().split("-")[0] ?? "";
     if (Object.hasOwn(hints, lang)) setHint(hints[lang]);
-  }, [available]);
+  }, []);
   return <div className="ss-plan-action" ref={action}>
     {hint ? <p data-shipsite-checkout-retry="" role="status" className="ss-plan-terms">{hint}</p> : null}
-    <div hidden={!available} inert={!available}>{children}</div>
-    {available === false && <p className="ss-plan-terms">{checkoutOffline}</p>}
+    {children}
   </div>;
 }
