@@ -1,3 +1,4 @@
+import { lookupSettlement } from "./settlement.mjs";
 import { billing, checkoutOptions, subscription } from "./payments.mjs";
 // The site's own API. worker.mjs routes every /api/* request here before the
 // static-asset fallback. JSON answers carry honest errors; a browser that
@@ -368,6 +369,7 @@ async function handleAuthLogout(request, env) {
 
 async function handlePayPlan(request, env) {
   const session = await sessionFromRequest(env, request).catch(() => null);
+  await reconcile(request, env, session).catch(() => {});
   const row = session ? await subscription(env, session.sub) : null;
   const tier = row?.tier;
   const expires = typeof row?.paid_until === 'number' ? row.paid_until * (row.paid_until < 1e12 ? 1000 : 1) : Date.parse(row?.paid_until);
@@ -452,13 +454,26 @@ function paymentRedirect(location) {
   return new Response(null, { status: 302, headers: { location, 'cache-control': 'no-store' } });
 }
 
+// Only an authenticated buyer can refresh an exact outstanding checkout.
+// Carry the reference separately from the login cookie across hosted return.
+async function reconcile(request, env, session, ref = cookieValue(request, 'invoice_pending')) {
+  const payment = billing(env, request, session);
+  if (!session || !ref || !payment.status.ready || payment.live) return;
+  const saved = await env.DB.prepare(`SELECT * FROM billing_orders WHERE ref=? AND buyer=? AND project=?
+    AND store=? AND mode='test' AND session_id IS NOT NULL AND order_id IS NULL AND created_at>?`)
+    .bind(ref,session.sub,env.SHIPSITE_PROJECT_ID,env.WAFFO_STORE_ID,new Date(Date.now()-3600000).toISOString()).first();
+  if (!saved) return;
+  const event = await withTimeout(lookupSettlement(payment.client(),saved),2500,'settlement_timeout','Settlement unavailable');
+  if (event) await recordPaidCheckout(event,env,'test');
+}
+
 async function handleCheckout(request, env) {
   const url = new URL(request.url);
   const tier = url.searchParams.get('plan');
-  const payment = billing(env);
+  const session = await sessionFromRequest(env, request);
+  const payment = billing(env, request, session);
   if (!payment.status.ready) return paymentRedirect('/pricing/');
   if (!Object.hasOwn(payment.products, tier)) return json({error:'unknown_plan'}, 400);
-  const session = await sessionFromRequest(env, request);
   if (!session) {
     const next = '/api/pay/checkout?plan=' + tier;
     return paymentRedirect('/api/auth/google/start?next=' + encodeURIComponent(next));
@@ -483,7 +498,9 @@ async function handleCheckout(request, env) {
       env.DB.prepare('UPDATE billing_orders SET session_id=? WHERE ref=?').bind(sessionId,ref),
       env.DB.prepare('INSERT INTO shipsite_events (id,name,path,props,occurred_at) VALUES (?,?,?,?,?)').bind('start_'+digest,'checkout_started','/pricing/',JSON.stringify({provider:'waffo',tier,order_id:digest,site_version_id:env.SHIPSITE_EVENT_VERSION}),new Date().toISOString())
     ]);
-    return paymentRedirect(checkoutUrl);
+    const redirect = paymentRedirect(checkoutUrl);
+    if (!payment.live) redirect.headers.set('set-cookie', `invoice_pending=${ref}; HttpOnly; Secure; SameSite=Lax; Path=/api/pay; Max-Age=3600`);
+    return redirect;
   } catch {
     return paymentRedirect('/pricing/?checkout=unavailable');
   }
@@ -535,7 +552,9 @@ export async function recordPaidCheckout(event, env, mode) {
       !d.merchantProvidedBuyerIdentity || d.currency !== 'USD') return ack();
   const order = await env.DB.prepare(`SELECT * FROM billing_orders WHERE ref=? AND project=? AND store=? AND mode=? AND buyer=? AND session_id IS NOT NULL`)
     .bind(d.orderMerchantExternalId,env.SHIPSITE_PROJECT_ID,event.storeId,mode,d.merchantProvidedBuyerIdentity).first();
-  if (!order || (order.order_id && order.order_id !== d.orderId)) return ack();
+  if (!order || !order.session_id || order.session_id === d.orderId ||
+      (d.checkoutSessionId !== undefined && d.checkoutSessionId !== order.session_id) ||
+      (order.order_id && order.order_id !== d.orderId)) return ack();
   for (const meta of [d.productMetadata,d.orderMetadata]) {
     if (meta && ((meta.shipsite_project_id && meta.shipsite_project_id !== order.project) ||
       (meta.shipsite_tier_id && meta.shipsite_tier_id !== order.tier) || (meta.order_ref && meta.order_ref !== order.ref))) return ack();
@@ -544,6 +563,13 @@ export async function recordPaidCheckout(event, env, mode) {
   if (!plan || order.period !== plan.billing_period || order.product !== billing(env).products[order.tier] ||
       (d.productId && d.productId !== order.product) || d.productMetadata?.shipsite_tier_id !== order.tier ||
       d.productMetadata?.shipsite_project_id !== order.project || order.currency !== d.currency) return ack();
+  if (mode === 'test') {
+    const expectedCoupon = order.coupon ? billing(env).couponId : null;
+    if (d.productId !== order.product || !d.billingPeriod ||
+        (order.coupon && (order.tier !== 'regular' || order.coupon !== expectedCoupon)) ||
+        order.cents !== (expectedCoupon ? 450 : plan.price_usd * 100) ||
+        (d.periodNumber === 1 && (d.couponId ?? null) !== expectedCoupon)) return ack();
+  }
   const digest = await sha256Hex(JSON.stringify([mode,order.store,order.ref]));
   const id = await sha256Hex(JSON.stringify([mode,order.store,d.orderId]));
   const now = new Date().toISOString();
@@ -589,7 +615,7 @@ export async function handleApiRequest(request, env, ctx) {
         return handleAuthMe(request, env);
       case route === "POST /api/auth/logout":
         return handleAuthLogout(request, env);
-      case route === "GET /api/pay/status": return json(billing(env).status);
+      case route === "GET /api/pay/status": return json(billing(env, request, await sessionFromRequest(env, request).catch(() => null)).status);
       case route === "GET /api/pay/plan":
         return handlePayPlan(request, env);
       case route === "POST /api/pdf-import":
@@ -616,7 +642,11 @@ export async function handleApiRequest(request, env, ctx) {
         }
       }
       case route === "GET /api/pay/checkout": return handleCheckout(request, env);
-      case route === "GET /api/pay/return": return paymentRedirect("/pricing/");
+      case route === "GET /api/pay/return": {
+        const session = await sessionFromRequest(env,request);
+        await reconcile(request,env,session,url.searchParams.get('ref')).catch(() => {});
+        return paymentRedirect('/pricing/');
+      }
       case route === "POST /api/pay/webhook":
         return await handlePayWebhook(request, env);
       default:

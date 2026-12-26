@@ -33,7 +33,7 @@ export async function lookupSettlement(client, saved) {
       (saved.coupon ? s.discount?.couponId !== saved.coupon || s.discount.orderId !== s.id : !!s.discount)) return null;
   return {storeId:s.storeId,mode:saved.mode,eventType:'subscription.payment_succeeded',data:{
     orderId:s.id,orderMerchantExternalId:s.orderMerchantExternalId,merchantProvidedBuyerIdentity:s.merchantProvidedBuyerIdentity,
-    productId:s.subscriptionProduct.id,productMetadata:JSON.parse(s.subscriptionProduct.metadata || '{}'),
+    couponId:s.discount?.couponId ?? null,productId:s.subscriptionProduct.id,productMetadata:JSON.parse(s.subscriptionProduct.metadata || '{}'),
     orderMetadata:JSON.parse(s.metadata || '{}'),paymentStatus:p.status,periodNumber:p.periodNumber,
     currentPeriodEnd:s.currentPeriodEnd,billingPeriod:s.billingPeriod,currency:'USD',chargedAmount:p.amount.amount,refundedAmount:0
   }};

@@ -6,994 +6,590 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "E-Rechnung erstellen: Free tool | E Rechnung Erstellen",
-    "description": "E-Rechnung erstellen: create and download a structured invoice for free. Choose the file your buyer accepts and send it yourself.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Create an E-Invoice",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "610afa3ff455cc9acf9bc6e5889cad5cf0b2dbac17695587f71435230110adfd",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:eb9cea8bb1c6a6019ae4fbea97de4ebcd9e47bd6f5d21d5c2afd73cff986d50f",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "E-invoice generator pricing | E Rechnung Erstellen",
-    "description": "Compare Free, Repeat and Batch. See what you can save, how many invoices you can create per run, and what each billing period costs.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "afab328d1b1a8c0db4b67ec63e760dd3ca4feec17c897d4d4c77d9fee76f97af",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:e6b566632c78cc50dafd66dab65ab3dc9dae66a108a93670b5498f21e872c8ce",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/anmelden/",
-    "contentKey": "sign-in",
-    "title": "E Rechnung Erstellen account access",
-    "description": "Sign in to your account or use the free invoice generator without signing in.",
-    "index": false,
-    "canonical": "/anmelden/",
-    "navLabel": "Account access",
-    "role": "feature",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/anmelden/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "e8a60706e5d34553f6ec6758ec988b88ad476c4502ef39309cf5d5fcdfccab53",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:15a9c34c3d4f43bf39c8a56ceb3ce807617d2a3d6b2550dab8658c5f9cadf1cf",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "E Rechnung Erstellen support and contact",
-    "description": "Contact support about an invoice export, a billing question, or a privacy request.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "ec7715fad39a0916433b5738a085ec3ab432e3d9eb74815539fc585a9f1243b4",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:2c19417b90c647f1cb9c316ad725dd446db1117e237dbe323318f416c3b6a158",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "E Rechnung Erstellen privacy policy",
-    "description": "See how invoice creation differs from sending a support message and how to make a privacy request.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:f6403a0686d0d64dec120e86e900191714c378475c90323292eb152f7c9715ec",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "E Rechnung Erstellen terms of service",
-    "description": "Read the terms for creating invoices, reviewing files before delivery, and choosing a paid plan.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:1c2eebe74cf36d95227c689ff89ca995700013c1094bd805a8b7c0bf5b59b107",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "E Rechnung Erstellen cookies and local storage",
-    "description": "Understand what cookies and local storage are and how to inspect or clear browser data for this site.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:bf089e52da860b49bc9d2775d4d0fe1bef10cf431b8bde77477cd107b520c53c",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "E Rechnung Erstellen refund policy",
-    "description": "Find out what to send when requesting a refund for a paid invoice plan.",
-    "index": true,
-    "canonical": "/refund/",
-    "navLabel": "Refund Policy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:12324a506b65729f94f48169c163a3de24f5f858a467d6b4f174f238996f6588",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/refunds/",
-    "contentKey": "refunds",
-    "title": "E Rechnung Erstellen refund policy reference",
-    "description": "Find the current refund policy for E Rechnung Erstellen and identify the charge you want to query.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refund Policy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refunds/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:fd42644bb71132910dd14c7779b318a9696dd6c8f7f09e1d403ee0850b6e562d",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/refund-policy/",
-    "contentKey": "refund-policy",
-    "title": "Refund Policy Reference | E Rechnung Erstellen",
-    "description": "Find the refund policy and the information to include with a billing request.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refund Policy",
-    "role": "legal",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund-policy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:d779e06b4fd1717ef74929cfc86ff7dd51824ebe817e0ca10dfc7b1bb09f7bdd",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/impressum/",
-    "contentKey": "impressum",
-    "title": "Legal Notice | E Rechnung Erstellen",
-    "description": "Read the legal notice and find the contact form for E Rechnung Erstellen.",
-    "index": true,
-    "canonical": "/impressum/",
-    "navLabel": "Legal Notice",
-    "role": "legal",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/impressum/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:c7661e1a2150bd47c86d567952ce862d196f116b49d54679a546fd93321f61c6",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "About E Rechnung Erstellen",
-    "description": "Learn how this independent site creates invoice files and how to report an invoice generation issue.",
-    "index": false,
-    "canonical": "/about/",
-    "navLabel": "About",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/about/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "75f76e7e34e6a985bfd08773e17b50f19768189ce1377de42831fb06e62932c7",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:935ce74c99b6287ec7f78b9310575ccda9506815b9a3e8805c1b995d09b7f7f0",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/e-rechnung-pruefen/",
-    "contentKey": "e-rechnung-pruefen",
-    "title": "E-Rechnung prüfen: File checks | E Rechnung Erstellen",
-    "description": "E-Rechnung prüfen: inspect the downloaded file, reconcile invoice values and check the recipient’s validation rules before sending.",
-    "index": true,
-    "canonical": "/e-rechnung-pruefen/",
-    "navLabel": "Check an E-Invoice",
-    "role": "tool_adjacent",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/e-rechnung-pruefen/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "5132d6c855884d29c8ce61ca8450e71a87af397eada25a7c529e69cf60074bd9",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:b808fa725de59269fea4a8f6d9257512d4d6522fd5d736333dfc0689546e79a0",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/e-rechnung-aus-pdf/",
-    "contentKey": "e-rechnung-aus-pdf",
-    "title": "E-Rechnung aus PDF: Manual entry | E Rechnung Erstellen",
-    "description": "E-Rechnung aus PDF: use an existing invoice as a reference, enter its details by hand and check the structured export.",
-    "index": true,
-    "canonical": "/e-rechnung-aus-pdf/",
-    "navLabel": "Invoice from a PDF",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/e-rechnung-aus-pdf/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "5dd854f69823ff0b138456c35abc5485ee54fbcc6cc3309bf92eb9380179a8c5",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:e65621f37d146fe8b58108db29598198f85be650dff995996b62e4087d2bb292",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/e-rechnung-tool-kosten/",
-    "contentKey": "e-rechnung-tool-kosten",
-    "title": "E-Rechnung Tool Kosten: Compare | E Rechnung Erstellen",
-    "description": "E-Rechnung Tool Kosten: compare a browser invoice generator with easybill and decide when a subscription pays for itself.",
-    "index": true,
-    "canonical": "/e-rechnung-tool-kosten/",
-    "navLabel": "E-Invoice Tool Costs",
-    "role": "compare",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/e-rechnung-tool-kosten/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "6c68879b8fb592ca099c1ab24844ef8ca70e4dd69c7bc0e4919e90b717be6840",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:c7d333c9050464738283ada54c6c3930dc22b6edddc3faa1fc0e8877f4dae2f4",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/e-rechnung-pflichten/",
-    "contentKey": "e-rechnung-pflichten",
-    "title": "E-Rechnung Pflichten: German B2B | E Rechnung Erstellen",
-    "description": "E-Rechnung Pflichten: check Germany’s B2B e-invoicing requirements and when the transition rules still allow an ordinary PDF.",
-    "index": true,
-    "canonical": "/e-rechnung-pflichten/",
-    "navLabel": "E-Invoicing Requirements",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/e-rechnung-pflichten/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "de5450dd53ad29f026ea01e932757a973cdf7dbaf02af75b7ce4e7098569ce1f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:0f7929578e22b320129276d508b779d55250adbb6ee584d4296f93476fb28782",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/xrechnung-or-zugferd/",
-    "contentKey": "xrechnung-or-zugferd",
-    "title": "XRechnung or ZUGFeRD? Which file | E Rechnung Erstellen",
-    "description": "XRechnung or ZUGFeRD? Compare standalone XML with a hybrid PDF and choose the file your recipient can process.",
-    "index": true,
-    "canonical": "/xrechnung-or-zugferd/",
-    "navLabel": "Compare invoice formats",
-    "role": "compare",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/xrechnung-or-zugferd/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "59ebbf20c5807a0fbb315ddd92ad8548c880f008db68ebf7213ea4b7c78edd0a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:9155ebc0cb068f4465cb3816598c5c40098f15a7ca30e9131550fe9ca8d3ea57",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "E-Rechnung erstellen: Free tool | E Rechnung Erstellen",
+      "description": "E-Rechnung erstellen: create and download a structured invoice for free. Choose the file your buyer accepts and send it yourself.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Create an E-Invoice",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "610afa3ff455cc9acf9bc6e5889cad5cf0b2dbac17695587f71435230110adfd",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:eb9cea8bb1c6a6019ae4fbea97de4ebcd9e47bd6f5d21d5c2afd73cff986d50f",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "E-invoice generator pricing | E Rechnung Erstellen",
+      "description": "Compare Free, Repeat and Batch. See what you can save, how many invoices you can create per run, and what each billing period costs.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "afab328d1b1a8c0db4b67ec63e760dd3ca4feec17c897d4d4c77d9fee76f97af",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:e6b566632c78cc50dafd66dab65ab3dc9dae66a108a93670b5498f21e872c8ce",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/anmelden/",
+      "contentKey": "sign-in",
+      "title": "E Rechnung Erstellen account access",
+      "description": "Sign in to your account or use the free invoice generator without signing in.",
+      "index": false,
+      "canonical": "/anmelden/",
+      "navLabel": "Account access",
+      "role": "feature",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/anmelden/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e8a60706e5d34553f6ec6758ec988b88ad476c4502ef39309cf5d5fcdfccab53",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:15a9c34c3d4f43bf39c8a56ceb3ce807617d2a3d6b2550dab8658c5f9cadf1cf",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "E Rechnung Erstellen support and contact",
+      "description": "Contact support about an invoice export, a billing question, or a privacy request.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ec7715fad39a0916433b5738a085ec3ab432e3d9eb74815539fc585a9f1243b4",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:2c19417b90c647f1cb9c316ad725dd446db1117e237dbe323318f416c3b6a158",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "E Rechnung Erstellen privacy policy",
+      "description": "See how invoice creation differs from sending a support message and how to make a privacy request.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:f6403a0686d0d64dec120e86e900191714c378475c90323292eb152f7c9715ec",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "E Rechnung Erstellen terms of service",
+      "description": "Read the terms for creating invoices, reviewing files before delivery, and choosing a paid plan.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:1c2eebe74cf36d95227c689ff89ca995700013c1094bd805a8b7c0bf5b59b107",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "E Rechnung Erstellen cookies and local storage",
+      "description": "Understand what cookies and local storage are and how to inspect or clear browser data for this site.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:bf089e52da860b49bc9d2775d4d0fe1bef10cf431b8bde77477cd107b520c53c",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "E Rechnung Erstellen refund policy",
+      "description": "Find out what to send when requesting a refund for a paid invoice plan.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:12324a506b65729f94f48169c163a3de24f5f858a467d6b4f174f238996f6588",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/refunds/",
+      "contentKey": "refunds",
+      "title": "E Rechnung Erstellen refund policy reference",
+      "description": "Find the current refund policy for E Rechnung Erstellen and identify the charge you want to query.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refunds/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:fd42644bb71132910dd14c7779b318a9696dd6c8f7f09e1d403ee0850b6e562d",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/refund-policy/",
+      "contentKey": "refund-policy",
+      "title": "Refund Policy Reference | E Rechnung Erstellen",
+      "description": "Find the refund policy and the information to include with a billing request.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund-policy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:d779e06b4fd1717ef74929cfc86ff7dd51824ebe817e0ca10dfc7b1bb09f7bdd",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/impressum/",
+      "contentKey": "impressum",
+      "title": "Legal Notice | E Rechnung Erstellen",
+      "description": "Read the legal notice and find the contact form for E Rechnung Erstellen.",
+      "index": true,
+      "canonical": "/impressum/",
+      "navLabel": "Legal Notice",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/impressum/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:c7661e1a2150bd47c86d567952ce862d196f116b49d54679a546fd93321f61c6",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About E Rechnung Erstellen",
+      "description": "Learn how this independent site creates invoice files and how to report an invoice generation issue.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "75f76e7e34e6a985bfd08773e17b50f19768189ce1377de42831fb06e62932c7",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:935ce74c99b6287ec7f78b9310575ccda9506815b9a3e8805c1b995d09b7f7f0",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/e-rechnung-pruefen/",
+      "contentKey": "e-rechnung-pruefen",
+      "title": "E-Rechnung prüfen: File checks | E Rechnung Erstellen",
+      "description": "E-Rechnung prüfen: inspect the downloaded file, reconcile invoice values and check the recipient’s validation rules before sending.",
+      "index": true,
+      "canonical": "/e-rechnung-pruefen/",
+      "navLabel": "Check an E-Invoice",
+      "role": "tool_adjacent",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/e-rechnung-pruefen/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5132d6c855884d29c8ce61ca8450e71a87af397eada25a7c529e69cf60074bd9",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:b808fa725de59269fea4a8f6d9257512d4d6522fd5d736333dfc0689546e79a0",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/e-rechnung-aus-pdf/",
+      "contentKey": "e-rechnung-aus-pdf",
+      "title": "E-Rechnung aus PDF: Manual entry | E Rechnung Erstellen",
+      "description": "E-Rechnung aus PDF: use an existing invoice as a reference, enter its details by hand and check the structured export.",
+      "index": true,
+      "canonical": "/e-rechnung-aus-pdf/",
+      "navLabel": "Invoice from a PDF",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/e-rechnung-aus-pdf/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5dd854f69823ff0b138456c35abc5485ee54fbcc6cc3309bf92eb9380179a8c5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:e65621f37d146fe8b58108db29598198f85be650dff995996b62e4087d2bb292",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/e-rechnung-tool-kosten/",
+      "contentKey": "e-rechnung-tool-kosten",
+      "title": "E-Rechnung Tool Kosten: Compare | E Rechnung Erstellen",
+      "description": "E-Rechnung Tool Kosten: compare a browser invoice generator with easybill and decide when a subscription pays for itself.",
+      "index": true,
+      "canonical": "/e-rechnung-tool-kosten/",
+      "navLabel": "E-Invoice Tool Costs",
+      "role": "compare",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/e-rechnung-tool-kosten/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6c68879b8fb592ca099c1ab24844ef8ca70e4dd69c7bc0e4919e90b717be6840",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:c7d333c9050464738283ada54c6c3930dc22b6edddc3faa1fc0e8877f4dae2f4",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/e-rechnung-pflichten/",
+      "contentKey": "e-rechnung-pflichten",
+      "title": "E-Rechnung Pflichten: German B2B | E Rechnung Erstellen",
+      "description": "E-Rechnung Pflichten: check Germany’s B2B e-invoicing requirements and when the transition rules still allow an ordinary PDF.",
+      "index": true,
+      "canonical": "/e-rechnung-pflichten/",
+      "navLabel": "E-Invoicing Requirements",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/e-rechnung-pflichten/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "de5450dd53ad29f026ea01e932757a973cdf7dbaf02af75b7ce4e7098569ce1f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:0f7929578e22b320129276d508b779d55250adbb6ee584d4296f93476fb28782",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/xrechnung-or-zugferd/",
+      "contentKey": "xrechnung-or-zugferd",
+      "title": "XRechnung or ZUGFeRD? Which file | E Rechnung Erstellen",
+      "description": "XRechnung or ZUGFeRD? Compare standalone XML with a hybrid PDF and choose the file your recipient can process.",
+      "index": true,
+      "canonical": "/xrechnung-or-zugferd/",
+      "navLabel": "Compare invoice formats",
+      "role": "compare",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/xrechnung-or-zugferd/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "59ebbf20c5807a0fbb315ddd92ad8548c880f008db68ebf7213ea4b7c78edd0a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:9155ebc0cb068f4465cb3816598c5c40098f15a7ca30e9131550fe9ca8d3ea57",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    }
+  ],
   "nav": [
-  {
-    "label": "Create an E-Invoice",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  },
-  {
-    "label": "Account access",
-    "href": "/anmelden/"
-  }
-],
+    {
+      "label": "Create an E-Invoice",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Account access",
+      "href": "/anmelden/"
+    }
+  ],
   "navGroups": [
-  {
-    "label": "Guides",
-    "items": [
-      {
-        "label": "Invoice from a PDF",
-        "href": "/e-rechnung-aus-pdf/"
-      },
-      {
-        "label": "Compare invoice formats",
-        "href": "/xrechnung-or-zugferd/"
-      },
-      {
-        "label": "E-Invoicing Requirements",
-        "href": "/e-rechnung-pflichten/"
-      },
-      {
-        "label": "E-Invoice Tool Costs",
-        "href": "/e-rechnung-tool-kosten/"
-      }
-    ]
-  }
-],
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "Invoice from a PDF",
+          "href": "/e-rechnung-aus-pdf/"
+        },
+        {
+          "label": "Compare invoice formats",
+          "href": "/xrechnung-or-zugferd/"
+        },
+        {
+          "label": "E-Invoicing Requirements",
+          "href": "/e-rechnung-pflichten/"
+        },
+        {
+          "label": "E-Invoice Tool Costs",
+          "href": "/e-rechnung-tool-kosten/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-  "background": "#80dcc5",
-  "surface": "#ffffff",
-  "text": "#102e31",
-  "accent": "#005248",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "navigationModel": "",
-  "buttonGeometry": "",
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    ""
-  ],
-  "typeScale": 1.3,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#80dcc5",
     "surface": "#ffffff",
     "text": "#102e31",
     "accent": "#005248",
-    "secondary": "#526e69",
-    "gradient": {
-      "angle": 195,
-      "from": "#71cbb6",
-      "to": "#5ab3a0"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "navigationModel": "",
+    "buttonGeometry": "",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      ""
+    ],
+    "typeScale": 1.3,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#80dcc5",
+      "surface": "#ffffff",
+      "text": "#102e31",
+      "accent": "#005248",
+      "secondary": "#526e69",
+      "gradient": {
+        "angle": 195,
+        "from": "#71cbb6",
+        "to": "#5ab3a0"
+      },
+      "font": "'Public Sans', sans-serif",
+      "headingFont": "'Public Sans', sans-serif"
     },
-    "font": "'Public Sans', sans-serif",
-    "headingFont": "'Public Sans', sans-serif"
-  },
-  "variantDefaults": {
-    "tool": "",
-    "controls": "",
-    "states": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1
+    "variantDefaults": {
+      "tool": "",
+      "controls": "",
+      "states": ""
     },
-    "textureOpacity": 0
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1
+      },
+      "textureOpacity": 0
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "One total across three invoice files",
+      "lede": "Create and download one e-invoice per run for free, without signing in."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "One total across three invoice files",
-    "lede": "Create and download one e-invoice per run for free, without signing in."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
   "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
-      },
-      {
-        "type": "group",
-        "children": [
-          {
-            "type": "hero"
-          },
-          {
-            "type": "tool",
-            "variant": "三联文件共用一笔合计",
-            "capability": "invoice"
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "steps",
-            "span": 8
-          },
-          {
-            "type": "media",
-            "span": 4
-          }
-        ]
-      },
-      {
-        "type": "table"
-      },
-      {
-        "type": "prose"
-      },
-      {
-        "type": "steps"
-      },
-      {
-        "type": "actions"
-      },
-      {
-        "type": "footer"
-      }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "cards"
-        },
-        {
-          "type": "table"
-        },
-        {
-          "type": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/anmelden/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "actions"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/about/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "actions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "actions",
-          "variant": "联系表单与发送反馈"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/e-rechnung-pruefen/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "tool",
-          "variant": "核对模式设计目标：在本机读取下载的结构化发票并列出编号、总额和缺项，不代表已支持或授权新增",
-          "capability": "invoice"
-        },
-        {
-          "type": "steps"
-        },
-        {
-          "type": "actions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/e-rechnung-pflichten/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "steps"
-        },
-        {
-          "type": "timeline"
-        },
-        {
-          "type": "actions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/e-rechnung-aus-pdf/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "steps"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "actions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/e-rechnung-tool-kosten/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "table"
-        },
-        {
-          "type": "steps"
-        },
-        {
-          "type": "actions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/xrechnung-or-zugferd/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "table"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "actions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refunds/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund-policy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/impressum/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
     "root": {
       "type": "shell",
       "children": [
@@ -1043,341 +639,766 @@
         }
       ]
     }
-  }
-},
-  "capabilities": [],
-  "toolSpecs": [
-  {
-    "id": "invoice",
-    "title": "Generate an invoice",
-    "jtbd": "Map the visitor's form fields (seller, buyer, line items, payment) to EN 16931 BT fields and generate an XRechnung XML (UBL and CII) and a ZUGFeRD PDF/A-3 embedding it, in the browser, each file directly downloadable.",
-    "inputs": [
-      {
-        "id": "number",
-        "kind": "text",
-        "label": "Invoice number"
-      },
-      {
-        "id": "seller",
-        "kind": "text",
-        "label": "Seller name"
-      },
-      {
-        "id": "buyer",
-        "kind": "text",
-        "label": "Buyer name"
-      },
-      {
-        "id": "item",
-        "kind": "text",
-        "label": "Description"
-      },
-      {
-        "id": "payment",
-        "kind": "text",
-        "label": "IBAN"
-      }
-    ],
-    "output": {
-      "label": "Invoice files",
-      "description": "Invoice total and direct UBL, CII and ZUGFeRD downloads"
-    },
-    "acceptance": [
-      {
-        "id": "example",
-        "given": {},
-        "expect": [
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "kind": "contains",
-            "value": "RE-2026-012"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "Load example"
+            "type": "nav"
           },
           {
-            "do": "assert-text",
-            "target": "[data-tool-output]",
-            "contains": "714"
+            "type": "hero"
           },
           {
-            "do": "download",
-            "target": "Download UBL",
-            "type": "xml"
+            "type": "cards"
           },
           {
-            "do": "download",
-            "target": "Download CII",
-            "type": "xml"
+            "type": "table"
           },
           {
-            "do": "download",
-            "target": "Download ZUGFeRD",
-            "type": "pdf"
+            "type": "faq"
+          },
+          {
+            "type": "footer"
           }
         ]
       }
+    },
+    "/anmelden/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "联系表单与发送反馈"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/e-rechnung-pruefen/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "variant": "核对模式设计目标：在本机读取下载的结构化发票并列出编号、总额和缺项，不代表已支持或授权新增",
+            "capability": "invoice"
+          },
+          {
+            "type": "steps"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/e-rechnung-pflichten/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "steps"
+          },
+          {
+            "type": "timeline"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/e-rechnung-aus-pdf/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "steps"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/e-rechnung-tool-kosten/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "table"
+          },
+          {
+            "type": "steps"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/xrechnung-or-zugferd/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "table"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refunds/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund-policy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/impressum/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "tool",
+                "variant": "三联文件共用一笔合计",
+                "capability": "invoice"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "steps",
+                "span": 8
+              },
+              {
+                "type": "media",
+                "span": 4
+              }
+            ]
+          },
+          {
+            "type": "table"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "steps"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "invoice",
+      "title": "Generate an invoice",
+      "jtbd": "Map the visitor's form fields (seller, buyer, line items, payment) to EN 16931 BT fields and generate an XRechnung XML (UBL and CII) and a ZUGFeRD PDF/A-3 embedding it, in the browser, each file directly downloadable.",
+      "inputs": [
+        {
+          "id": "number",
+          "kind": "text",
+          "label": "Invoice number"
+        },
+        {
+          "id": "seller",
+          "kind": "text",
+          "label": "Seller name"
+        },
+        {
+          "id": "buyer",
+          "kind": "text",
+          "label": "Buyer name"
+        },
+        {
+          "id": "item",
+          "kind": "text",
+          "label": "Description"
+        },
+        {
+          "id": "payment",
+          "kind": "text",
+          "label": "IBAN"
+        }
+      ],
+      "output": {
+        "label": "Invoice files",
+        "description": "Invoice total and direct UBL, CII and ZUGFeRD downloads"
+      },
+      "acceptance": [
+        {
+          "id": "example",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "RE-2026-012"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Load example"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "714"
+            },
+            {
+              "do": "download",
+              "target": "Download UBL",
+              "type": "xml"
+            },
+            {
+              "do": "download",
+              "target": "Download CII",
+              "type": "xml"
+            },
+            {
+              "do": "download",
+              "target": "Download ZUGFeRD",
+              "type": "pdf"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Invoice generation runs locally in your browser."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Map the visitor's form fields (seller, buyer, line items, payment) to EN 16931 BT fields and generate an XRechnung XML (UBL and CII) and a ZUGFeRD PDF/A-3 embedding it, in the browser, each file directly downloadable."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Invoice generation runs locally in your browser."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Map the visitor's form fields (seller, buyer, line items, payment) to EN 16931 BT fields and generate an XRechnung XML (UBL and CII) and a ZUGFeRD PDF/A-3 embedding it, in the browser, each file directly downloadable."],"requiresAuth":true,"requiresBilling":true},
+    "requiresAuth": true,
+    "requiresBilling": true
+  },
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "c2cab3d7edfc5f41e4592562367a47445eb9e1e41390abee49af0b1e5fca1c67",
   "assetPlan": [
-  {
-    "path": "/images/entities/multiple-invoices.svg",
-    "subject": "Invoices per run",
-    "purpose": "",
-    "alt": "Invoices per run",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "multiple-invoices",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/customer-records.svg",
-    "subject": "Saved customers",
-    "purpose": "",
-    "alt": "Saved customers",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "customer-records",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/saved-items.svg",
-    "subject": "Saved items",
-    "purpose": "",
-    "alt": "Saved items",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "saved-items",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/saved-templates.svg",
-    "subject": "Saved templates",
-    "purpose": "",
-    "alt": "Saved templates",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "saved-templates",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/local-generator.svg",
-    "subject": "E Rechnung Erstellen",
-    "purpose": "",
-    "alt": "E Rechnung Erstellen",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "local-generator",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/easybill-plans.svg",
-    "subject": "easybill",
-    "purpose": "",
-    "alt": "easybill",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "easybill-plans",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/xrechnung-format.svg",
-    "subject": "XRechnung",
-    "purpose": "",
-    "alt": "XRechnung",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "xrechnung-format",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/zugferd-format.svg",
-    "subject": "ZUGFeRD",
-    "purpose": "",
-    "alt": "ZUGFeRD",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "zugferd-format",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/multiple-invoices.svg",
+      "subject": "Invoices per run",
+      "purpose": "",
+      "alt": "Invoices per run",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "multiple-invoices",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/customer-records.svg",
+      "subject": "Saved customers",
+      "purpose": "",
+      "alt": "Saved customers",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "customer-records",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/saved-items.svg",
+      "subject": "Saved items",
+      "purpose": "",
+      "alt": "Saved items",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "saved-items",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/saved-templates.svg",
+      "subject": "Saved templates",
+      "purpose": "",
+      "alt": "Saved templates",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "saved-templates",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/local-generator.svg",
+      "subject": "E Rechnung Erstellen",
+      "purpose": "",
+      "alt": "E Rechnung Erstellen",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "local-generator",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/easybill-plans.svg",
+      "subject": "easybill",
+      "purpose": "",
+      "alt": "easybill",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "easybill-plans",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/xrechnung-format.svg",
+      "subject": "XRechnung",
+      "purpose": "",
+      "alt": "XRechnung",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "xrechnung-format",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/zugferd-format.svg",
+      "subject": "ZUGFeRD",
+      "purpose": "",
+      "alt": "ZUGFeRD",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "zugferd-format",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#80dcc5;--surface:#ffffff;--surface-alt:#e5f6f2;--text:#102e31;--accent:#005248;--on-accent:#ffffff;--line:#526e69;--radius:12px}body{font-family:'Public Sans',sans-serif;background:var(--background);color:var(--text)}.ss-tool{background:white;border-radius:var(--radius)}.ss-primary{background:var(--accent);color:white}.ss-secondary,.ss-field-control{border:2px solid var(--line);border-radius:6px;background:white;color:var(--text)}.ss-header a,.ss-tool a{overflow-wrap:anywhere}.ss-tool a{text-decoration:underline}button:hover,.ss-field-control:hover{outline:2px solid #005248}:focus-visible{outline:3px solid #102e31;outline-offset:3px}button:active{background:#102e31;color:white}.ss-field-control:active{border-color:var(--accent)}button:disabled,.ss-primary[aria-disabled=true],.ss-field-control:disabled{background:#badbd3;color:#234741;opacity:1}progress{appearance:none;background:var(--surface-alt);color:var(--accent)}progress::-webkit-progress-bar{background:var(--surface-alt)}progress::-webkit-progress-value{background:var(--accent)}progress::-moz-progress-bar{background:var(--accent)}[data-state=result] .result strong{font-variant-numeric:tabular-nums;animation:totalIn 200ms ease-out}@keyframes totalIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){[data-state=result] .result strong{animation:none}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "invoice"
+    "executableCapabilityIds": [
+      "invoice"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap"],
   "ogImage": "/images/home-form-handwriting.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Invoice",
-    "links": [
-      {
-        "label": "Create an E-Invoice",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Account access",
-        "href": "/anmelden/"
-      },
-      {
-        "label": "Check an E-Invoice",
-        "href": "/e-rechnung-pruefen/"
-      }
-    ]
-  },
-  {
-    "title": "Guides",
-    "links": [
-      {
-        "label": "Invoice from a PDF",
-        "href": "/e-rechnung-aus-pdf/"
-      },
-      {
-        "label": "Compare invoice formats",
-        "href": "/xrechnung-or-zugferd/"
-      },
-      {
-        "label": "E-Invoicing Requirements",
-        "href": "/e-rechnung-pflichten/"
-      },
-      {
-        "label": "E-Invoice Tool Costs",
-        "href": "/e-rechnung-tool-kosten/"
-      }
-    ]
-  },
-  {
-    "title": "Support",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Legal Notice",
-        "href": "/impressum/"
-      },
-      {
-        "label": "Refund Policy",
-        "href": "/refund/"
-      },
-      {
-        "label": "Refund Policy Reference",
-        "href": "/refund-policy/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "E Rechnung Erstellen refund policy reference",
-        "href": "/refunds/"
-      }
-    ]
+    {
+      "title": "Invoice",
+      "links": [
+        {
+          "label": "Create an E-Invoice",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Account access",
+          "href": "/anmelden/"
+        },
+        {
+          "label": "Check an E-Invoice",
+          "href": "/e-rechnung-pruefen/"
+        }
+      ]
+    },
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "Invoice from a PDF",
+          "href": "/e-rechnung-aus-pdf/"
+        },
+        {
+          "label": "Compare invoice formats",
+          "href": "/xrechnung-or-zugferd/"
+        },
+        {
+          "label": "E-Invoicing Requirements",
+          "href": "/e-rechnung-pflichten/"
+        },
+        {
+          "label": "E-Invoice Tool Costs",
+          "href": "/e-rechnung-tool-kosten/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Legal Notice",
+          "href": "/impressum/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        },
+        {
+          "label": "Refund Policy Reference",
+          "href": "/refund-policy/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "E Rechnung Erstellen refund policy reference",
+          "href": "/refunds/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "An independent invoice generator, not a government submission portal.",
+  "analyticsTags": {
+    "ga4": "G-LMNY443CNW",
+    "clarity": "zpw3c6l4r9",
+    "cloudflare": "6aa1168e7c18418582334f2615905a0f",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "einvoicecheck.com"
+    }
   }
-],
-  "footerNote": "An independent invoice generator, not a government submission portal."
 }

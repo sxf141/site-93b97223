@@ -8,14 +8,20 @@ const testProducts = {
   regular: 'PROD_6ssIpUxWEXPF2puWbuBGTd', 'regular-year': 'PROD_2e57FHDKsoOAdgGmp0qawK',
   batch: 'PROD_53h1QEVeaBjTPaTp80wwki', 'batch-year': 'PROD_3kJ7dtAoCwr0HJRYn7FXQr'
 };
-export function billing(env) {
+// Approval alone is not an identity. Preview checkout needs both an exact
+// configured origin and an authenticated, explicitly listed Google subject.
+export function billing(env, request, session) {
   const live = env.SHIPSITE_ENVIRONMENT === 'production';
   const merchantId = live ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID;
   const privateKey = live ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY;
   const products = live ? liveProducts : testProducts;
   const keysBound = Boolean(merchantId && privateKey);
-  const ready = keysBound && Boolean(env.WAFFO_STORE_ID && env.SHIPSITE_PROJECT_ID) && env.WAFFO_CHECKOUT_APPROVED === 'true';
-  const status = {keysBound, ready, mode: !ready ? 'setup' : live ? 'live' : 'test', project: env.SHIPSITE_PROJECT_ID, products: Object.values(products)};
+  const url = request && new URL(request.url);
+  const tester = env.SHIPSITE_ENVIRONMENT === 'preview' && url?.protocol === 'https:' &&
+    url.origin === env.WAFFO_PREVIEW_ORIGIN && !url.hostname.endsWith('.shipsite-preview.dev') &&
+    !!session?.sub && (env.WAFFO_TESTER_SUBJECTS || '').split(',').map(x=>x.trim()).includes(session.sub);
+  const ready = (live || (tester && env.WAFFO_TEST_CATALOG_VERIFIED === 'true')) && keysBound && Boolean(env.WAFFO_STORE_ID && env.SHIPSITE_PROJECT_ID) && env.WAFFO_CHECKOUT_APPROVED === 'true';
+  const status = {keysBound, ready, mode: !keysBound ? 'setup' : live ? 'live' : 'test', project: env.SHIPSITE_PROJECT_ID, products: live || env.WAFFO_TEST_CATALOG_VERIFIED === 'true' ? Object.values(products) : []};
   return {live, products, status, couponId: live ? 'CPN_6CSmgX4CoJ7lwB72oBrwVJ' : 'CPN_7OvtcqA8bb2NA5TzxdfobX', client: () => new WaffoPancake({merchantId, privateKey})};
 }
 
