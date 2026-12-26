@@ -1,19 +1,23 @@
 {
   "title": "Legal Notice | E Rechnung Erstellen",
-  "description": "Operator information and the contact route for legal notices.",
+  "description": "Read the legal notice and find the contact form for E Rechnung Erstellen.",
   "h1": "Legal Notice",
   "heroText": "E Rechnung Erstellen is an independent site run by its owner.",
   "ctas": [],
   "sections": [
     {
       "id": "contact",
-      "title": "Legal correspondence",
-      "body": "Use the [contact form](/contact/) to send a notice about the [operator’s contact information](https://www.gesetze-im-internet.de/ddg/__5.html) or another issue. Identify the page or service concerned and give a reply address."
+      "title": "Contact the operator",
+      "body": "Use the [contact form](/contact/) for notices concerning this website. Include the page address and describe the issue so the operator can identify the material in question."
     },
     {
       "id": "independence",
       "title": "Independent service",
-      "body": "The site is not a [government portal](https://www.e-rechnung-bund.de/) and is not affiliated with the providers named in its comparisons ([RechneX](https://rechnex.de/preise), for example)."
+      "body": "This site is not an official invoice submission portal and does not represent the public authorities whose invoicing guidance it links to."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
 }

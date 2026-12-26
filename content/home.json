@@ -1,144 +1,131 @@
 {
   "title": "E-Rechnung erstellen: Free tool | E Rechnung Erstellen",
-  "description": "E-Rechnung erstellen: Create an e-invoice free, one at a time. Download XRechnung or ZUGFeRD without signing in.",
-  "h1": "Create an E-Invoice (E-Rechnung erstellen)",
-  "heroText": "Create and download one e-invoice at a time, free and without an account.",
-  "ctas": [
-    {
-      "label": "Create an E-Invoice",
-      "href": "/#tool",
-      "primary": true
-    }
-  ],
+  "description": "E-Rechnung erstellen: create and download a structured invoice for free. Choose the file your buyer accepts and send it yourself.",
+  "h1": "E-Rechnung erstellen",
+  "heroText": "Create and download one e-invoice per run for free, without signing in. The free generator does not save customer details, items or templates.",
+  "ctas": [],
   "sections": [
     {
       "id": "tool",
-      "title": "Create an E-Invoice",
-      "body": "Start with the details of the sale. The form maps them to EN 16931 business terms, the standard fields used by invoicing software; your browser generates the file without uploading your invoice data. Since 1 January 2025, businesses in Germany must be able to receive e-invoices, so E-Rechnung erstellen means producing this kind of structured file rather than a plain PDF.",
+      "title": "Generate an invoice",
+      "body": "Turn your seller, buyer, line item and payment details into an invoice file. The work runs in your browser; your invoice entries are not uploaded to generate it."
+    },
+    {
+      "id": "prepare",
+      "title": "Prepare the invoice details",
+      "body": "Start with the order, the delivery record and your billing details. When the documents differ, settle the discrepancy with the buyer before treating either document as the source of truth.",
       "steps": [
         {
-          "title": "Identify both businesses",
-          "body": "Use the seller's billing details and the buyer's legal name and billing address. The billing entity may be different from the contact or branch that ordered the work."
+          "title": "Identify the billing parties",
+          "body": "Use the legal seller and the entity that owes the payment. The address where a shipment arrived may not be the address the buyer uses for invoices."
         },
         {
-          "title": "Identify the invoice",
-          "body": "Use the invoice number from your own records. Keep the date you issue the invoice distinct from the date or period when the goods or services were supplied."
+          "title": "Give the invoice its own number",
+          "body": "Use your own invoice sequence. A project code might appear on several invoices, so keep it distinct from the number that identifies this particular bill."
         },
         {
-          "title": "Describe what you supplied",
-          "body": "Give each charge its own description, quantity, unit and price. Use descriptions the buyer can match to the order or contract, especially when two charges have the same rate."
+          "title": "Separate issue and delivery dates",
+          "body": "The invoice date records when you issued the bill. Check when the goods were delivered or the work was performed rather than assuming both events took place that day."
         },
         {
-          "title": "Specify payment",
-          "body": "Use the terms agreed with the buyer. For a bank transfer, check the account details against your own records before distributing the invoice."
+          "title": "Describe each charge",
+          "body": "Use a description the buyer can match to the order. If a line covers consulting, state what work it bills and use a quantity and unit that match the agreed rate."
+        },
+        {
+          "title": "Check past payments",
+          "body": "If the customer has already paid a deposit, reconcile it with your records before deciding what remains due. Do not treat a cleared payment as a discount on the original sale."
+        },
+        {
+          "title": "Verify payment instructions",
+          "body": "Use the payment terms agreed for the order. Check the payee and account details against your records, especially if someone has requested a last-minute change by email."
         }
       ]
     },
     {
       "id": "example",
-      "title": "Work through an example",
-      "body": "Suppose a freelance editor bills a German publisher for manuscript editing and a separate style sheet. These fictional invoice items illustrate the arithmetic; the sample VAT rate is not a recommendation for your sale.",
-      "steps": [
+      "title": "Check the amounts",
+      "body": "For a sample invoice of €600 net with 19% VAT, tax is €114 and the gross total is €714. Use this as an arithmetic check, not as advice on which tax treatment applies.",
+      "items": [
         {
-          "title": "Calculate each line",
-          "body": "Enter editing as 6 hours at €80 per hour, giving €480 before VAT. Enter the style sheet as 1 deliverable at €120, giving €120 before VAT."
+          "title": "Match the price basis",
+          "body": "If the agreement quotes a tax-inclusive amount, do not enter it as the net price. That would add tax on top of an amount that already includes it."
         },
         {
-          "title": "Check the tax base",
-          "body": "Together the lines give a net total of €600. If both attract 19% VAT, the tax is €114. Compare these figures with the agreed quote, which may have been written before tax."
+          "title": "Review mixed charges",
+          "body": "When a bill covers items with different tax treatments, trace each charge back to the applicable treatment before checking the grand total. A correct-looking total can hide an error on a line."
         },
         {
-          "title": "Read the final amount",
-          "body": "With no discounts or advance payments, the invoice total and the amount due are both €714. If the buyer expected a different amount, first check whether the quoted rates included tax."
+          "title": "Investigate rounding differences",
+          "body": "If the buyer’s figures differ by a cent, compare how the order and invoice round line amounts and tax. Avoid changing a unit price just to force the totals to match."
         }
       ]
     },
     {
-      "id": "formats",
-      "title": "Choose the recipient’s format",
-      "body": "Ask which format, version and submission channel the buyer accepts. If they say only ‘electronic invoice,’ ask for their supplier instructions before issuing it.",
+      "id": "formats-and-limits",
+      "title": "Choose the delivery file",
+      "body": "The [XRechnung standard](https://www.xeinkauf.de/xrechnung) defines an electronic invoice as structured XML data. A plain PDF can be read on screen, but its visual layout alone does not supply those structured invoice fields.",
       "items": [
         {
           "title": "XRechnung",
-          "body": "Download a standalone XML file in UBL or CII. These are two ways to encode structured data. Match the syntax the buyer’s system expects rather than guessing from the file extension."
+          "body": "Download the XML in UBL or CII, the two ways of representing the invoice data. Ask which syntax the recipient accepts before choosing the file."
         },
         {
           "title": "ZUGFeRD",
-          "body": "Download a PDF/A-3 file that people can read as a PDF and software can process using its embedded XML. See the [FeRD format description](https://www.ferd-net.de/standards/zugferd), read 10 December 2026."
+          "body": "Download a PDF/A-3 with embedded invoice XML when the recipient wants a readable document that also contains structured data. See the [invoice format comparison](/xrechnung-or-zugferd/) for help choosing."
         },
         {
-          "title": "Routing reference",
-          "body": "If a public-sector recipient supplies a Leitweg-ID for routing, use it as instructed in the buyer reference. Do not substitute your own customer number or assume a purchase order number serves the same purpose."
+          "title": "Existing document",
+          "body": "If your starting point is a Word invoice or a PDF, copying the visible totals alone is not enough. See [how to work from an existing PDF](/e-rechnung-aus-pdf/) before gathering the details."
+        },
+        {
+          "title": "Public recipients",
+          "body": "For a German federal recipient, use the [federal supplier instructions](https://e-rechnung-bund.de/rechnungssteller) to identify the submission route. Do not assume that the same address or process applies to private customers."
         }
       ]
     },
     {
-      "id": "verification",
-      "title": "Check before sending",
-      "body": "Treat technical validation and recipient acceptance as separate checks. A file can pass format rules and still be rejected because it did not arrive through the required channel or did not match the buyer’s order.",
-      "steps": [
-        {
-          "title": "Check the rule set",
-          "body": "For standalone XML, use the [KoSIT XRechnung validation configuration](https://github.com/itplr-kosit/validator-configuration-xrechnung), read 10 December 2026, for the appropriate version. In a validation report, start with the failed rule and the field it names."
-        },
-        {
-          "title": "Compare the two representations",
-          "body": "For a hybrid invoice, check both the PDF container and embedded data. Compare the supplier, line amounts and payable amount across the visible document and the structured data; opening the PDF alone does not test the attachment."
-        },
-        {
-          "title": "Act on a rejection",
-          "body": "Save the rejection message. Correct the source invoice details and export again if a value was wrong. If the file passes but the portal rejects it, ask the buyer to confirm its recipient requirements."
-        }
-      ]
-    },
-    {
-      "id": "scope",
-      "title": "What happens after download",
-      "body": "You send the exported file through your buyer’s channel and keep the original in your own records. This tool does not send, receive or archive invoices. E Rechnung Erstellen is an independent site run by its owner.",
+      "id": "references",
+      "title": "Keep references distinct",
+      "body": "EN 16931 uses numbered business terms for invoice data. BT-10 identifies the buyer reference; a purchase order reference serves a different purpose.",
       "items": [
         {
-          "title": "Already have a PDF?",
-          "body": "A plain PDF lacks the structured data required by Germany’s [Federal Ministry of Finance definition](https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html), read 10 December 2026. Use the [manual entry guide](/e-rechnung-aus-pdf/) if that is your starting document."
+          "title": "Check who supplied the value",
+          "body": "Keep the exact text given by the recipient, including punctuation and leading zeros. If the buyer’s instructions do not say what to enter, ask rather than shortening or inventing a code."
         },
         {
-          "title": "Unsure what rules apply?",
-          "body": "See [German e-invoicing requirements](/e-rechnung-pflichten/) for the scope, transition periods and exceptions. The appropriate tax treatment depends on the sale and cannot be inferred from a file format."
+          "title": "Use the right workflow",
+          "body": "If your buyer requires both references in separate fields, use a workflow that can preserve both. Do not rely on this generator to export them separately."
         }
       ]
     },
     {
-      "id": "repeat",
-      "title": "For repeat billing",
-      "body": "If you bill the same clients regularly, [compare subscription plans](/pricing/) for local reuse of customer profiles, saved items and an invoice template, or for preparing a batch. The subscription pays for less repeated entry, not a better invoice file."
+      "id": "delivery",
+      "title": "Review and send",
+      "body": "Downloading creates a file for you to send; it does not deliver the invoice to your customer. Keep track of which copy you submit so you can find it if the buyer asks about it later.",
+      "steps": [
+        {
+          "title": "Check the downloaded file",
+          "body": "Compare the invoice number, currency and amount due against your billing records. Then [check the e-invoice file](/e-rechnung-pruefen/) before sending it through the recipient’s channel."
+        },
+        {
+          "title": "Distinguish the two checks",
+          "body": "A technical check is not proof that the buyer has registered the invoice against the order. Check the recipient’s confirmation or ask their accounts payable team if the status is unclear."
+        },
+        {
+          "title": "Retain the actual submission",
+          "body": "Keep the file you sent and any submission receipt with the order. If the recipient asks for a correction, identify the original invoice before producing a replacement."
+        }
+      ]
     },
     {
-      "id": "create",
+      "id": "repeat-work",
+      "title": "Reduce repeated entry",
+      "body": "If entering the same billing details again is the slow part of your work, [compare invoice plans](/pricing/) for saved details and batch generation."
+    },
+    {
+      "id": "finish",
       "title": "Create your invoice",
-      "body": "[Return to the invoice form](/#tool)."
-    },
-    {
-      "id": "buyer-format-decision",
-      "title": "XRechnung or ZUGFeRD? Read the buyer’s delivery instructions",
-      "body": "“Upload an XRechnung XML file to our portal” means choose XRechnung. “Email us a ZUGFeRD PDF with embedded invoice XML” means choose ZUGFeRD, not a plain PDF."
-    },
-    {
-      "id": "ask-buyer-format",
-      "title": "When the request just says “send an e-invoice”",
-      "body": "Ask: “Which invoice format and profile do you accept, and where should I send the file?” Once confirmed, enter the invoice details in the form above and download the matching format."
-    }
-  ],
-  "faq": [
-    {
-      "question": "What should I check if the buyer paid a deposit?",
-      "answer": "Check whether the deposit belongs to this specific invoice and has already been booked. Keep the charge for the work and the amount still due distinct. If you are unsure how to account for the payment or its VAT, ask your accountant before issuing the invoice."
-    },
-    {
-      "question": "What if the buyer needs an extra copy?",
-      "answer": "Mark it as a copy and keep the original invoice number so the buyer can identify it as the same bill rather than a second charge."
-    },
-    {
-      "question": "What does E-Rechnung erstellen mean?",
-      "answer": "E-Rechnung erstellen is German for creating an electronic invoice: producing a structured file such as XRechnung or ZUGFeRD that the buyer's software can process without anyone retyping it. On this page, E-Rechnung erstellen is free and needs no account; the file is generated in your browser."
+      "body": "[Generate invoice](/#tool)"
     }
   ],
   "schema": {
@@ -147,38 +134,14 @@
       {
         "@type": "SoftwareApplication",
         "name": "E Rechnung Erstellen",
-        "url": "https://site.example/",
+        "url": "https://einvoicecheck.com/",
         "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web browser"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What should I check if the buyer paid a deposit?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Check whether the deposit belongs to this specific invoice and has already been booked. Keep the charge for the work and the amount still due distinct. If you are unsure how to account for the payment or its VAT, ask your accountant before issuing the invoice."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What if the buyer needs an extra copy?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Mark it as a copy and keep the original invoice number so the buyer can identify it as the same bill rather than a second charge."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What does E-Rechnung erstellen mean?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "E-Rechnung erstellen is German for creating an electronic invoice: producing a structured file such as XRechnung or ZUGFeRD that the buyer's software can process without anyone retyping it. On this page, E-Rechnung erstellen is free and needs no account; the file is generated in your browser."
-            }
-          }
-        ]
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
       }
     ]
   }

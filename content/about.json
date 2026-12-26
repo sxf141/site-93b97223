@@ -1,39 +1,46 @@
 {
   "title": "About E Rechnung Erstellen",
-  "description": "Find out who runs E Rechnung Erstellen and how the invoice generator makes downloadable files.",
+  "description": "Learn how this independent site creates invoice files and how to report an invoice generation issue.",
   "h1": "About E Rechnung Erstellen",
-  "heroText": "E Rechnung Erstellen is for freelancers and small businesses that need to issue structured invoices without adopting an accounting suite.",
-  "ctas": [
-    {
-      "label": "Create an e-invoice",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "We help suppliers turn billing details into a file a customer’s accounts payable system can read.",
+  "ctas": [],
   "sections": [
     {
       "id": "method",
-      "title": "From details to file",
-      "body": "The generator maps seller, buyer, item and payment details to EN 16931 fields in your browser. Download XRechnung XML in UBL or CII, or a ZUGFeRD PDF/A-3 with embedded invoice data."
+      "title": "How invoices are made",
+      "body": "The [invoice generator](/) reads the billing details you enter, places them in standard invoice fields and returns a downloadable file. It runs in your browser, so use that browser to save the result before leaving."
     },
     {
-      "id": "scope",
-      "title": "Sending stays with you",
-      "body": "The generator does not deliver the invoice or confirm acceptance. Check the recipient requirements before sending the file."
+      "id": "boundaries",
+      "title": "What stays with you",
+      "body": "The generator does not decide which tax treatment applies to your sale or file the invoice with a public portal."
     },
     {
       "id": "operator",
       "title": "Who runs the site",
-      "body": "E Rechnung Erstellen is an independent site run by its owner. [Write to the owner](/contact/) with product questions."
+      "body": "E Rechnung Erstellen is an independent site run by its owner. It is not affiliated with the brands it names; to report an issue, use the [contact form](/contact/) and describe the result you expected without sending confidential billing details."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "About E Rechnung Erstellen",
-    "publisher": {
-      "@type": "Organization",
-      "name": "E Rechnung Erstellen"
-    }
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://einvoicecheck.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "About",
+            "item": "https://einvoicecheck.com/about/"
+          }
+        ]
+      }
+    ]
   }
 }

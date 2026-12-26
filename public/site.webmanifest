@@ -4,8 +4,8 @@
   "description": "Create and download an XRechnung or ZUGFeRD invoice in your browser without uploading invoice data.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#9ed9de",
-  "theme_color": "#9ed9de",
+  "background_color": "#80dcc5",
+  "theme_color": "#80dcc5",
   "icons": [
     {
       "src": "/favicon.svg",

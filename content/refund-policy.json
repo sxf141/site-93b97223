@@ -1,19 +1,23 @@
 {
   "title": "Refund Policy Reference | E Rechnung Erstellen",
-  "description": "Find the current refund policy and distinguish a billing request from an invoice correction.",
+  "description": "Find the refund policy and the information to include with a billing request.",
   "h1": "Refund Policy Reference",
-  "heroText": "The [current refund policy](/refund/) explains how to request a refund for a purchase from E Rechnung Erstellen.",
+  "heroText": "Use the [Refund Policy](/refund/) to check the terms that apply to your purchase.",
   "ctas": [],
   "sections": [
     {
-      "id": "renewals",
-      "title": "Future renewals",
-      "body": "If your goal is to stop future charges, ask about cancellation rather than assuming a refund request also cancels your plan."
+      "id": "billing-request",
+      "title": "Ask about a charge",
+      "body": "Write through the [contact form](/contact/) with the charge date, plan name and receipt reference. Do not include your full card number or send an invoice issued to your customer."
     },
     {
-      "id": "client-payments",
-      "title": "Payments from clients",
-      "body": "If the payment was made by your client to you, handle the refund with that client through your own payment process."
+      "id": "operator",
+      "title": "Site operator",
+      "body": "E Rechnung Erstellen is an independent site run by its owner."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
 }

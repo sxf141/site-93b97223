@@ -1,46 +1,26 @@
 {
-  "title": "Account access | E Rechnung Erstellen",
-  "description": "Create an invoice without an account.",
+  "title": "E Rechnung Erstellen account access",
+  "description": "Sign in to your account or use the free invoice generator without signing in.",
   "h1": "Account access",
-  "heroText": "No account is needed to create and download a single invoice.",
+  "heroText": "Sign in with the Google account you use for your paid plan.",
   "ctas": [
     {
-      "label": "Create a free invoice",
-      "href": "/",
-      "primary": true
+      "label": "Sign in with Google",
+      "href": "/anmelden/",
+      "primary": true,
+      "action": "google_login"
     }
   ],
   "sections": [
     {
-      "id": "access",
-      "title": "Working on this device",
-      "body": "Open the [free invoice generator](/) and enter the seller and buyer details. Download the finished invoice before leaving the page."
+      "id": "account-help",
+      "title": "Trouble signing in",
+      "body": "If the wrong Google account opens, choose the account you used for the purchase. If access still fails, [contact support](/contact/) with the account address and the error text."
     },
     {
-      "id": "purchase",
-      "title": "Restore a purchase",
-      "body": "If access is still missing, [contact support](/contact/) with the purchase reference, not your invoice or card details."
-    },
-    {
-      "id": "device",
-      "title": "Using another device?",
-      "body": "Invoice data stays in the browser where you entered it. Read the [privacy policy](/privacy/) for details."
-    },
-    {
-      "id": "operator",
-      "title": "Site operator",
-      "body": "E Rechnung Erstellen is an independent site run by its owner."
+      "id": "guest-use",
+      "title": "Creating one invoice",
+      "body": "You can [create an invoice for free](/) without an account. Review [paid plan details](/pricing/) if you need to compare options for repeat work."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "headline": "Sign In",
-    "url": "https://site.example/anmelden/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "E Rechnung Erstellen"
-    }
-  },
-  "faq": []
+  ]
 }

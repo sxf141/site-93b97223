@@ -1,25 +1,24 @@
 {
-  "title": "Cookie Policy — E Rechnung Erstellen",
-  "description": "Cookie Policy for E Rechnung Erstellen: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for E Rechnung Erstellen. Practices change only after this page is updated.",
+  "title": "E Rechnung Erstellen cookies and local storage",
+  "description": "Understand what cookies and local storage are and how to inspect or clear browser data for this site.",
+  "h1": "Cookies and local storage",
+  "heroText": "Cookies and local storage are ways a website can keep information in your browser. You can review that information from your browser settings.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "browser-storage",
+      "title": "How storage differs",
+      "body": "A cookie can be sent with a request to the site that set it. Local storage keeps values in the browser and does not send them automatically with requests."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "manage-storage",
+      "title": "Review or clear data",
+      "body": "Search your browser settings for site data and look for einvoicecheck.com. Clearing site data can sign you out or remove information kept in that browser; it does not delete your downloaded invoice files."
+    },
+    {
+      "id": "storage-questions",
+      "title": "Questions about data",
+      "body": "Read the [privacy policy](/privacy/) for support messages and personal data requests. For a browser storage question, [contact support](/contact/) and include your browser and what you were doing."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-10"
-  }
+  ]
 }

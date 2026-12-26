@@ -1,46 +1,55 @@
 {
   "title": "E Rechnung Erstellen support and contact",
-  "description": "Write to E Rechnung Erstellen about an invoice file, a feature, a payment or a privacy request.",
-  "h1": "Contact and support",
-  "heroText": "Use the form to tell the owner what happened and what you need help with.",
+  "description": "Contact support about an invoice export, a billing question, or a privacy request.",
+  "h1": "Contact support",
+  "heroText": "Use the form to send your message. Include a reply address and choose the details below that match your question.",
   "ctas": [],
   "sections": [
     {
-      "id": "message",
+      "id": "none",
       "title": "What to include",
-      "body": "Use sample data instead of sending a real invoice or bank details.",
+      "body": "Use sample data when reporting an invoice problem. Do not include passwords, bank details, or a customer's full invoice.",
       "items": [
         {
-          "title": "File problem",
-          "body": "Give the export format, sample input, actual result and expected result. For example, show which VAT amount you expected and which amount appeared."
+          "title": "Export problem",
+          "body": "Name the format, such as CII or ZUGFeRD. Give the steps, the result you expected, and any error text. For a missing field, include its label, such as BT-13."
         },
         {
           "title": "Feature request",
-          "body": "Describe the invoicing task you could not finish and how you handle it now."
+          "body": "Describe the invoice task you cannot finish and what you need the exported file to contain."
         },
         {
-          "title": "Payment question",
-          "body": "Include your purchase reference and the charge date. For a disputed payment, see the [refund request instructions](/refunds/)."
+          "title": "Account or billing",
+          "body": "Include the account address and, for a charge, the date and receipt reference. See the [refund policy](/refund/) for what to include in a refund request."
         },
         {
           "title": "Privacy request",
-          "body": "Tell us what information the request concerns and what you want done. See the [privacy policy](/privacy/)."
+          "body": "Describe what you want to access, correct, or delete. Read the [privacy policy](/privacy/) before sending identifying details."
         }
       ]
     },
     {
-      "id": "scope",
-      "title": "Questions for your recipient",
-      "body": "Ask your customer or authority to confirm its delivery address and submission rules. This form cannot send an invoice to them or provide tax advice."
+      "id": "response",
+      "title": "What to expect",
+      "body": "There is no guaranteed response time. If a buyer has not supplied its Leitweg-ID, ask the buyer's invoicing contact; support cannot assign routing values or approve invoices for recipients."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Contact and support",
-    "publisher": {
-      "@type": "Organization",
-      "name": "E Rechnung Erstellen"
-    }
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://einvoicecheck.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Contact",
+        "item": "https://einvoicecheck.com/contact/"
+      }
+    ]
   }
 }

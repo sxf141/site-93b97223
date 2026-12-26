@@ -1,52 +1,67 @@
 {
-  "title": "Invoice from a PDF | E Rechnung Erstellen",
-  "description": "Use a PDF as a reference to enter the invoice data by hand and reconcile the new file.",
-  "h1": "Invoice from a PDF",
-  "heroText": "Use the PDF as a reference and enter its data by hand. E Rechnung Erstellen does not extract data from uploads.",
-  "ctas": [],
+  "title": "E-Rechnung aus PDF: Manual entry | E Rechnung Erstellen",
+  "description": "E-Rechnung aus PDF: use an existing invoice as a reference, enter its details by hand and check the structured export.",
+  "h1": "E-Rechnung aus PDF: Invoice from a PDF",
+  "heroText": "For E-Rechnung aus PDF, use your PDF as a reference and enter the invoice details by hand. The generator does not import PDFs or read scanned pages for you.",
+  "ctas": [
+    {
+      "label": "Enter invoice details",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "reenter",
-      "title": "Re-enter the invoice",
-      "body": "Start with the original invoice and relevant order. Ask the recipient which format they require before making the replacement.",
+      "id": "source",
+      "title": "Start with the source",
+      "body": "First decide whether your PDF is a draft, an issued invoice or a scan. If it has already been issued, confirm with your billing team how to handle the replacement so the customer does not book it twice.",
       "steps": [
         {
-          "title": "Transfer the parties",
-          "body": "Copy the legal names and billing addresses, and compare them against current customer records. If the PDF is a scan, read the original carefully rather than relying on guessed characters."
+          "title": "Identify the parties",
+          "body": "Use the legal names and billing addresses, not the delivery address or the name of the person who placed the order. Check the tax identifier against your records. [Section 14 of the VAT Act](https://www.gesetze-im-internet.de/ustg_1980/__14.html) lists the standard invoice particulars."
         },
         {
-          "title": "Enter the lines",
-          "body": "Record quantities, units and unit prices separately."
+          "title": "Separate the dates",
+          "body": "Write down the invoice issue date and the date the goods or services were supplied. For a service period, consult the contract or delivery record rather than assuming the PDF filename gives the correct dates."
         },
         {
-          "title": "Reconcile the balance",
-          "body": "Compare discounts, taxes and payments with the PDF. If the [e-invoice generator](/) lacks a field you need, stop and use a tool that supports it. Never change a unit price to force the balance to match."
+          "title": "Resolve ambiguous text",
+          "body": "If a scan is unreadable, use the original order or accounting record to confirm the values. Check similar-looking characters in account numbers and identifiers before copying them. Do not fill a missing value with a guess."
         }
       ]
     },
     {
-      "id": "balance-example",
-      "title": "Worked example: calculating the balance due",
-      "body": "Check each figure by hand. The 19% VAT rate is illustrative.",
+      "id": "worked-example",
+      "title": "Rebuild the line items",
+      "body": "Enter each line using the quantity, unit and unit price shown in the source. Treat the worked example below as arithmetic, not a recommendation for which tax rate to apply.",
       "steps": [
         {
-          "title": "Net amount: 4 × €25 = €100",
-          "body": "If the line shows €400, replace the line total in the unit price field with the price for one unit."
+          "title": "Calculate net amounts",
+          "body": "A draft bills two units at €120 net each plus one service at €60 net. Enter the two items separately. The invoice should show €300 net, rather than using the gross amount as a line price."
         },
         {
-          "title": "Gross amount: €119",
-          "body": "Add €19 in VAT to the net amount before deducting any payments."
-        },
-        {
-          "title": "Amount due: €89",
-          "body": "Subtract the buyer’s €30 payment from the gross amount. If the PDF already shows this balance due, don’t subtract the payment again. A balance of €59 means you deducted it twice."
+          "title": "Compare the tax",
+          "body": "If both lines carry 19% VAT in this example, the tax totals €57 and the gross comes to €357. If the source has different rates or a discount, reconcile each group separately before exporting."
         }
       ]
     },
     {
-      "id": "release",
-      "title": "Avoid duplicate billing",
-      "body": "If the PDF has already been sent, agree with the buyer how to identify the replacement before circulating it. Use the [file check guide](/e-rechnung-pruefen/) for the release review."
+      "id": "handoff",
+      "title": "Check before sending",
+      "body": "Use the [download checklist](/e-rechnung-pruefen/) to catch entry errors. Confirm the recipient’s preferred delivery method and use the [format comparison](/xrechnung-or-zugferd/) if they have not specified a file type."
+    },
+    {
+      "id": "operator",
+      "title": "Site operator",
+      "body": "E Rechnung Erstellen is an independent site run by its owner."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "author": {
+      "@type": "Organization",
+      "name": "E Rechnung Erstellen"
+    }
+  }
 }

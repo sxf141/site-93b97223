@@ -1,115 +1,73 @@
 {
-  "title": "German B2B E-Invoicing: When Is a PDF Still Allowed?",
-  "description": "Check Germany’s 2026–2028 e-invoicing deadlines by supply date, the €800,000 turnover threshold for 2027 and when you need the buyer’s consent.",
-  "h1": "E-Invoicing Requirements (E-Rechnung Pflichten)",
-  "heroText": "Use this ‘E-Rechnung Pflichten’ guide to decide when a German domestic business sale needs a structured invoice. Start with the transaction and the date of supply, not the date you happen to issue the invoice.",
-  "ctas": [],
+  "title": "E-Rechnung Pflichten: German B2B | E Rechnung Erstellen",
+  "description": "E-Rechnung Pflichten: check Germany’s B2B e-invoicing requirements and when the transition rules still allow an ordinary PDF.",
+  "h1": "E-Rechnung Pflichten: E-Invoicing Requirements",
+  "heroText": "For E-Rechnung Pflichten, first distinguish receiving from issuing. A domestic business should be able to receive structured invoices, even if it can still issue other invoices under a transition rule. An ordinary PDF is not a structured invoice.",
+  "ctas": [
+    {
+      "label": "Create a structured invoice",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "scope",
-      "title": "Classify the transaction",
-      "body": "The German domestic business rules concern transactions between businesses established in Germany. Start with the [Federal Ministry of Finance FAQ](https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html) for the scope and exceptions.",
-      "steps": [
+      "title": "Identify the transaction",
+      "body": "For a business purchase, check whether both parties are established in Germany and whether the invoice concerns the buyer’s business. [Section 14 of the VAT Act](https://www.gesetze-im-internet.de/ustg_1980/__14.html) defines the scope, including which establishment counts.",
+      "items": [
         {
-          "title": "Identify the buyer",
-          "body": "Separate domestic sales to businesses from consumer sales and work for public authorities. A public buyer can require its own submission channel or supplier reference, so check the contract rather than assuming the private-sector rules settle delivery."
+          "title": "Private customer",
+          "body": "Do not apply the domestic business-to-business format rule simply because the seller is a business. Determine whether the buyer is purchasing for their business before using the domestic transition dates."
         },
         {
-          "title": "Check the exception",
-          "body": "Small-value invoices up to €250, tickets and invoices issued by small businesses under the small-business VAT regime are examples of exceptions to mandatory issuance. Do not treat an issuance exception as an exemption from handling incoming structured files."
+          "title": "Public customer",
+          "body": "Check the contracting authority’s own process. The [federal issuing guidance](https://www.e-rechnung-bund.de/en/e-invoicing-for-invoice-issuers) sets out routing and submission rules for federal recipients; it is not a universal procedure for every local authority."
         }
       ]
     },
     {
-      "id": "timing",
-      "title": "Apply the transition dates",
-      "body": "[Section 27 of the German VAT Act](https://www.gesetze-im-internet.de/ustg_1980/__27.html) sets the transitional rules. The key questions are when you made the supply and what the issuer’s prior-year turnover was.",
+      "id": "transition",
+      "title": "Check the transition dates",
+      "body": "[Section 27(38) of the VAT Act](https://www.gesetze-im-internet.de/ustg_1980/__27.html) sets the issuing transition. An ordinary PDF used under these provisions requires the recipient’s consent.",
       "steps": [
         {
-          "title": "Supplies through 2026",
-          "body": "The general transition allows other invoices for supplies made through 31 December 2026. An electronic invoice in a non-structured format, such as a plain PDF, requires the recipient’s consent when relying on this rule."
+          "title": "Transactions through 2026",
+          "body": "For covered transactions carried out in 2025 or 2026, the general transition allows paper invoices or, with consent, another electronic format. Use the date the transaction was carried out rather than assuming the invoice date alone settles the question."
         },
         {
-          "title": "Supplies in 2027",
-          "body": "Issuers whose preceding-year turnover was no more than €800,000 may send a plain PDF with the buyer’s consent through 31 December 2027. A separate transition applies to qualifying electronic data interchange. Check the statutory conditions if you rely on that route."
+          "title": "Transactions in 2027",
+          "body": "For a 2027 transaction, the turnover exception applies if the issuer’s total turnover in the preceding calendar year did not exceed €800,000. The statute also provides a separate temporary rule for certain electronic data interchange invoices."
         },
         {
-          "title": "Supplies from 2028",
-          "body": "The transition ends for covered transactions. For example, a regular domestic B2B supply in February 2028 cannot use a plain PDF just because the same customer accepted one the previous year."
+          "title": "Transactions from 2028",
+          "body": "The general transition has ended for these transactions. Check if your case falls outside the scope or under a separate exception before relying on any non-structured format."
         }
       ]
     },
     {
-      "id": "january",
-      "title": "Which date counts if you invoice in January 2027?",
-      "body": "For the E-Rechnungspflicht 2027, check the delivery note or service completion record. The supply date determines which transition applies. The date you send the invoice also matters: each concession has a deadline."
+      "id": "example",
+      "title": "Apply the turnover test",
+      "body": "Suppose a German supplier with €780,000 in 2026 turnover completes a covered service in February 2027. The turnover transition can allow an ordinary PDF if the buyer agrees. At €820,000, that exception would not apply."
     },
     {
-      "id": "delivery",
-      "title": "December delivery vs January delivery: same invoice date",
-      "body": "You invoice two ordinary domestic B2B deliveries on 15 January 2027. For goods delivered on 18 December 2026, the general transition ended on 31 December. The 2027 turnover concession does not cover that December supply. Use a structured invoice. For goods delivered on 8 January 2027, check the turnover test below. Assume no exceptions or special EDI arrangements."
-    },
-    {
-      "id": "turnover",
-      "title": "2026 turnover: €800,000 vs €800,001",
-      "body": "For the January delivery, use the supplier’s [statutory total turnover](https://www.gesetze-im-internet.de/ustg_1980/__19.html), not the order value. At the limit, the supplier still qualifies. Just €1 more puts the supplier over the limit. Send a structured invoice even if the buyer would accept a PDF."
-    },
-    {
-      "id": "buyer",
-      "title": "Can the buyer still ask for a structured file?",
-      "body": "Yes. If the purchase order specifies XRechnung, check the agreed terms before sending a PDF. A tax concession does not override a contractual format requirement. [Compare XRechnung and ZUGFeRD](/xrechnung-or-zugferd/) to match the file to the buyer’s instructions."
-    },
-    {
-      "id": "confirm",
-      "title": "What if the buyer hasn’t given you a supplier number?",
-      "body": "A missing supplier number (Lieferantennummer) doesn’t mean you need to apply for a Leitweg-ID. Even when an e-invoice is mandatory, the buyer tells you which reference to use to route it.",
-      "table": {
-        "columns": [
-          "Reference",
-          "Who provides it and what it does"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Supplier number (Lieferantennummer)",
-              "The buyer assigns this number to identify you in their supplier records."
-            ]
-          },
-          {
-            "cells": [
-              "Buyer reference (BT-10)",
-              "The buyer provides a reference, such as the code for the team that reviews your invoice."
-            ]
-          },
-          {
-            "cells": [
-              "Leitweg-ID",
-              "The public authority gives you this routing ID. Enter it in BT-10 so the invoice reaches the right office."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "business-order",
-      "title": "Business order: check which reference the buyer needs",
-      "body": "Check the delivery date and invoicing instructions against the purchase order. If the buyer hasn’t assigned you a supplier number, don’t invent one. Ask their accounts payable team which format they expect and which buyer reference to enter. XRechnung requires a buyer reference in BT-10."
-    },
-    {
-      "id": "public-order",
-      "title": "Public order: confirm the routing details",
-      "body": "Check the authority’s submission instructions to see whether it requires a Leitweg-ID. Copy the ID into BT-10 exactly as supplied, including every hyphen. Confirm which portal or address to use as well. The Leitweg-ID doesn’t replace those delivery instructions."
-    },
-    {
-      "id": "handoff",
-      "title": "What to ask before creating the invoice",
-      "body": "“Could you confirm the buyer reference (including the Leitweg-ID if applicable), any supplier number you’ve assigned us, the invoice format you need and how we should send the file?”\n\nDecide who on your team will record the reason for any rejection and send the corrected invoice to the same accounts payable contact.\n\nOnce the buyer confirms the requirements, [open the invoice generator](/). Fill in “Seller details” first. Under “Buyer details”, enter the confirmed reference or Leitweg-ID in “Buyer reference (optional)”. Add the invoice line and payment details, then generate and download the format the buyer requested: XRechnung or ZUGFeRD."
+      "id": "operator",
+      "title": "Site operator",
+      "body": "E Rechnung Erstellen is an independent site run by its owner."
     }
   ],
   "faq": [
     {
-      "question": "Which part of a hybrid invoice should I retain?",
-      "answer": "Keep the structured data in its original form. The [Ministry FAQ](https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html) explains why keeping only a printout does not satisfy storage requirements for the structured part."
+      "question": "Which structured format should I choose?",
+      "answer": "Ask what the recipient can accept. The [format comparison](/xrechnung-or-zugferd/) explains which file goes with each request."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "author": {
+      "@type": "Organization",
+      "name": "E Rechnung Erstellen"
+    }
+  }
 }

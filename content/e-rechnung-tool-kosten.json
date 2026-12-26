@@ -1,119 +1,103 @@
 {
   "title": "E-Rechnung Tool Kosten: Compare | E Rechnung Erstellen",
-  "description": "E-Rechnung Tool Kosten: compare free creation, pay-per-file PDF conversion and subscriptions by the work you need done.",
-  "h1": "E-Invoice Tool Costs (E-Rechnung Tool Kosten)",
-  "heroText": "Comparing ‘E-Rechnung Tool Kosten’? RechneX offers an advantage if your starting point is a stack of existing PDFs: it sells conversion. E Rechnung Erstellen is a fit when you want to enter invoice data and download the result for free.",
-  "ctas": [],
+  "description": "E-Rechnung Tool Kosten: compare a browser invoice generator with easybill and decide when a subscription pays for itself.",
+  "h1": "E-Rechnung Tool Kosten: Compare costs",
+  "heroText": "Comparing E-Rechnung Tool Kosten? Start with how you issue invoices. Consider easybill when you need a broader invoicing workflow; for occasional manual entry and a direct download, start with the free generator.",
+  "ctas": [
+    {
+      "label": "Create an invoice for free",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "compare",
-      "title": "What you pay for",
-      "body": "The [RechneX price list](https://rechnex.de/preise) was checked on 10 December 2026. Compare prices in their stated currencies and match each offer to the same starting material before weighing the totals.",
+      "id": "comparison",
+      "title": "Compare what you buy",
+      "body": "Match the service to the work you need done each month. Refer to [generator pricing](/pricing/) for the current terms of the paid plans.",
       "table": {
-        "caption": "RechneX by job",
+        "caption": "Invoice tool costs by workflow",
         "columns": [
-          "Job",
-          "Price",
-          "What you get"
+          "Option",
+          "Cost basis",
+          "Choose it when"
         ],
         "rows": [
           {
             "cells": [
-              "Create and check occasionally",
-              "€0",
-              "1 manual invoice and 50 technical checks per day"
+              "E Rechnung Erstellen",
+              "Free generator; paid Repeat and Batch plans",
+              "You enter invoice data directly and want to download the result."
             ],
-            "status": "working",
-            "recordKey": "rechnex-free",
-            "evidenceRefs": [
-              "ev_290"
-            ],
-            "observedAt": "2026-12-10",
-            "sourceUrl": "https://rechnex.de/preise"
+            "status": "unconfirmed",
+            "recordKey": "local-generator",
+            "observedAt": "2026-12-26",
+            "sourceUrl": "https://einvoicecheck.com/pricing/"
           },
           {
             "cells": [
-              "Convert a PDF once",
-              "€3.99 per invoice",
-              "One conversion without a subscription"
+              "easybill",
+              "Free plan and paid subscriptions with monthly or yearly billing",
+              "You want to compare a broader set of invoicing plans."
             ],
             "status": "working",
-            "recordKey": "rechnex-conversion",
+            "recordKey": "easybill-plans",
             "evidenceRefs": [
-              "ev_290"
+              "ev_325"
             ],
-            "observedAt": "2026-12-10",
-            "sourceUrl": "https://rechnex.de/preise"
-          },
-          {
-            "cells": [
-              "Convert and validate routinely",
-              "€19 per month or €149 per year",
-              "Pro includes PDF batch upload for up to 10 files per run"
-            ],
-            "status": "working",
-            "recordKey": "rechnex-pro",
-            "evidenceRefs": [
-              "ev_290"
-            ],
-            "observedAt": "2026-12-10",
-            "sourceUrl": "https://rechnex.de/preise"
+            "observedAt": "2026-12-26",
+            "sourceUrl": "https://easybill.de/pricing"
           }
         ],
-        "lastCheckedAt": "2026-12-10"
+        "lastCheckedAt": "2026-12-26"
       }
     },
     {
-      "id": "choose",
-      "title": "Price your own workload",
-      "body": "Compare [Repeat and Batch plans](/pricing/) if your bottleneck is rebuilding the same customer and product details or preparing several invoices in one run. Count that work separately from the cost of digitising old files.",
+      "id": "measure",
+      "title": "Measure your repeat work",
+      "body": "Time one ordinary invoice from opening the customer record to handing over the file. Include lookups and corrections, not just how fast the export downloads.",
       "steps": [
         {
-          "title": "What will you have to enter again?",
-          "body": "Suppose Linden Studio bills Hafen Books twice. Both businesses keep the same name and address. That’s eight fields you could reuse: name, street, postcode and city for each business."
+          "title": "Separate repeat entry",
+          "body": "Note which data you typed again: addresses, product descriptions or payment terms. If your orders use unique descriptions and amounts, saving an item list may save less time than it would for a standard catalogue."
         },
         {
-          "title": "Try a second order from the same buyer",
-          "body": "Order FIN-41: two hours of proofreading on 3 March, invoice LS-101. Order FIN-42: five hours of proofreading on 17 March, invoice LS-102. Use the same hourly rate for both.\n\nOpen the [homepage invoice generator](/) for each order. Enter the seller, buyer and transaction details, then generate and download each invoice. Time the second order from first entry through review of the download. Compare starting from scratch with reusing details."
+          "title": "Count peak runs",
+          "body": "Look at the day you send the most invoices, not only the monthly total. Ten invoices spread over ten days create a different bottleneck from ten invoices that must go to buyers on the same afternoon."
         },
         {
-          "title": "Count retyped fields and corrections separately",
-          "body": "On the second order, count only unchanged fields you typed again. If you retyped just the buyer’s name and address, that’s four. The new reference, hours, invoice number and date are new work. Fixing a stale FIN-41 is one correction. If corrections take two of the three minutes you saved, you save one minute per invoice."
-        },
-        {
-          "title": "Check which limit matters",
-          "body": "A daily limit matters if you need to clear a backlog by Friday. A per-run limit matters when you want to produce several files together. Neither number tells you how many PDF pages can be converted."
-        },
-        {
-          "title": "Account for switching",
-          "body": "Ask what happens to the customer and item records you rely on if you change services. Keep a separate budget for moving those records or re-entering them, especially if prices change after your first term."
+          "title": "Estimate the break-even point",
+          "body": "If a service saves ten minutes each week and that time is worth $30 per hour to you, four weeks save about $20 of work. Subtract any review time the new process adds before using that estimate."
         }
       ]
     },
     {
-      "id": "test",
-      "title": "Which takes less work once you include corrections?",
-      "body": "Include your time when comparing the cost of e-invoicing tools. Converting a PDF saves typing, but fixing errors can eat up those savings. Time each method from the start until you’ve checked the final file. Record the minutes spent on corrections separately.",
-      "steps": [
+      "id": "total-cost",
+      "title": "Check the total bill",
+      "body": "Before committing, compare the amount charged at checkout, the renewal rate and whether tax is included. If the supplier bills in another currency, compare the amount you expect to see on your statement.",
+      "items": [
         {
-          "title": "Try both methods on the same two-page invoice",
-          "body": "First, ask the recipient which format, reference and delivery method they require. Choose a typical invoice with line items that span two pages.\n\nConvert the PDF using a conversion service. Then enter the same invoice by hand in a form that supports all its lines. Work from the original PDF so you don’t copy any conversion errors."
+          "title": "Test an exception",
+          "body": "Try the kind of order that usually slows you down. A repeat customer with a new billing entity is a better test than a template you could complete from memory."
         },
         {
-          "title": "Include the time spent fixing the page break",
-          "body": "If the converter merges the last item on page one with the first on page two, keep the timer running while you separate them and download the corrected file. Include that time in the conversion total."
-        },
-        {
-          "title": "When does manual entry make sense?",
-          "body": "If several lines are missing or you keep having to match amounts to the right items, entering the invoice by hand may be faster. If every item is correct and only the reference is missing, one correction may be enough.\n\nThe homepage generator doesn’t convert PDFs. For a single-line invoice, [enter the line item by hand on the homepage](/), then generate and download the e-invoice in the required format."
+          "title": "Budget for rejections",
+          "body": "Include the time to diagnose an invoice refused by a buyer. The [download checklist](/e-rechnung-pruefen/) shows what to verify before sending the file."
         }
       ]
+    },
+    {
+      "id": "operator",
+      "title": "Site operator",
+      "body": "E Rechnung Erstellen is an independent site run by its owner."
     }
   ],
-  "faq": [
-    {
-      "question": "What if I only need a technical check?",
-      "answer": "Compare validation separately from creation. A subscription for reusable customer records will not fix a rejected file; start with the [file check guide](/e-rechnung-pruefen/) to work out what the rejection means."
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "author": {
+      "@type": "Organization",
+      "name": "E Rechnung Erstellen"
     }
-  ]
+  }
 }

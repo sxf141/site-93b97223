@@ -1,83 +1,96 @@
 {
-  "title": "XRechnung or ZUGFeRD? Which File to Send",
-  "description": "Choose XRechnung XML or a ZUGFeRD PDF based on your buyer’s submission rules. See two realistic examples and learn what to check before sending.",
-  "h1": "XRechnung or ZUGFeRD? Which file should you send?",
-  "heroText": "Send the file your buyer’s receiving system asks for. Before you export, confirm the accepted format and version, the XML syntax or PDF profile, the submission channel, and which references go in which fields. If the buyer only says “send an e-invoice,” reply: “Which format and version do you accept? Which syntax or profile should I use, what references belong in which fields, and what’s the correct portal or inbox?”",
+  "title": "XRechnung or ZUGFeRD? Which file | E Rechnung Erstellen",
+  "description": "XRechnung or ZUGFeRD? Compare standalone XML with a hybrid PDF and choose the file your recipient can process.",
+  "h1": "XRechnung or ZUGFeRD? Compare formats",
+  "heroText": "XRechnung or ZUGFeRD? Send the format the recipient names. Pick XRechnung for a request for standalone XRechnung XML. Pick a suitable ZUGFeRD profile when the recipient accepts a hybrid file and needs a PDF they can read.",
   "ctas": [
     {
-      "label": "Open the invoice creator",
+      "label": "Create the invoice file",
       "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "compare-formats",
-      "title": "Which file fits the buyer’s workflow?",
-      "body": "Creator access: free for a single invoice, with no account required. Use the format control on the invoice you’ve entered; switch the export choice rather than starting the invoice over.",
-      "items": [
+      "id": "comparison",
+      "title": "Compare invoice formats",
+      "body": "The [KoSIT standard overview](https://xeinkauf.de/xrechnung) explains how EN 16931 defines the core invoice data. The container and the profile affect what the receiving system can process.",
+      "table": {
+        "caption": "What the recipient receives",
+        "columns": [
+          "Format",
+          "File contents",
+          "What to confirm"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "XRechnung",
+              "Structured XML in UBL or CII syntax",
+              "Ask which syntax and specification version the receiving channel supports."
+            ],
+            "status": "working",
+            "recordKey": "xrechnung-format",
+            "evidenceRefs": [
+              "ev_326"
+            ],
+            "observedAt": "2026-12-26",
+            "sourceUrl": "https://xeinkauf.de/xrechnung"
+          },
+          {
+            "cells": [
+              "ZUGFeRD",
+              "A readable PDF with structured invoice data embedded",
+              "Confirm the accepted profile and version rather than relying on the PDF extension."
+            ],
+            "status": "working",
+            "recordKey": "zugferd-format",
+            "evidenceRefs": [
+              "ev_329"
+            ],
+            "observedAt": "2026-12-26",
+            "sourceUrl": "https://www.e-rechnung-bund.de/en/e-invoicing-for-invoice-issuers"
+          }
+        ],
+        "lastCheckedAt": "2026-12-26"
+      }
+    },
+    {
+      "id": "request",
+      "title": "Read the buyer’s request",
+      "body": "Look at the purchase order and invoice instructions together. If they disagree, ask accounts payable which requirement applies to this order and keep the reply with the invoice record.",
+      "steps": [
         {
-          "title": "XRechnung — standalone XML",
-          "body": "**What you get:** A structured file for direct import, not a PDF attachment. **Choose it when:** The receiving system expects XML. **Watch for:** XRechnung can use UBL or CII. Both are XML, so the filename extension won’t tell you which syntax you have. See [KoSIT’s XRechnung documentation](https://xeinkauf.de/xrechnung/)."
+          "title": "Clarify vague descriptions",
+          "body": "If the buyer says “send an e-invoice,” ask for the exact format and submission route. Ask whether they need a portal upload, an email attachment or another channel. Do not infer the channel from the file extension."
         },
         {
-          "title": "ZUGFeRD — hybrid PDF/A-3",
-          "body": "**What you get:** A readable invoice with structured XML embedded in the same file. **Choose it when:** The buyer accepts a hybrid and wants a document staff can open without an XML viewer. **Watch for:** Neither the `.pdf` extension nor the ZUGFeRD label establishes EN 16931 conformance. FeRD defines distinct profiles, including MINIMUM and BASIC WL; neither is a substitute for the EN 16931 profile. See [FeRD’s ZUGFeRD specification and profile documentation](https://www.ferd-net.de/)."
+          "title": "Check public-sector conditions",
+          "body": "The [federal issuer guidance](https://www.e-rechnung-bund.de/en/e-invoicing-for-invoice-issuers) explains when alternatives to XRechnung may be used for federal customers. Confirm both the applicable rules and the receiving portal’s terms before assuming a hybrid file will be accepted."
         },
         {
-          "title": "A plain PDF is not a structured e-invoice",
-          "body": "Being able to read an invoice on screen does not mean software can import its invoice data. The [German Finance Ministry’s e-invoicing FAQ](https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html) explains the distinction and excludes ZUGFeRD’s MINIMUM and BASIC WL profiles from the formats it identifies as meeting the German VAT e-invoice requirements."
+          "title": "Deliver one requested file",
+          "body": "If an accounts payable team wants a visual copy in addition to its import file, label the copy as such and verify how they want it delivered. Unlabelled duplicates can create a second invoice record."
         }
       ]
     },
     {
-      "id": "public-sector-example",
-      "title": "Public-sector example: upload to a supplier portal",
-      "body": "Fictional buyer instruction: “Upload XRechnung XML in UBL to our supplier portal and put the Leitweg-ID from your order in the buyer reference.”",
-      "items": [
-        {
-          "title": "Put the routing reference in the right field",
-          "body": "Copy the exact Leitweg-ID from the order into the buyer reference field. Don’t substitute the purchase-order number or leave the routing ID only in a note. If the order has no Leitweg-ID or lists conflicting IDs, ask procurement which one to use for that order rather than guessing from a previous invoice."
-        },
-        {
-          "title": "Check the export before uploading",
-          "body": "Select XRechnung and check that the output is UBL in a version the portal accepts. If the format control doesn’t show those details, use the validation report to identify them. Send the standalone `.xml` file. If the export uses the wrong syntax, renaming it won’t help: you need a new export in the requested syntax."
-        }
-      ]
+      "id": "check",
+      "title": "Keep the file intact",
+      "body": "Do not print a hybrid invoice to a new PDF before sending it. That can drop the embedded data. Use the [download checklist](/e-rechnung-pruefen/) to inspect the file, and see the [e-invoicing requirements guide](/e-rechnung-pflichten/) if you are unsure whether structured data is required."
     },
     {
-      "id": "private-buyer-example",
-      "title": "Private buyer example: email accounts payable",
-      "body": "Fictional buyer instruction: “Email one ZUGFeRD PDF using the EN 16931 profile to accounts payable and include our purchase-order number.”",
-      "items": [
-        {
-          "title": "Work from the order",
-          "body": "Suppose Linden Studio is billing Hafen Books for two hours of proofreading on 3 March. Enter the seller and buyer details, invoice number LS-101, the service and its date, the hours, the agreed hourly rate, and the applicable VAT treatment. Put FIN-41 in the purchase-order reference. If it’s unclear whether the buyer also wants that number in the email subject, ask accounts payable to confirm before sending."
-        },
-        {
-          "title": "Check the downloaded file, not a printout",
-          "body": "Choose ZUGFeRD in the format control and download the result. Inspect the embedded XML to verify that it declares the requested profile and carries FIN-41 as the purchase-order reference, not just as visible text. Attach the original hybrid `.pdf`. Printing to PDF can keep the invoice looking the same while dropping the embedded data the buyer needs to import."
-        }
-      ]
-    },
-    {
-      "id": "pre-send-check",
-      "title": "Before sending: check the invoice, then the file",
-      "body": "Run through these checks on the actual download. If you change anything in the invoice form, check the replacement file rather than relying on the previous report.",
-      "items": [
-        {
-          "title": "Reconcile the amounts and invoice details",
-          "body": "Match the invoice number and each line’s description, quantity and rate against your records. For the proofreading example, the net line amount should be twice the agreed hourly rate. Check the VAT category and amount, then reconcile the net, tax and gross totals. On a hybrid invoice, compare those details in the visible page and the XML. If they disagree, correct the invoice and export it again before sending."
-        },
-        {
-          "title": "Read the validation report",
-          "body": "Use the [e-invoice checking guide](/e-rechnung-pruefen/) to inspect the file. In the report, look for the detected syntax or profile, the ruleset and version applied, and any failed rules or warnings. An error should point you toward a field or rule to investigate. Read warnings as well: even if they don’t stop a technical pass, they may flag something your buyer checks separately."
-        },
-        {
-          "title": "Treat buyer acceptance as a separate check",
-          "body": "A technical pass means the file met the rules the validator applied. It doesn’t show that the buyer matched it to an open order or routed it to the right team. Keep the submission receipt if the channel provides one. If the invoice is rejected, get the buyer’s rejection reason before changing the file: an order-matching problem calls for a different fix than a failed format rule."
-        }
-      ]
+      "id": "operator",
+      "title": "Site operator",
+      "body": "E Rechnung Erstellen is an independent site run by its owner."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "author": {
+      "@type": "Organization",
+      "name": "E Rechnung Erstellen"
+    }
+  }
 }
