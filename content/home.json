@@ -7,125 +7,125 @@
   "sections": [
     {
       "id": "tool",
-      "title": "Generate an invoice",
-      "body": "Turn your seller, buyer, line item and payment details into an invoice file. The work runs in your browser; your invoice entries are not uploaded to generate it."
+      "title": "From order to download",
+      "body": "Start with the business issuing the invoice. The editor uses your entries in this browser to calculate the total and prepare the files. It does not upload your invoice to a server."
     },
     {
       "id": "prepare",
-      "title": "Prepare the invoice details",
-      "body": "Start with the order, the delivery record and your billing details. When the documents differ, settle the discrepancy with the buyer before treating either document as the source of truth.",
+      "title": "What to have ready",
+      "body": "Put the accepted order alongside the delivery record. If they disagree, confirm what the buyer approved before you enter a charge.",
       "steps": [
         {
-          "title": "Identify the billing parties",
-          "body": "Use the legal seller and the entity that owes the payment. The address where a shipment arrived may not be the address the buyer uses for invoices."
+          "title": "Name both parties",
+          "body": "Under Seller details, use the name and address you trade under. In Buyer details, copy the billing entity from the order. A delivery address or a contact at a branch may not be the legal recipient."
         },
         {
-          "title": "Give the invoice its own number",
-          "body": "Use your own invoice sequence. A project code might appear on several invoices, so keep it distinct from the number that identifies this particular bill."
+          "title": "Reserve an invoice number",
+          "body": "Check your sales records for the next unused number. Keep any prefix and leading zeros so that a payment quoting that number will match your records."
         },
         {
-          "title": "Separate issue and delivery dates",
-          "body": "The invoice date records when you issued the bill. Check when the goods were delivered or the work was performed rather than assuming both events took place that day."
+          "title": "Check the dates",
+          "body": "Use the date on which you issue the invoice. If you are billing for work completed last month, identify the service period in the description. Where a separate structured delivery date is required, use a system with that field."
         },
         {
-          "title": "Describe each charge",
-          "body": "Use a description the buyer can match to the order. If a line covers consulting, state what work it bills and use a quantity and unit that match the agreed rate."
+          "title": "Describe the work",
+          "body": "In Charges, enter a single item, the quantity delivered and the net price per unit. Include enough detail for someone who did not place the order to match the work to it."
         },
         {
-          "title": "Check past payments",
-          "body": "If the customer has already paid a deposit, reconcile it with your records before deciding what remains due. Do not treat a cleared payment as a discount on the original sale."
+          "title": "Account for advances",
+          "body": "Check the account for deposits or credits already applied. This editor has no deduction field. If the remaining balance differs from the gross charge, prepare the invoice in a system that can record the adjustment."
         },
         {
-          "title": "Verify payment instructions",
-          "body": "Use the payment terms agreed for the order. Check the payee and account details against your records, especially if someone has requested a last-minute change by email."
+          "title": "Confirm the terms",
+          "body": "In Payment, use the agreed payment period and specify when it starts. For example, “14 days after receipt” may give a different deadline from “14 days after issue”."
         }
       ]
     },
     {
       "id": "example",
-      "title": "Check the amounts",
-      "body": "For a sample invoice of €600 net with 19% VAT, tax is €114 and the gross total is €714. Use this as an arithmetic check, not as advice on which tax treatment applies.",
+      "title": "Check the calculation",
+      "body": "In the example, Studio Nord bills Atelier West for six units of design consultation at €100 each. Multiplying first gives €600 net. At 19% VAT the tax is €114, bringing the invoice to €714.",
       "items": [
         {
-          "title": "Match the price basis",
-          "body": "If the agreement quotes a tax-inclusive amount, do not enter it as the net price. That would add tax on top of an amount that already includes it."
+          "title": "Net or gross?",
+          "body": "If the agreed unit price is €119 including 19% VAT, the net entry is €100. Entering €119 would charge tax on top of a price that already includes it."
         },
         {
-          "title": "Review mixed charges",
-          "body": "When a bill covers items with different tax treatments, trace each charge back to the applicable treatment before checking the grand total. A correct-looking total can hide an error on a line."
+          "title": "More than one rate?",
+          "body": "The rate you enter applies to the whole line. Do not combine charges at different rates or substitute an average. Use an invoicing system that shows each taxable amount separately."
         },
         {
-          "title": "Investigate rounding differences",
-          "body": "If the buyer’s figures differ by a cent, compare how the order and invoice round line amounts and tax. Avoid changing a unit price just to force the totals to match."
+          "title": "A cent out?",
+          "body": "Compare the quantity and price with the order before editing tax. Check whether the buyer rounded each unit or waited until the full line had been calculated."
         }
       ]
     },
     {
       "id": "formats-and-limits",
-      "title": "Choose the delivery file",
-      "body": "The [XRechnung standard](https://www.xeinkauf.de/xrechnung) defines an electronic invoice as structured XML data. A plain PDF can be read on screen, but its visual layout alone does not supply those structured invoice fields.",
+      "title": "Which file goes to the buyer?",
+      "body": "Check the submission instructions before choosing a download. The [XRechnung specification](https://www.xeinkauf.de/xrechnung) describes the structured data a receiving system expects. A readable printout is not evidence that the required data is present.",
       "items": [
         {
           "title": "XRechnung",
-          "body": "Download the XML in UBL or CII, the two ways of representing the invoice data. Ask which syntax the recipient accepts before choosing the file."
+          "body": "Send the XML file when the receiving system asks for XRechnung. Keep its extension intact and check the required version, syntax and business rules before submitting it."
         },
         {
           "title": "ZUGFeRD",
-          "body": "Download a PDF/A-3 with embedded invoice XML when the recipient wants a readable document that also contains structured data. See the [invoice format comparison](/xrechnung-or-zugferd/) for help choosing."
+          "body": "Choose the hybrid PDF when the buyer accepts embedded invoice data. Inspect the XML attachment as well as the visible page. Keep the original download because printing to PDF can remove the attachment."
         },
         {
-          "title": "Existing document",
-          "body": "If your starting point is a Word invoice or a PDF, copying the visible totals alone is not enough. See [how to work from an existing PDF](/e-rechnung-aus-pdf/) before gathering the details."
+          "title": "An existing PDF",
+          "body": "If you have only a visual copy, follow the [manual entry guide](/e-rechnung-aus-pdf/). A new filename or a scan cannot supply the structured fields. Use the ordinary PDF download for visual review."
         },
         {
-          "title": "Public recipients",
-          "body": "For a German federal recipient, use the [federal supplier instructions](https://e-rechnung-bund.de/rechnungssteller) to identify the submission route. Do not assume that the same address or process applies to private customers."
+          "title": "A public contract",
+          "body": "Read the contracting authority’s instructions for routing, required identifiers and the submission portal. This editor does not collect every field a public buyer may require or certify the file for acceptance."
         }
       ]
     },
     {
       "id": "references",
-      "title": "Keep references distinct",
-      "body": "EN 16931 uses numbered business terms for invoice data. BT-10 identifies the buyer reference; a purchase order reference serves a different purpose.",
+      "title": "Buyer reference or order number?",
+      "body": "The buyer reference (BT-10) routes an invoice inside the receiving organisation. A purchase order reference (BT-13) identifies the purchase. The values can be different even when they come from the same order.",
       "items": [
         {
-          "title": "Check who supplied the value",
-          "body": "Keep the exact text given by the recipient, including punctuation and leading zeros. If the buyer’s instructions do not say what to enter, ask rather than shortening or inventing a code."
+          "title": "Ask who receives the bill",
+          "body": "For example, the buyer might specify AP-WEST for routing and PO-014 for the order. Enter AP-WEST as the buyer reference. If the instructions give only an order number, ask the buyer what belongs in the routing field."
         },
         {
-          "title": "Use the right workflow",
-          "body": "If your buyer requires both references in separate fields, use a workflow that can preserve both. Do not rely on this generator to export them separately."
+          "title": "Check for separate fields",
+          "body": "The editor provides one reference field. If both identifiers must appear in distinct XML elements, use a workflow that supports both. Do not join them with a slash or use a payment note as a substitute."
         }
       ]
     },
     {
       "id": "delivery",
-      "title": "Review and send",
-      "body": "Downloading creates a file for you to send; it does not deliver the invoice to your customer. Keep track of which copy you submit so you can find it if the buyer asks about it later.",
+      "title": "Before you send",
+      "body": "Downloading a file leaves delivery to you. Check the final version against the buyer’s instructions before sending it through the agreed channel.",
       "steps": [
         {
-          "title": "Check the downloaded file",
-          "body": "Compare the invoice number, currency and amount due against your billing records. Then [check the e-invoice file](/e-rechnung-pruefen/) before sending it through the recipient’s channel."
+          "title": "Open the actual download",
+          "body": "Check the number, parties and total in the file you will attach, particularly if you made several drafts. For a hybrid document compare the visible and embedded amounts."
         },
         {
-          "title": "Distinguish the two checks",
-          "body": "A technical check is not proof that the buyer has registered the invoice against the order. Check the recipient’s confirmation or ask their accounts payable team if the status is unclear."
+          "title": "Run the required checks",
+          "body": "Use the [invoice checklist](/e-rechnung-pruefen/) to separate technical validation from purchase approval. A validator cannot tell whether the buyer authorised the hours you billed."
         },
         {
-          "title": "Retain the actual submission",
-          "body": "Keep the file you sent and any submission receipt with the order. If the recipient asks for a correction, identify the original invoice before producing a replacement."
+          "title": "Keep the submission record",
+          "body": "Retain the exact file sent and the portal receipt or delivery confirmation. If the recipient rejects the submission, keep the error report with that version so you can reproduce the problem."
         }
       ]
     },
     {
       "id": "repeat-work",
-      "title": "Reduce repeated entry",
-      "body": "If entering the same billing details again is the slow part of your work, [compare invoice plans](/pricing/) for saved details and batch generation."
+      "title": "Billing the same customer again?",
+      "body": "Use the [plan comparison](/pricing/) to check how many customers, items and templates you can reuse and how many invoices fit in one batch."
     },
     {
       "id": "finish",
       "title": "Create your invoice",
-      "body": "[Generate invoice](/#tool)"
+      "body": "[Generate invoice](#invoice-editor)"
     }
   ],
   "schema": {

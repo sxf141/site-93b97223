@@ -13,8 +13,8 @@
   "sections": [
     {
       "id": "comparison",
-      "title": "Compare what you buy",
-      "body": "Match the service to the work you need done each month. Refer to [generator pricing](/pricing/) for the current terms of the paid plans.",
+      "title": "What does the price cover?",
+      "body": "Try the [free generator](/) with one typical order. Then compare [plan prices](/pricing/) with the cost of a wider invoicing service such as [easybill](https://easybill.de/pricing). Check whether you need the extra features before you count them as savings.",
       "table": {
         "caption": "Invoice tool costs by workflow",
         "columns": [
@@ -54,35 +54,35 @@
     },
     {
       "id": "measure",
-      "title": "Measure your repeat work",
-      "body": "Time one ordinary invoice from opening the customer record to handing over the file. Include lookups and corrections, not just how fast the export downloads.",
+      "title": "Time one billing run",
+      "body": "Start the clock when you look up the order. Stop when the buyer’s file is ready to send, including the time you spent checking the download.",
       "steps": [
         {
-          "title": "Separate repeat entry",
-          "body": "Note which data you typed again: addresses, product descriptions or payment terms. If your orders use unique descriptions and amounts, saving an item list may save less time than it would for a standard catalogue."
+          "title": "Mark repeated fields",
+          "body": "Count how often you enter the same address, hourly rate or service description. A saved item helps with a standard maintenance fee, but less with work you describe differently on every invoice."
         },
         {
-          "title": "Count peak runs",
-          "body": "Look at the day you send the most invoices, not only the monthly total. Ten invoices spread over ten days create a different bottleneck from ten invoices that must go to buyers on the same afternoon."
+          "title": "Check your busiest day",
+          "body": "Ten invoices on the last Friday of the month can hold up a payment run. The same ten spread across four weeks may be easy to prepare individually."
         },
         {
-          "title": "Estimate the break-even point",
-          "body": "If a service saves ten minutes each week and that time is worth $30 per hour to you, four weeks save about $20 of work. Subtract any review time the new process adds before using that estimate."
+          "title": "Price the time saved",
+          "body": "At $30 an hour, ten minutes saved each week is worth $20 over four weeks. If reviewing the batch takes an extra ten minutes in total, the saving falls to $15 before subscription fees."
         }
       ]
     },
     {
       "id": "total-cost",
-      "title": "Check the total bill",
-      "body": "Before committing, compare the amount charged at checkout, the renewal rate and whether tax is included. If the supplier bills in another currency, compare the amount you expect to see on your statement.",
+      "title": "Estimate the renewal cost",
+      "body": "Use the full renewal price for your ongoing budget. Allow for tax and exchange rates, and check the amount due today if you choose annual billing.",
       "items": [
         {
-          "title": "Test an exception",
-          "body": "Try the kind of order that usually slows you down. A repeat customer with a new billing entity is a better test than a template you could complete from memory."
+          "title": "Try a changed order",
+          "body": "Can you update a customer’s billing entity without losing the details you need for other orders? Time that correction too."
         },
         {
-          "title": "Budget for rejections",
-          "body": "Include the time to diagnose an invoice refused by a buyer. The [download checklist](/e-rechnung-pruefen/) shows what to verify before sending the file."
+          "title": "Allow for rejections",
+          "body": "Use the [file checklist](/e-rechnung-pruefen/) before delivery. A single missing buyer reference can cost more time to resolve than you saved on entry."
         }
       ]
     },

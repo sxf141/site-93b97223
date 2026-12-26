@@ -14,13 +14,13 @@
   "sections": [
     {
       "id": "account-help",
-      "title": "Trouble signing in",
-      "body": "If the wrong Google account opens, choose the account you used for the purchase. If access still fails, [contact support](/contact/) with the account address and the error text."
+      "title": "Find your plan",
+      "body": "Choose the Google account you used at checkout. If the plan still looks wrong, [contact support](/contact/) with the date and receipt reference. Leave out your password and card number."
     },
     {
       "id": "guest-use",
-      "title": "Creating one invoice",
-      "body": "You can [create an invoice for free](/) without an account. Review [paid plan details](/pricing/) if you need to compare options for repeat work."
+      "title": "Working without an account",
+      "body": "You can [create an invoice for free](/) and download all three formats without signing in. [Compare plans](/pricing/) if you need to reuse customers or prepare a batch."
     }
   ]
 }

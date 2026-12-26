@@ -7,18 +7,18 @@
   "sections": [
     {
       "id": "method",
-      "title": "How invoices are made",
-      "body": "The [invoice generator](/) reads the billing details you enter, places them in standard invoice fields and returns a downloadable file. It runs in your browser, so use that browser to save the result before leaving."
+      "title": "From a charge to a file",
+      "body": "The [invoice generator](/) takes the parties, dates and charges you enter in your browser. It calculates net, VAT and total amounts from the line items. Download XRechnung XML for a structured submission, ZUGFeRD for a PDF with embedded data or a plain PDF for reading."
     },
     {
       "id": "boundaries",
-      "title": "What stays with you",
-      "body": "The generator does not decide which tax treatment applies to your sale or file the invoice with a public portal."
+      "title": "What you decide",
+      "body": "Confirm the tax treatment and ask the buyer which format and reference to use. The editor does not submit invoices to a portal or guarantee acceptance. Use the [file checklist](/e-rechnung-pruefen/) before delivery."
     },
     {
       "id": "operator",
       "title": "Who runs the site",
-      "body": "E Rechnung Erstellen is an independent site run by its owner. It is not affiliated with the brands it names; to report an issue, use the [contact form](/contact/) and describe the result you expected without sending confidential billing details."
+      "body": "E Rechnung Erstellen is an independent site run by its owner. It is not affiliated with the brands it names. [Contact the operator](/contact/) to report an error or suggest a change."
     }
   ],
   "schema": {

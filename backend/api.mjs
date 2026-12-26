@@ -113,59 +113,91 @@ function minutePeriod(date = new Date()) {
 }
 
 // --- plans ---------------------------------------------------------------
-// Sales are paused (publicSalesAllowed: false), so no tier can be bought:
-// everyone is free, and the metered PDF import needs Pro (20 per month).
-const PLAN_LIMITS = {
-  free: { pdf_imports: { per_month: 0 } },
-  pro: { pdf_imports: { per_month: 20 } },
-};
-
-// The plans catalog mirrors the approved pricing contract exactly:
-// Free $0; Pro $9/month, first month $1; Pro $90/year (billed yearly).
 const PLAN_CATALOG = {
-  free: {
-    billing_period: "none",
-    price_usd: 0,
-    limits: { metered_units_per_month: 0, pdf_imports: PLAN_LIMITS.free.pdf_imports },
-    entitlements: [
-      "XRechnung-Erstellung im Browser — ohne Anmeldung, Daten verlassen das Gerät nicht",
-      "Zeilenweiser Validierungsbericht gegen EN 16931",
-    ],
-  },
-  pro: {
-    billing_period: "month",
-    price_usd: 9,
-    most_popular: true,
-    intro_offer: { first_period_price_usd: 1, first_time_customers_only: true, label: "Erster Monat $1 für Neukunden" },
-    limits: {
-      metered_units_per_month: 20,
-      batch_files_per_upload: 10,
-      cloud_archive_invoices: 200,
-      pdf_imports: PLAN_LIMITS.pro.pdf_imports,
+  "free": {
+    "id": "free",
+    "name": "Free",
+    "billing_period": "none",
+    "price_usd": 0,
+    "limits": {
+      "invoices_per_run": 1,
+      "saved_customers": 0,
+      "saved_items": 0,
+      "saved_templates": 0
     },
-    entitlements: [
-      "20 Cloud-Konvertierungen pro Monat",
-      "Stapelupload von bis zu 10 PDFs auf einmal",
-      "Cloud-Archiv für 200 Rechnungen",
-    ],
+    "entitlements": [
+      "Create and download one invoice per run. No saved details."
+    ]
   },
-  "pro-annual": {
-    billing_period: "year",
-    price_usd: 90,
-    annual_of: "pro",
-    shown_as: "$7.50 pro Monat, rund 17% gespart",
-    limits: {
-      metered_units_per_month: 20,
-      batch_files_per_upload: 10,
-      cloud_archive_invoices: 200,
-      pdf_imports: PLAN_LIMITS.pro.pdf_imports,
+  "regular": {
+    "id": "regular",
+    "name": "Repeat",
+    "billing_period": "month",
+    "price_usd": 9,
+    "limits": {
+      "invoices_per_run": 1,
+      "saved_customers": 50,
+      "saved_items": 100,
+      "saved_templates": 10
     },
-    entitlements: [
-      "20 Cloud-Konvertierungen pro Monat",
-      "Stapelupload von bis zu 10 PDFs auf einmal",
-      "Cloud-Archiv für 200 Rechnungen — $90 pro Jahr, jährlich abgerechnet",
+    "entitlements": [
+      "Bill regular customers without retyping their details.",
+      "1 invoice per run, 50 customer profiles, 100 saved items, 10 saved templates."
     ],
+    "intro_offer": {
+      "kind": "first_period_price",
+      "price_usd": 4.5,
+      "label": "$4.50 for the first month for new customers, then $9 monthly"
+    }
   },
+  "regular-year": {
+    "id": "regular-year",
+    "name": "Repeat",
+    "billing_period": "year",
+    "price_usd": 90,
+    "limits": {
+      "invoices_per_run": 1,
+      "saved_customers": 50,
+      "saved_items": 100,
+      "saved_templates": 10
+    },
+    "entitlements": [
+      "Bill regular customers without retyping their details.",
+      "1 invoice per run, 50 customer profiles, 100 saved items, 10 saved templates."
+    ]
+  },
+  "batch": {
+    "id": "batch",
+    "name": "Batch",
+    "billing_period": "month",
+    "price_usd": 15,
+    "limits": {
+      "invoices_per_run": 25,
+      "saved_customers": 200,
+      "saved_items": 500,
+      "saved_templates": 30
+    },
+    "entitlements": [
+      "Prepare several invoices at once instead of one by one.",
+      "25 invoices per run, 200 customer profiles, 500 saved items, 30 saved templates."
+    ]
+  },
+  "batch-year": {
+    "id": "batch-year",
+    "name": "Batch",
+    "billing_period": "year",
+    "price_usd": 150,
+    "limits": {
+      "invoices_per_run": 25,
+      "saved_customers": 200,
+      "saved_items": 500,
+      "saved_templates": 30
+    },
+    "entitlements": [
+      "Prepare several invoices at once instead of one by one.",
+      "25 invoices per run, 200 customer profiles, 500 saved items, 30 saved templates."
+    ]
+  }
 };
 
 // --- handlers ------------------------------------------------------------
@@ -336,14 +368,12 @@ async function handleAuthLogout(request, env) {
 
 async function handlePayPlan(request, env) {
   const session = await sessionFromRequest(env, request).catch(() => null);
-  const free = { paid: false, plan: "free", limits: PLAN_LIMITS.free };
-  if (!session) return json(free);
-  const used = await usedInPeriod(env, session.sub, monthPeriod()).catch(() => 0);
-  return json({
-    ...free,
-    used: { pdf_imports: used },
-    plans: PLAN_CATALOG,
-  });
+  const row = session ? await subscription(env, session.sub) : null;
+  const tier = row?.tier;
+  const expires = typeof row?.paid_until === 'number' ? row.paid_until * (row.paid_until < 1e12 ? 1000 : 1) : Date.parse(row?.paid_until);
+  const plan = row && expires > Date.now() && Object.hasOwn(PLAN_CATALOG,tier) ? tier : 'free';
+  const storageKey = plan === 'free' ? null : 'invoices:'+await sha256Hex(JSON.stringify([env.SHIPSITE_PROJECT_ID,session.sub]));
+  return json({ paid: plan !== 'free', plan, limits: PLAN_CATALOG[plan].limits, plans: PLAN_CATALOG },200,storageKey ? {'X-Invoice-Library':storageKey} : {});
 }
 
 // --- pdf import (Pro, metered, Gemini Flash on the owner's key) -----------
@@ -414,7 +444,7 @@ async function handlePdfImportUsage(request, env) {
   if (!session) return json({ error: "unauthenticated" }, 401);
   let used = 0;
   if (env.DB) used = await usedInPeriod(env, session.sub, monthPeriod()).catch(() => 0);
-  return json({ tier: "free", used, limit: PLAN_LIMITS.free.pdf_imports.per_month });
+  return json({ tier: "free", used, limit: 0 });
 }
 
 // --- payments -------------------------------------------------------------
@@ -426,6 +456,7 @@ async function handleCheckout(request, env) {
   const url = new URL(request.url);
   const tier = url.searchParams.get('plan');
   const payment = billing(env);
+  if (!payment.status.ready) return paymentRedirect('/pricing/');
   if (!Object.hasOwn(payment.products, tier)) return json({error:'unknown_plan'}, 400);
   const session = await sessionFromRequest(env, request);
   if (!session) {
@@ -435,10 +466,26 @@ async function handleCheckout(request, env) {
   try {
     const previous = await subscription(env, session.sub);
     const options = checkoutOptions(env, session, tier, previous, url.origin);
-    const {checkoutUrl} = await payment.client().checkout.authenticated.create(options);
+    const ref = crypto.randomUUID();
+    const mode = payment.live ? 'prod' : 'test';
+    const plan = PLAN_CATALOG[tier];
+    const cents = options.couponId ? 450 : plan.price_usd * 100;
+    options.orderMerchantExternalId = ref;
+    options.metadata.order_ref = ref;
+    options.successUrl += '?ref=' + ref;
+    options.allowPromotionCodes = false;
+    await env.DB.prepare(`INSERT INTO billing_orders(ref,project,store,mode,buyer,product,tier,period,currency,cents,coupon,created_at)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`).bind(ref,env.SHIPSITE_PROJECT_ID,options.storeId,mode,session.sub,options.productId,tier,plan.billing_period,'USD',cents,options.couponId ?? null,new Date().toISOString()).run();
+    const {checkoutUrl, sessionId} = await payment.client().checkout.authenticated.create(options);
+    if (!sessionId || new URL(checkoutUrl).protocol !== 'https:') throw new Error('Incomplete checkout');
+    const digest = await sha256Hex(JSON.stringify([mode,options.storeId,ref]));
+    await env.DB.batch([
+      env.DB.prepare('UPDATE billing_orders SET session_id=? WHERE ref=?').bind(sessionId,ref),
+      env.DB.prepare('INSERT INTO shipsite_events (id,name,path,props,occurred_at) VALUES (?,?,?,?,?)').bind('start_'+digest,'checkout_started','/pricing/',JSON.stringify({provider:'waffo',tier,order_id:digest,site_version_id:env.SHIPSITE_EVENT_VERSION}),new Date().toISOString())
+    ]);
     return paymentRedirect(checkoutUrl);
   } catch {
-    return json({error:'checkout_unavailable'}, 502);
+    return paymentRedirect('/pricing/?checkout=unavailable');
   }
 }
 
@@ -482,20 +529,41 @@ async function handlePayWebhook(request, env) {
 // subscription or provider order identifiers as analytics properties.
 export async function recordPaidCheckout(event, env, mode) {
   const d = event?.data;
-  if (event?.storeId !== env.WAFFO_STORE_ID || event?.mode !== mode ||
-      event.eventType !== "subscription.payment_succeeded" ||
-      d?.periodNumber !== 1 || d.paymentStatus !== "succeeded" ||
-      typeof d.chargedAmount !== "string" || !/^\d+(?:\.\d+)?$/.test(d.chargedAmount) || Number(d.chargedAmount) <= 0 ||
-      d.productMetadata?.shipsite_project_id !== env.SHIPSITE_PROJECT_ID ||
-      d.productMetadata?.shipsite_tier_id !== "pro" || typeof d.orderId !== "string" || !d.orderId) {
-    return json({ received: true });
+  const ack = () => json({received:true});
+  if (event?.storeId !== env.WAFFO_STORE_ID || event.mode !== mode ||
+      !d?.orderMerchantExternalId || typeof d.orderId !== 'string' || !d.orderId ||
+      !d.merchantProvidedBuyerIdentity || d.currency !== 'USD') return ack();
+  const order = await env.DB.prepare(`SELECT * FROM billing_orders WHERE ref=? AND project=? AND store=? AND mode=? AND buyer=? AND session_id IS NOT NULL`)
+    .bind(d.orderMerchantExternalId,env.SHIPSITE_PROJECT_ID,event.storeId,mode,d.merchantProvidedBuyerIdentity).first();
+  if (!order || (order.order_id && order.order_id !== d.orderId)) return ack();
+  for (const meta of [d.productMetadata,d.orderMetadata]) {
+    if (meta && ((meta.shipsite_project_id && meta.shipsite_project_id !== order.project) ||
+      (meta.shipsite_tier_id && meta.shipsite_tier_id !== order.tier) || (meta.order_ref && meta.order_ref !== order.ref))) return ack();
   }
-  if (!env.DB) return json({ error: "storage_unavailable" }, 503);
-  await ensureSchema(env);
-  const id = await sha256Hex(JSON.stringify([mode, event.storeId, d.orderId]));
-  await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING")
-    .bind(`checkout_${id}`, "checkout_completed", "/", JSON.stringify({ tier: "pro" }), event.timestamp).run();
-  return json({ received: true });
+  const plan = PLAN_CATALOG[order.tier];
+  if (!plan || order.period !== plan.billing_period || order.product !== billing(env).products[order.tier] ||
+      (d.productId && d.productId !== order.product) || d.productMetadata?.shipsite_tier_id !== order.tier ||
+      d.productMetadata?.shipsite_project_id !== order.project || order.currency !== d.currency) return ack();
+  const digest = await sha256Hex(JSON.stringify([mode,order.store,order.ref]));
+  const id = await sha256Hex(JSON.stringify([mode,order.store,d.orderId]));
+  const now = new Date().toISOString();
+  const log = (name,amount,key=id) => env.DB.prepare(`INSERT OR IGNORE INTO shipsite_events(id,name,path,props,occurred_at) SELECT ?,?,?,?,? FROM billing_orders WHERE ref=? AND order_id=?`)
+    .bind(name+'_'+key,name,'/pricing/',JSON.stringify({tier:order.tier,provider:'waffo',order_id:digest,amount_usd:amount,site_version_id:env.SHIPSITE_EVENT_VERSION}),now,order.ref,d.orderId);
+  const until = Date.parse(d.currentPeriodEnd);
+  const cents = d.periodNumber === 1 ? order.cents : plan.price_usd * 100;
+  if (event.eventType !== 'subscription.payment_succeeded' || d.paymentStatus !== 'succeeded' ||
+      !Number.isInteger(d.periodNumber) || d.periodNumber < 1 || !(until > Date.now()) ||
+      !/^\d+(?:\.\d{1,2})?$/.test(d.chargedAmount) || Number(d.chargedAmount) !== cents/100 ||
+      Number(d.refundedAmount ?? 0) !== 0 || (d.billingPeriod && ![order.period,order.period+'ly'].includes(d.billingPeriod.toLowerCase()))) return ack();
+  await env.DB.batch([
+    env.DB.prepare('UPDATE billing_orders SET order_id=? WHERE ref=? AND order_id IS NULL').bind(d.orderId,order.ref),
+    env.DB.prepare(`INSERT INTO billing_subscriptions(subscription_id,buyer,tier,paid_until,updated_at)
+      SELECT ?,buyer,tier,?,? FROM billing_orders WHERE ref=? AND order_id=?
+      ON CONFLICT(subscription_id) DO UPDATE SET paid_until=excluded.paid_until,updated_at=excluded.updated_at
+      WHERE excluded.paid_until>paid_until`).bind(id,new Date(until).toISOString(),now,order.ref,d.orderId),
+    log('checkout_completed',cents/100),log('purchase',cents/100,id+'_'+d.periodNumber)
+  ]);
+  return ack();
 }
 
 // --- router ---------------------------------------------------------------

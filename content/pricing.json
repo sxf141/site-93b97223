@@ -42,34 +42,34 @@
     {
       "id": "plans",
       "title": "Invoice plans",
-      "body": "Pay by card through hosted checkout.",
+      "body": "Choose how often to pay. Prices are in US dollars.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. For occasional invoices, with no account required."
+          "body": "$0. Create one invoice at a time without signing in."
         },
         {
           "title": "Repeat",
-          "body": "$4.50/month · ~~$9/month~~. $4.50 for the first month for new customers, then $9 monthly. Bill regular customers without retyping their details."
+          "body": "$4.50/month · ~~$9/month~~. New customers pay $4.50 for the first month, then $9 monthly. Reuse customer details, items and templates."
         },
         {
           "title": "Repeat",
-          "body": "$7.50/month · save 17% · billed $90 yearly. For regular billing on an annual subscription."
+          "body": "$7.50/month · save 17% · billed $90 yearly. Save your usual invoice setup in this browser."
         },
         {
           "title": "Batch",
-          "body": "$15 a month. For businesses that bill several orders together."
+          "body": "$15 a month. Prepare up to 25 invoices together for an XRechnung ZIP download."
         },
         {
           "title": "Batch",
-          "body": "$12.50/month · save 17% · billed $150 yearly. For group billing on an annual subscription."
+          "body": "$12.50/month · save 17% · billed $150 yearly. Group up to 25 invoices in one XRechnung ZIP download."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "Compare plan features",
-      "body": "Monthly and yearly billing give the same features within each plan.",
+      "body": "The limits below apply whether you pay monthly or yearly. Saved details stay in the browser where you entered them.",
       "table": {
         "caption": "Plan features",
         "columns": [
@@ -121,25 +121,25 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Check the [terms of service](/terms/) for subscription terms."
+      "body": "Read the [terms of service](/terms/) before starting a subscription."
     }
   ],
   "faq": [
     {
-      "question": "Where do I see tax before paying?",
-      "answer": "Hosted checkout states any tax before you pay."
+      "question": "Where can I check the tax?",
+      "answer": "The payment provider shows any applicable tax at checkout before you confirm the charge."
     },
     {
-      "question": "How do I cancel renewal?",
-      "answer": "Sign in through [Account access](/anmelden/) to manage your subscription. If you need help with cancellation, [use the contact form](/contact/) and include your order reference."
+      "question": "How do I stop renewal?",
+      "answer": "Sign in through [Account access](/anmelden/) to manage your subscription. If you need help cancelling, [send your order reference](/contact/) without card details."
     },
     {
       "question": "Can I get a refund?",
-      "answer": "See the [refund policy](/refund/) for eligibility, how to request a refund and how long it takes."
+      "answer": "If you have not used the paid allowance, you can request a full refund within 14 days of the charge. See the [refund policy](/refund/) for exceptions."
     },
     {
-      "question": "Can I get the first-month offer again after cancelling?",
-      "answer": "No. The first-month offer applies only to a new customer’s first purchase."
+      "question": "Can I use the introductory price twice?",
+      "answer": "No. The first-month discount applies only to a new customer’s first purchase, even if you cancel and return later."
     }
   ],
   "schema": {

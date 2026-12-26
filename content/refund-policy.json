@@ -7,8 +7,8 @@
   "sections": [
     {
       "id": "billing-request",
-      "title": "Ask about a charge",
-      "body": "Write through the [contact form](/contact/) with the charge date, plan name and receipt reference. Do not include your full card number or send an invoice issued to your customer."
+      "title": "Ask about a payment",
+      "body": "Read the [refund policy](/refund/), then use the [contact form](/contact/) to identify the payment. Include the plan name, receipt reference and charge date. A receipt for your subscription is different from an invoice you made for a customer in the [generator](/). Keep that invoice private."
     },
     {
       "id": "operator",

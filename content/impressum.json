@@ -7,13 +7,13 @@
   "sections": [
     {
       "id": "contact",
-      "title": "Contact the operator",
-      "body": "Use the [contact form](/contact/) for notices concerning this website. Include the page address and describe the issue so the operator can identify the material in question."
+      "title": "Send a notice",
+      "body": "Use the [contact form](/contact/) to reach the operator. Include the page address, the wording or feature in question and a reply address. For a problem with the [invoice generator](/), describe the field and the file format without sharing a customer’s records."
     },
     {
       "id": "independence",
       "title": "Independent service",
-      "body": "This site is not an official invoice submission portal and does not represent the public authorities whose invoicing guidance it links to."
+      "body": "The operator does not represent the authorities linked in these guides. Creating a file here does not submit it to a government portal."
     }
   ],
   "schema": {

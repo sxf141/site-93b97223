@@ -13,8 +13,8 @@
   "sections": [
     {
       "id": "comparison",
-      "title": "Compare invoice formats",
-      "body": "The [KoSIT standard overview](https://xeinkauf.de/xrechnung) explains how EN 16931 defines the core invoice data. The container and the profile affect what the receiving system can process.",
+      "title": "What will the buyer open?",
+      "body": "A portal may read only the structured data, even when a person can see a complete invoice on the page. The [KoSIT overview](https://xeinkauf.de/xrechnung) explains the common invoice data model behind the formats.",
       "table": {
         "caption": "What the recipient receives",
         "columns": [
@@ -57,27 +57,27 @@
     },
     {
       "id": "request",
-      "title": "Read the buyer’s request",
-      "body": "Look at the purchase order and invoice instructions together. If they disagree, ask accounts payable which requirement applies to this order and keep the reply with the invoice record.",
+      "title": "Match the order instructions",
+      "body": "If an order asks for a PDF but the supplier portal specifies XML, ask accounts payable which instructions apply. Keep their answer with the order.",
       "steps": [
         {
-          "title": "Clarify vague descriptions",
-          "body": "If the buyer says “send an e-invoice,” ask for the exact format and submission route. Ask whether they need a portal upload, an email attachment or another channel. Do not infer the channel from the file extension."
+          "title": "“Upload the XML”",
+          "body": "Confirm that the buyer accepts XRechnung and ask for the routing reference. An order number identifies a purchase but may not identify the team that should receive it."
         },
         {
-          "title": "Check public-sector conditions",
-          "body": "The [federal issuer guidance](https://www.e-rechnung-bund.de/en/e-invoicing-for-invoice-issuers) explains when alternatives to XRechnung may be used for federal customers. Confirm both the applicable rules and the receiving portal’s terms before assuming a hybrid file will be accepted."
+          "title": "“Email one readable file”",
+          "body": "Ask whether the team can import ZUGFeRD and which profile it expects. For a federal buyer, check the [official issuer guidance](https://www.e-rechnung-bund.de/en/e-invoicing-for-invoice-issuers) before choosing an alternative to XRechnung."
         },
         {
-          "title": "Deliver one requested file",
-          "body": "If an accounts payable team wants a visual copy in addition to its import file, label the copy as such and verify how they want it delivered. Unlabelled duplicates can create a second invoice record."
+          "title": "“Send a copy too”",
+          "body": "Use the [invoice generator](/) to create both downloads from the same entries. Label the visual copy clearly and confirm where to send it so the buyer does not book the invoice twice."
         }
       ]
     },
     {
       "id": "check",
-      "title": "Keep the file intact",
-      "body": "Do not print a hybrid invoice to a new PDF before sending it. That can drop the embedded data. Use the [download checklist](/e-rechnung-pruefen/) to inspect the file, and see the [e-invoicing requirements guide](/e-rechnung-pflichten/) if you are unsure whether structured data is required."
+      "title": "Before you send",
+      "body": "Open the original download. Printing a hybrid invoice to a new PDF may strip out its XML. Use the [file checklist](/e-rechnung-pruefen/) to compare the invoice number, currency and total. If you are unsure whether a structured invoice is required, review the [German B2B rules](/e-rechnung-pflichten/)."
     },
     {
       "id": "operator",

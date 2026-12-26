@@ -63,7 +63,10 @@ export const invoiceWords = {
     terms: 'First-month discount for new customers only.',
     free: 'You can still enter details manually and download individual invoices for free.',
   },
- editor:'Invoice editor', steps:['Seller details','Buyer details','Charges','Payment'],
+ restore:'Return to my draft',sample:'Example invoice',retry:'The file could not be created. Check your details and try downloading again.',feedback:'Send feedback about this download',startAgain:'Start another invoice', editor:'Invoice editor', steps:['Seller details','Buyer details','Charges','Payment'],
  fields:{seller:'Legal name',street:'Street address',postcode:'Postal code',city:'City',buyer:'Buyer name',buyerStreet:'Street address',buyerPostcode:'Postal code',buyerCity:'City',reference:'Buyer reference (optional)',number:'Invoice number',date:'Invoice date',description:'Description',quantity:'Quantity',price:'Unit price (€)',vat:'VAT rate (%)',payment:'Payment terms (optional)'},
  wait:['Add seller details to continue','Add buyer details to continue','Add charges to continue','Add invoice details to continue'], next:['Continue to buyer details','Continue to charges','Continue to payment','Review invoice'],example:'Load example',files:'Invoice files',net:'Net',tax:'VAT',total:'Amount payable',downloads:['Download XRechnung UBL','Download XRechnung CII','Download ZUGFeRD PDF/A-3'],return:'Create an e-invoice'
 };
+
+export const checkoutOffline = "Paid sign-ups are unavailable. You can still create and download individual invoices for free.";
+export const libraryWords={library:'Saved details and invoice runs',local:'Saved details stay in this browser. Save from a reviewed invoice. A batch lasts until you leave this page.',customers:'Customers',items:'Items',templates:'Templates',save:'Save to',remove:'Remove',use:'Use',saved:'Saved in this browser.',loaded:'Details applied. Review before downloading.',failed:'Could not complete the action. Check browser storage and try again.',full:'This list is full. Remove an entry to make room.',batch:'XRechnung UBL batch',duplicate:'This number is already in the batch.',added:'Invoice added.',add:'Add to batch',zip:'Download ZIP',downloaded:'ZIP download started.'};

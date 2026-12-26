@@ -13,42 +13,42 @@
   "sections": [
     {
       "id": "source",
-      "title": "Start with the source",
-      "body": "First decide whether your PDF is a draft, an issued invoice or a scan. If it has already been issued, confirm with your billing team how to handle the replacement so the customer does not book it twice.",
+      "title": "Read the original first",
+      "body": "Keep the source PDF open next to your billing records. If you already sent it as an invoice, ask how the recipient handles replacements before making another file. A new invoice number could lead to a second booking.",
       "steps": [
         {
-          "title": "Identify the parties",
-          "body": "Use the legal names and billing addresses, not the delivery address or the name of the person who placed the order. Check the tax identifier against your records. [Section 14 of the VAT Act](https://www.gesetze-im-internet.de/ustg_1980/__14.html) lists the standard invoice particulars."
+          "title": "Find the billing address",
+          "body": "Use the legal name on the order and the address for accounts payable. A delivery depot and an employee’s name can appear more prominently on the PDF without identifying the buyer. [Section 14 of the VAT Act](https://www.gesetze-im-internet.de/ustg_1980/__14.html) lists standard invoice particulars."
         },
         {
-          "title": "Separate the dates",
-          "body": "Write down the invoice issue date and the date the goods or services were supplied. For a service period, consult the contract or delivery record rather than assuming the PDF filename gives the correct dates."
+          "title": "Check which date you copied",
+          "body": "Use the issue date for the invoice date. A date printed beside the service description may instead be the date of supply. If the buyer needs a separate structured service period, use software with that field."
         },
         {
-          "title": "Resolve ambiguous text",
-          "body": "If a scan is unreadable, use the original order or accounting record to confirm the values. Check similar-looking characters in account numbers and identifiers before copying them. Do not fill a missing value with a guess."
+          "title": "Resolve unclear digits",
+          "body": "Magnify the scan and compare the order reference, payment details and amounts with the original records. Ask the buyer for a missing routing reference rather than substituting an order number."
         }
       ]
     },
     {
       "id": "worked-example",
-      "title": "Rebuild the line items",
-      "body": "Enter each line using the quantity, unit and unit price shown in the source. Treat the worked example below as arithmetic, not a recommendation for which tax rate to apply.",
+      "title": "Reconcile one charge",
+      "body": "Suppose the draft lists three consultations at €100 each, with 19% VAT. [Enter invoice details](/) using the single charge on the draft. If you need several lines or different tax rates, use a system that can keep them separate.",
       "steps": [
         {
-          "title": "Calculate net amounts",
-          "body": "A draft bills two units at €120 net each plus one service at €60 net. Enter the two items separately. The invoice should show €300 net, rather than using the gross amount as a line price."
+          "title": "Start with the net price",
+          "body": "Enter 3 for quantity and 100 for the unit price. The net amount is €300. Entering the whole line total as the price would multiply it by three again."
         },
         {
-          "title": "Compare the tax",
-          "body": "If both lines carry 19% VAT in this example, the tax totals €57 and the gross comes to €357. If the source has different rates or a discount, reconcile each group separately before exporting."
+          "title": "Match the gross total",
+          "body": "At the example rate, €57 in VAT brings the total to €357. If the PDF gives another amount, check for a discount, an advance payment or a different tax treatment before generating the file."
         }
       ]
     },
     {
       "id": "handoff",
-      "title": "Check before sending",
-      "body": "Use the [download checklist](/e-rechnung-pruefen/) to catch entry errors. Confirm the recipient’s preferred delivery method and use the [format comparison](/xrechnung-or-zugferd/) if they have not specified a file type."
+      "title": "Check the downloaded file",
+      "body": "Use the [download checklist](/e-rechnung-pruefen/) with the original still open. Confirm the buyer accepts the [file format](/xrechnung-or-zugferd/) and use the delivery channel named on the order."
     },
     {
       "id": "operator",

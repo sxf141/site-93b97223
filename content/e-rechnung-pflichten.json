@@ -13,53 +13,53 @@
   "sections": [
     {
       "id": "scope",
-      "title": "Identify the transaction",
-      "body": "For a business purchase, check whether both parties are established in Germany and whether the invoice concerns the buyer’s business. [Section 14 of the VAT Act](https://www.gesetze-im-internet.de/ustg_1980/__14.html) defines the scope, including which establishment counts.",
+      "title": "Who is buying?",
+      "body": "For a business purchase, check where the supplier and customer are established and whether the buyer is acting for the business. [Section 14 of the VAT Act](https://www.gesetze-im-internet.de/ustg_1980/__14.html) defines which German establishments count. The transition for issuing invoices does not postpone the need to receive them.",
       "items": [
         {
           "title": "Private customer",
-          "body": "Do not apply the domestic business-to-business format rule simply because the seller is a business. Determine whether the buyer is purchasing for their business before using the domestic transition dates."
+          "body": "A consultant buying a desk for home use is not necessarily buying it for the consultancy. Confirm who placed the order before applying the domestic B2B rules."
         },
         {
           "title": "Public customer",
-          "body": "Check the contracting authority’s own process. The [federal issuing guidance](https://www.e-rechnung-bund.de/en/e-invoicing-for-invoice-issuers) sets out routing and submission rules for federal recipients; it is not a universal procedure for every local authority."
+          "body": "Ask the authority for its submission channel and routing details. The [federal issuing guidance](https://www.e-rechnung-bund.de/en/e-invoicing-for-invoice-issuers) applies to federal customers. A local authority may use another portal."
         }
       ]
     },
     {
       "id": "transition",
-      "title": "Check the transition dates",
-      "body": "[Section 27(38) of the VAT Act](https://www.gesetze-im-internet.de/ustg_1980/__27.html) sets the issuing transition. An ordinary PDF used under these provisions requires the recipient’s consent.",
+      "title": "When was the supply made?",
+      "body": "Use the date of the transaction, not just the date on the invoice. [Section 27(38) of the VAT Act](https://www.gesetze-im-internet.de/ustg_1980/__27.html) sets the transition for issuing invoices.",
       "steps": [
         {
-          "title": "Transactions through 2026",
-          "body": "For covered transactions carried out in 2025 or 2026, the general transition allows paper invoices or, with consent, another electronic format. Use the date the transaction was carried out rather than assuming the invoice date alone settles the question."
+          "title": "2025 and 2026",
+          "body": "For covered transactions, suppliers can still issue paper invoices or, with the recipient’s consent, another electronic format such as an ordinary PDF."
         },
         {
-          "title": "Transactions in 2027",
-          "body": "For a 2027 transaction, the turnover exception applies if the issuer’s total turnover in the preceding calendar year did not exceed €800,000. The statute also provides a separate temporary rule for certain electronic data interchange invoices."
+          "title": "2027",
+          "body": "The turnover exception extends that choice if the issuer’s total turnover in the previous calendar year was no more than €800,000. A separate temporary provision covers certain electronic data interchange invoices."
         },
         {
-          "title": "Transactions from 2028",
-          "body": "The general transition has ended for these transactions. Check if your case falls outside the scope or under a separate exception before relying on any non-structured format."
+          "title": "From 2028",
+          "body": "The general transition ends. Before sending an unstructured invoice, check whether a separate exception applies to the transaction."
         }
       ]
     },
     {
       "id": "example",
-      "title": "Apply the turnover test",
-      "body": "Suppose a German supplier with €780,000 in 2026 turnover completes a covered service in February 2027. The turnover transition can allow an ordinary PDF if the buyer agrees. At €820,000, that exception would not apply."
+      "title": "A February 2027 service",
+      "body": "With €780,000 in 2026 turnover, a German supplier could use the turnover provision to send an ordinary PDF with the buyer’s consent. At €820,000 the same supplier could not rely on that provision. To prepare a structured file, enter the service date and agreed amounts in the [invoice generator](/)."
     },
     {
       "id": "operator",
-      "title": "Site operator",
-      "body": "E Rechnung Erstellen is an independent site run by its owner."
+      "title": "About this guidance",
+      "body": "E Rechnung Erstellen is independently operated. Ask your tax adviser about exemptions or a transaction involving more than one establishment."
     }
   ],
   "faq": [
     {
       "question": "Which structured format should I choose?",
-      "answer": "Ask what the recipient can accept. The [format comparison](/xrechnung-or-zugferd/) explains which file goes with each request."
+      "answer": "Check the buyer’s instructions for a file type and profile. The [format comparison](/xrechnung-or-zugferd/) shows how a standalone XML request differs from a hybrid PDF request."
     }
   ],
   "schema": {

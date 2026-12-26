@@ -13,7 +13,9 @@ export function billing(env) {
   const merchantId = live ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID;
   const privateKey = live ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY;
   const products = live ? liveProducts : testProducts;
-  const status = {keysBound: Boolean(merchantId && privateKey), mode: live ? 'live' : 'test', project: env.SHIPSITE_PROJECT_ID, products: Object.values(products)};
+  const keysBound = Boolean(merchantId && privateKey);
+  const ready = keysBound && Boolean(env.WAFFO_STORE_ID && env.SHIPSITE_PROJECT_ID) && env.WAFFO_CHECKOUT_APPROVED === 'true';
+  const status = {keysBound, ready, mode: !ready ? 'setup' : live ? 'live' : 'test', project: env.SHIPSITE_PROJECT_ID, products: Object.values(products)};
   return {live, products, status, couponId: live ? 'CPN_6CSmgX4CoJ7lwB72oBrwVJ' : 'CPN_7OvtcqA8bb2NA5TzxdfobX', client: () => new WaffoPancake({merchantId, privateKey})};
 }
 

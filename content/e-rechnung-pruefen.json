@@ -13,42 +13,42 @@
   "sections": [
     {
       "id": "identify",
-      "title": "Identify the download",
-      "body": "Locate the exact file you intend to send and match its invoice number to the record you are billing. Keep the original download intact while you inspect it.",
+      "title": "Open the file you’ll send",
+      "body": "Match the invoice number to your records. If you made a correction, check which download contains it. A browser may have kept both versions with nearly identical names.",
       "steps": [
         {
-          "title": "Inspect the file type",
-          "body": "Open an XML download in a text viewer to confirm that it contains structured data. If you downloaded a hybrid PDF, opening the visible pages confirms only that the document can be displayed. Check for the embedded invoice with a reader that can list attachments."
+          "title": "For XRechnung XML",
+          "body": "Use an invoice viewer that reads the XML. Check the document type and profile against the buyer’s instructions. Opening the file in a browser can show its tags, but won’t tell you whether it meets the required rules."
         },
         {
-          "title": "Find the applicable rules",
-          "body": "Use the [KoSIT XRechnung documentation](https://xeinkauf.de/xrechnung) to locate the specification and technical components. Select validation rules that match the required version and syntax. A file opening without an error only establishes that your viewer can read it."
+          "title": "For a PDF",
+          "body": "Check the attachment list in a reader that supports embedded files. For ZUGFeRD, open the invoice XML as well as the visible page. If all you have is a readable PDF, don’t assume it contains structured data."
         }
       ]
     },
     {
       "id": "reconcile",
-      "title": "Reconcile business values",
-      "body": "Compare the invoice to the order and the recipient’s instructions. In the federal workflow, the [federal invoicing guidance](https://www.e-rechnung-bund.de/en/e-invoicing-for-invoice-issuers) lists the buyer reference separately from the purchase order reference.",
+      "title": "Compare the invoice with the order",
+      "body": "Work from the buyer’s original instructions. The [federal invoicing guidance](https://www.e-rechnung-bund.de/en/e-invoicing-for-invoice-issuers) distinguishes the buyer reference from the purchase order number.",
       "items": [
         {
-          "title": "Recipient record",
-          "body": "Match the legal recipient and billing address against the order. A correct street address is not evidence that you selected the right entity in a group with shared premises."
+          "title": "Recipient",
+          "body": "Match the legal name and billing address. A warehouse on the delivery note may belong to a different company."
         },
         {
-          "title": "Amounts due",
-          "body": "Recalculate the taxable amounts by rate and compare the amount payable with the contract. If the difference is a cent, trace it to line rounding, tax rounding or a discount before changing anything."
+          "title": "References",
+          "body": "If the buyer gave you AP-WEST for routing and PO-014 for the order, check each in its own field. Don’t put PO-014 in the buyer reference just to fill a gap."
         },
         {
-          "title": "Payment details",
-          "body": "Compare the payment account and due date with the agreed terms. If a bank account has changed unexpectedly, confirm it through a known contact before approving the invoice for delivery."
+          "title": "Amount due",
+          "body": "Six hours at €100 net with 19% VAT should give €600 net, €114 tax and €714 gross. Compare the XML amounts with the PDF and account for any prepayments."
         }
       ]
     },
     {
       "id": "resolve",
-      "title": "Resolve a rejection",
-      "body": "Save the recipient’s first error message and note which file triggered it. Fix the source data, regenerate the file and repeat the failed check before resending. Review the [format comparison](/xrechnung-or-zugferd/) if the error concerns the accepted file type."
+      "title": "If the recipient rejects it",
+      "body": "Keep the exact error message. For a profile error, confirm the [accepted format](/xrechnung-or-zugferd/) and run the recipient’s validator. For an incorrect value, fix the source in the [invoice generator](/#invoice-editor), download a new file and repeat the failed check. If the buyer requires a field the editor lacks, use a system that supports it."
     },
     {
       "id": "operator",
@@ -59,7 +59,7 @@
   "faq": [
     {
       "question": "Can a technically valid invoice still be rejected?",
-      "answer": "Yes. A file can pass format checks but fail the recipient’s business checks, for example if the purchase has already been invoiced."
+      "answer": "Yes. A validator can check a file’s structure and rules without knowing that the buyer has already booked the same invoice number. Ask accounts payable to check the existing record before sending another copy."
     }
   ],
   "schema": {

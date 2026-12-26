@@ -7,13 +7,13 @@
   "sections": [
     {
       "id": "identify-charge",
-      "title": "Find the right receipt",
-      "body": "If you have more than one receipt, match the receipt to the charge you wish to query rather than sending unrelated purchase records."
+      "title": "Match the receipt",
+      "body": "Compare the charge date, currency and amount with your receipts. A yearly renewal may have a different amount from a monthly payment. Use the reference for the charge you want reviewed and read the [refund policy](/refund/)."
     },
     {
       "id": "unknown-charge",
-      "title": "Unrecognized charge",
-      "body": "If you cannot match the charge to a subscription, [contact support](/contact/) with the billing descriptor shown on your statement and the transaction date."
+      "title": "No matching receipt?",
+      "body": "[Contact support](/contact/) with the date and the name shown beside the charge on your statement. Leave out card numbers, bank details and any customer files from the [invoice generator](/)."
     }
   ]
 }

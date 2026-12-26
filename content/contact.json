@@ -8,30 +8,30 @@
     {
       "id": "none",
       "title": "What to include",
-      "body": "Use sample data when reporting an invoice problem. Do not include passwords, bank details, or a customer's full invoice.",
+      "body": "Use made-up names and amounts to show what happened. Keep passwords, bank details and customer documents out of your message.",
       "items": [
         {
           "title": "Export problem",
-          "body": "Name the format, such as CII or ZUGFeRD. Give the steps, the result you expected, and any error text. For a missing field, include its label, such as BT-13."
+          "body": "Name the browser and download type. Include the exact error and the last step that worked in the [invoice editor](/)."
         },
         {
           "title": "Feature request",
-          "body": "Describe the invoice task you cannot finish and what you need the exported file to contain."
+          "body": "Describe the buyer’s requirement and which field or file you need to meet it."
         },
         {
           "title": "Account or billing",
-          "body": "Include the account address and, for a charge, the date and receipt reference. See the [refund policy](/refund/) for what to include in a refund request."
+          "body": "Give the plan name, charge date and receipt reference. For a refund, check the [refund policy](/refund/)."
         },
         {
           "title": "Privacy request",
-          "body": "Describe what you want to access, correct, or delete. Read the [privacy policy](/privacy/) before sending identifying details."
+          "body": "Identify the account or earlier message concerned and say what you want to access, correct or delete."
         }
       ]
     },
     {
       "id": "response",
-      "title": "What to expect",
-      "body": "There is no guaranteed response time. If a buyer has not supplied its Leitweg-ID, ask the buyer's invoicing contact; support cannot assign routing values or approve invoices for recipients."
+      "title": "When a buyer needs an answer",
+      "body": "There is no guaranteed reply time. For a missing Leitweg-ID or a portal deadline, ask the buyer’s invoicing contact directly. Support cannot issue a routing ID on the buyer’s behalf."
     }
   ],
   "schema": {
