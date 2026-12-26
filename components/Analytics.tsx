@@ -33,7 +33,7 @@ export default function Analytics() {
   }, [path]);
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production" || started) return;
-    const tags: Tags | undefined = siteConfig.analyticsTags;
+    const tags: Tags | undefined = (siteConfig as {analyticsTags?: Tags}).analyticsTags;
     if (!tags) return;
     started = true;
 
