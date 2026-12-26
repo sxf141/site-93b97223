@@ -472,12 +472,13 @@ async function handleCheckout(request, env) {
   const tier = url.searchParams.get('plan');
   const session = await sessionFromRequest(env, request);
   const payment = billing(env, request, session);
-  if (!payment.eligible) return paymentRedirect('/pricing/');
+  if (!payment.status.ready) return paymentRedirect('/pricing/?checkout=unavailable');
   if (!Object.hasOwn(payment.products, tier)) return json({error:'unknown_plan'}, 400);
   if (!session) {
     const next = '/api/pay/checkout?plan=' + tier;
     return paymentRedirect('/api/auth/google/start?next=' + encodeURIComponent(next));
   }
+  if (!payment.eligible) return paymentRedirect('/pricing/?checkout=unavailable');
   try {
     const previous = await subscription(env, session.sub);
     const options = checkoutOptions(env, session, tier, previous, url.origin);
@@ -488,7 +489,8 @@ async function handleCheckout(request, env) {
     options.orderMerchantExternalId = ref;
     options.metadata.order_ref = ref;
     options.successUrl += '?ref=' + ref;
-    options.allowPromotionCodes = false;
+    // Waffo rejects even an explicit false when a coupon is attached.
+    if (!options.couponId) options.allowPromotionCodes = false;
     await env.DB.prepare(`INSERT INTO billing_orders(ref,project,store,mode,buyer,product,tier,period,currency,cents,coupon,created_at)
       VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`).bind(ref,env.SHIPSITE_PROJECT_ID,options.storeId,mode,session.sub,options.productId,tier,plan.billing_period,'USD',cents,options.couponId ?? null,new Date().toISOString()).run();
     const {checkoutUrl, sessionId} = await payment.client().checkout.authenticated.create(options);
