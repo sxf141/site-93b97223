@@ -21,7 +21,7 @@
         },
         {
           "title": "Reserve an invoice number",
-          "body": "Check your sales records for the next unused number. Keep any prefix and leading zeros so that a payment quoting that number will match your records."
+          "body": "Check your sales records for the [next unused number](https://www.gesetze-im-internet.de/ustg_1980/__14.html). Keep any prefix and leading zeros so that a payment quoting that number will match your records."
         },
         {
           "title": "Check the dates",
@@ -79,7 +79,7 @@
         },
         {
           "title": "A public contract",
-          "body": "Read the contracting authority’s instructions for routing, required identifiers and the submission portal. This editor does not collect every field a public buyer may require or certify the file for acceptance."
+          "body": "Read the contracting authority’s instructions for routing, required identifiers and the [submission portal](https://www.e-rechnung-bund.de/en/tutorials/ozg-re). This editor does not collect every field a public buyer may require or certify the file for acceptance."
         }
       ]
     },
