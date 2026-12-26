@@ -1,4 +1,20 @@
 {
+  "/images/compare-slips.png": {
+    "width": 480,
+    "height": 320,
+    "variants": [
+      {
+        "src": "/images/derived/compare-slips.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/compare-slips.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/home-desk-invoice.png": {
     "width": 1733,
     "height": 1300,

@@ -8,12 +8,12 @@
     {
       "id": "contact",
       "title": "Send a notice",
-      "body": "Use the [contact form](/contact/) to reach the operator. Include the page address, the wording or feature in question and a reply address. For a problem with the [invoice generator](/), describe the field and the file format without sharing a customer’s records."
+      "body": "Use the [contact form](/contact/) to reach the operator. Include the page address, the wording or feature in question and a reply address. For a problem with the [invoice generator](/), describe the field and the [file format](https://xeinkauf.de/xrechnung/) without sharing a customer’s records."
     },
     {
       "id": "independence",
       "title": "Independent service",
-      "body": "The operator does not represent the authorities linked in these guides. Creating a file here does not submit it to a government portal."
+      "body": "The operator does not represent the [authorities](https://e-rechnung-bund.de/en/e-invoicing-for-invoice-issuers/overview-invoice-recipients) linked in these guides. Creating a file here does not submit it to a [government portal](https://www.e-rechnung-bund.de/en/tutorials/ozg-re)."
     }
   ],
   "schema": {
