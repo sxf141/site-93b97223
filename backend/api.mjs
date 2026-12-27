@@ -300,7 +300,7 @@ async function handleAuthStart(request, env) {
   }
   const origin = originOf(request);
   const state = hex(16);
-  const next = typeof new URL(request.url).searchParams.get("next") === "string" ? new URL(request.url).searchParams.get("next") : "/";
+  const next = safeReturn(new URL(request.url).searchParams.get("next"), request.url);
   await env.DB.prepare("INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, expires_at) VALUES (?, ?, 'oauth_state', ?, ?)")
     .bind(`st_${hex(8)}`, await sha256Hex(state), next.startsWith("/") ? next : "/", new Date(Date.now() + 10 * 60_000).toISOString())
     .run();
@@ -340,7 +340,7 @@ async function handleAuthCallback(request, env) {
   await env.DB.prepare("INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, expires_at) VALUES (?, ?, ?, ?, ?)")
     .bind(`se_${hex(8)}`, await sha256Hex(token), String(profile.sub || ""), String(profile.email || ""), new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString())
     .run();
-  const next = stateRow.user_email && stateRow.user_email.startsWith("/") ? stateRow.user_email : "/";
+  const next = safeReturn(stateRow.user_email, request.url);
   return new Response(null, {
     status: 302,
     headers: {
@@ -467,19 +467,48 @@ async function reconcile(request, env, session, ref = cookieValue(request, 'invo
   if (event) await recordPaidCheckout(event,env,'test');
 }
 
+function safeReturn(raw, base) {
+  if (!raw?.startsWith('/') || /^\/[/\\]|[\x00-\x1f]/.test(raw)) return '/';
+  const url = new URL(raw, base);
+  if (url.pathname === '/api/pay/portal') return url.pathname;
+  if (url.pathname === '/api/pay/checkout') {
+    const tier = url.searchParams.get('plan');
+    if (!Object.hasOwn(PLAN_CATALOG,tier) || tier === 'free') return '/pricing/';
+    const query = new URLSearchParams({plan:tier});
+    for (const [key,pattern] of Object.entries({sfr:/^[a-f0-9]{16}$/,offer:/^[a-z0-9][a-z0-9_.-]{0,39}$/,variant:/^[a-z0-9][a-z0-9_.-]{0,39}$/,moment:/^page$/})) {
+      const value = url.searchParams.get(key);
+      if (value && pattern.test(value)) query.set(key,value);
+    }
+    return '/api/pay/checkout?' + query;
+  }
+  return /^\/(?!api(?:\/|$))[a-z0-9/-]*$/i.test(url.pathname) && !url.pathname.startsWith('//') ? url.pathname + url.search + url.hash : '/';
+}
+
 async function handleCheckout(request, env) {
   const url = new URL(request.url);
   const tier = url.searchParams.get('plan');
-  const session = await sessionFromRequest(env, request);
-  const payment = billing(env, request, session);
-  if (!payment.status.ready) return paymentRedirect('/pricing/?checkout=unavailable');
-  if (!Object.hasOwn(payment.products, tier)) return json({error:'unknown_plan'}, 400);
-  if (!session) {
-    const next = '/api/pay/checkout?plan=' + tier;
-    return paymentRedirect('/api/auth/google/start?next=' + encodeURIComponent(next));
+  const valid = Object.hasOwn(PLAN_CATALOG, tier) && tier !== 'free';
+  const props = {provider:'waffo', ...(valid ? {tier, plan_id:tier} : {}), ...(env.SHIPSITE_ENVIRONMENT !== "production" ? {test:true} : {}), site_version_id:env.SHIPSITE_EVENT_VERSION,
+    ...(request.headers.has('x-shipsite-probe') ? {probe:1} : {})};
+  async function outcome(name, response, reason) {
+    // One terminal observation per request, independent of the redirect destination.
+    try {
+      await env.DB.prepare('INSERT INTO shipsite_events (id,name,path,props,occurred_at) VALUES (?,?,?,?,?)')
+        .bind('evs_'+hex(8),name,'/pricing/',JSON.stringify(reason ? {reason,test:props.test,probe:props.probe,site_version_id:props.site_version_id} : props),new Date().toISOString()).run();
+    } catch { console.warn('Checkout event unavailable'); }
+    return response;
   }
-  if (!payment.eligible) return paymentRedirect('/pricing/?checkout=unavailable');
+  const unavailable = reason => outcome('checkout_error', paymentRedirect('/pricing/?checkout=unavailable'), reason);
   try {
+    const session = await sessionFromRequest(env, request);
+    const payment = billing(env, request, session);
+    if (!valid || !Object.hasOwn(payment.products, tier)) return outcome('checkout_error',json({error:'unknown_plan'},400),'invalid_plan');
+    if (!payment.status.ready) return unavailable('other');
+    if (!session) {
+      const next = safeReturn(url.pathname + url.search, url.origin);
+      return outcome('checkout_login_required', paymentRedirect('/api/auth/google/start?next=' + encodeURIComponent(next)));
+    }
+    if (!payment.eligible) return unavailable('other');
     const previous = await subscription(env, session.sub);
     const options = checkoutOptions(env, session, tier, previous, url.origin);
     const ref = crypto.randomUUID();
@@ -488,6 +517,16 @@ async function handleCheckout(request, env) {
     const cents = options.couponId ? 450 : plan.price_usd * 100;
     options.orderMerchantExternalId = ref;
     options.metadata.order_ref = ref;
+    const tags = new URL(safeReturn(url.pathname + url.search, url.origin), url.origin).searchParams;
+    options.metadata.shipsite_plan = tier;
+    for (const [key, field] of Object.entries({sfr:'ref',offer:'offer_id',variant:'variant',moment:'moment'})) {
+      const value = tags.get(key);
+      if (value) {
+        props[field] = value;
+        options.metadata['shipsite_' + (key === 'sfr' ? 'ref' : key)] = value;
+      }
+    }
+    if (props.probe) options.metadata.probe = '1';
     options.successUrl += '?ref=' + ref;
     // Waffo rejects even an explicit false when a coupon is attached.
     if (!options.couponId) options.allowPromotionCodes = false;
@@ -498,13 +537,13 @@ async function handleCheckout(request, env) {
     const digest = await sha256Hex(JSON.stringify([mode,options.storeId,ref]));
     await env.DB.batch([
       env.DB.prepare('UPDATE billing_orders SET session_id=? WHERE ref=?').bind(sessionId,ref),
-      env.DB.prepare('INSERT INTO shipsite_events (id,name,path,props,occurred_at) VALUES (?,?,?,?,?)').bind('start_'+digest,'checkout_started','/pricing/',JSON.stringify({provider:'waffo',tier,order_id:digest,site_version_id:env.SHIPSITE_EVENT_VERSION}),new Date().toISOString())
+      env.DB.prepare('INSERT INTO shipsite_events (id,name,path,props,occurred_at) VALUES (?,?,?,?,?)').bind('evs_'+digest.slice(0,16),'checkout_started','/pricing/',JSON.stringify({...props,order_id:digest}),new Date().toISOString())
     ]);
     const redirect = paymentRedirect(checkoutUrl);
     if (!payment.live) redirect.headers.set('set-cookie', `invoice_pending=${ref}; HttpOnly; Secure; SameSite=Lax; Path=/api/pay; Max-Age=3600`);
     return redirect;
-  } catch {
-    return paymentRedirect('/pricing/?checkout=unavailable');
+  } catch (error) {
+    return unavailable(/timeout|timed out|network|fetch failed|abort/i.test(String(error)) ? 'timeout_or_network' : 'other');
   }
 }
 
