@@ -9,7 +9,7 @@ export default function FormatComparisonPage({ content }: NativeRouteProps) {
         <header>
           <h1>{content.h1}</h1>
           <Rich text={content.heroText} />
-          <p>Last updated: <time dateTime="2026-12-25" itemProp="dateModified">December 25, 2026</time></p>
+          <p>Last updated: <time dateTime="2026-12-27" itemProp="dateModified">December 27, 2026</time></p>
         </header>
         {content.sections.map(section => <SectionBlock key={section.id} s={section} />)}
         {content.ctas?.map(cta => (
