@@ -2,7 +2,7 @@
   "title": "XRechnung or ZUGFeRD? Which file | E Rechnung Erstellen",
   "description": "XRechnung or ZUGFeRD? Compare standalone XML with a hybrid PDF and choose the file your recipient can process.",
   "h1": "XRechnung or ZUGFeRD? Compare formats",
-  "heroText": "XRechnung or ZUGFeRD? Send the format the recipient names. Pick XRechnung for a request for standalone XRechnung XML. Pick a suitable ZUGFeRD profile when the recipient accepts a hybrid file and needs a PDF they can read.",
+  "heroText": "Choose XRechnung when the buyer requires standalone XRechnung XML. Choose ZUGFeRD when the buyer accepts its profile and wants one readable PDF with embedded invoice data. Use the [invoice generator](/) to prepare either file from the same entries.",
   "ctas": [
     {
       "label": "Create the invoice file",
@@ -13,8 +13,8 @@
   "sections": [
     {
       "id": "comparison",
-      "title": "What will the buyer open?",
-      "body": "A portal may read only the structured data, even when a person can see a complete invoice on the page. The [KoSIT overview](https://xeinkauf.de/xrechnung) explains the common invoice data model behind the formats.",
+      "title": "One order, two delivery instructions",
+      "body": "Studio Nord finishes a design consultation for Atelier West. The project lead writes, “Please email me a PDF so I can sign off the hours.” The purchase order directs suppliers to a portal that takes structured invoices. Which instruction determines the file Studio Nord should submit for payment?\n\nThe project lead needs to see the work and the price. Accounts payable needs data its system can import and route to the right team. Both instructions can apply to one invoice. Sending the same PDF to both destinations risks a failed upload, while sending two files to accounts payable risks two entries in the payment queue.\n\nStart with the portal’s list of accepted formats. “Structured” alone does not tell you whether it can extract XML from a PDF. A portal may read only the structured data, even when a person can see a complete invoice on the page. The [KoSIT overview](https://xeinkauf.de/xrechnung) explains the common invoice data model behind the formats.",
       "table": {
         "caption": "What the recipient receives",
         "columns": [
@@ -57,32 +57,60 @@
     },
     {
       "id": "request",
-      "title": "Match the order instructions",
-      "body": "If an order asks for a PDF but the supplier portal specifies XML, ask accounts payable which instructions apply. Keep their answer with the order.",
+      "title": "What the buyer confirms",
+      "body": "Studio Nord sends one question to accounts payable before preparing the files: “For this order, which file goes into the portal, what reference routes it to you, and may I send a readable copy directly to the project lead?” Keep the reply with the order, especially if it changes the usual delivery instructions.",
       "steps": [
         {
-          "title": "“Upload the XML”",
-          "body": "Confirm that the buyer accepts XRechnung and ask for the routing reference. An order number identifies a purchase but may not identify the team that should receive it."
+          "title": "The format and destination",
+          "body": "Atelier West confirms that the portal takes XRechnung in UBL syntax. UBL and CII are different ways to write the invoice data in XML. Both downloads end in .xml, so the extension alone cannot settle the choice. Confirm the supported specification version against the portal instructions too."
         },
         {
-          "title": "“Email one readable file”",
-          "body": "Ask whether the team can import ZUGFeRD and which profile it expects. For a federal buyer, check the [official issuer guidance](https://www.e-rechnung-bund.de/en/e-invoicing-for-invoice-issuers) before choosing an alternative to XRechnung."
+          "title": "The buyer reference",
+          "body": "Accounts payable gives Studio Nord AP-WEST for the Buyer reference (optional) field. The field can be optional in the editor and still be required by the buyer. A purchase order number identifies the purchase. It does not automatically route an invoice. If the buyer requires a separate order number in the structured data, use a workflow that supports that field rather than putting it in the buyer reference."
         },
         {
-          "title": "“Send a copy too”",
-          "body": "Use the [invoice generator](/) to create both downloads from the same entries. Label the visual copy clearly and confirm where to send it so the buyer does not book the invoice twice."
+          "title": "Permission for a copy",
+          "body": "The project lead may receive a ZUGFeRD PDF for review only. The buyer confirms that this profile is acceptable for that purpose. If another customer asks for one hybrid invoice by email instead, confirm the receiving mailbox and profile before skipping the portal. For a federal buyer, check the [official issuer guidance](https://www.e-rechnung-bund.de/en/e-invoicing-for-invoice-issuers) before choosing an alternative to XRechnung."
         }
       ]
     },
     {
       "id": "check",
-      "title": "Before you send",
-      "body": "Open the original download. Printing a hybrid invoice to a new PDF may strip out its XML. Use the [file checklist](/e-rechnung-pruefen/) to compare the invoice number, currency and total. If you are unsure whether a structured invoice is required, review the [German B2B rules](/e-rechnung-pflichten/)."
+      "title": "Which file goes where?",
+      "body": "In the [homepage generator](/), choose **Load example**. The result is editable through the step names. Check Studio Nord in Hamburg as seller and Atelier West in Köln as buyer. Compare invoice RE-2026-012, dated 10 December 2026, with the order and the agreed terms, “Payable within 14 days.” Check AP-WEST against the reply from accounts payable.\n\nFor Design consultation, six units at €100.00 give €600.00 net. At 19% VAT, add €114.00. The [generator result](/) should show **Amount payable €714.00**. If the figure differs, check quantity, unit price and tax rate before exporting. Correct the entries once and make both files from that result. Use your own details for a live submission.",
+      "steps": [
+        {
+          "title": "Portal original · Download XRechnung UBL",
+          "body": "Select RE-2026-012-UBL.xml for upload. Use the [file checklist](/e-rechnung-pruefen/) to compare the invoice number, currency and total with the result. Review any validation messages and keep the portal receipt with the exact file submitted. Matching totals alone do not prove acceptance."
+        },
+        {
+          "title": "Review copy · Download ZUGFeRD PDF/A-3",
+          "body": "Email RE-2026-012-ZUGFeRD.pdf directly to the project lead. Put “Review copy only — submitted through the portal” and the invoice number in the subject. Keep the PDF intact. Printing to a new PDF can remove the embedded XML."
+        },
+        {
+          "title": "Leave out · Download XRechnung CII",
+          "body": "RE-2026-012-CII.xml is an alternative for a receiving system that requests CII. It is neither a supporting document for this UBL submission nor the readable copy. Do not attach it as a precaution."
+        }
+      ]
     },
     {
       "id": "operator",
-      "title": "Site operator",
-      "body": "E Rechnung Erstellen is an independent site run by its owner."
+      "title": "When the viewer cannot read the file",
+      "body": "Ask the recipient for the filename, the application they used and the exact message. A blank attachment panel, a page of tags and a rejected upload point to different problems.",
+      "steps": [
+        {
+          "title": "The project lead sees tags",
+          "body": "Check whether the email contained the portal XML by mistake. A browser may display raw XML instead of an invoice layout. Send the agreed review PDF to the lead without submitting the invoice again."
+        },
+        {
+          "title": "The PDF opens but no XML appears",
+          "body": "Open the original download in a reader that supports embedded files and look for factur-x.xml in the attachments. If it appears there but not in the browser preview, the preview is hiding it. If only the forwarded copy lacks it, compare that copy with the original before changing the generator entries."
+        },
+        {
+          "title": "The portal reports an error",
+          "body": "Check the selected file first. A hybrid PDF uploaded to a UBL-only portal is the wrong file even if its embedded data is readable. If you selected the correct UBL original, follow the reported rule or ask portal support about the version and routing requirements. Check submission status before retrying to avoid a duplicate."
+        }
+      ]
     }
   ],
   "schema": {
