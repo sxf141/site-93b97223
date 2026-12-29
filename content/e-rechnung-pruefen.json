@@ -22,7 +22,7 @@
         },
         {
           "title": "For a PDF",
-          "body": "Check the attachment list in a reader that supports embedded files. For ZUGFeRD, open the invoice XML as well as the visible page. If all you have is a readable PDF, don’t assume it contains structured data."
+          "body": "Check the attachment list in a reader that supports embedded files. For ZUGFeRD, open the invoice XML as well as the visible page. If all you have is a readable PDF, don’t assume it contains structured data. If you’re issuing an invoice from a visual-only PDF draft, check the quantities, prices and VAT rates against your original records. For example, compare the hours on a draft service invoice with your timesheet and the hourly rate with the signed quote. Then [enter the invoice details manually](/e-rechnung-aus-pdf/). Renaming the file won’t create invoice XML. If you received only a plain PDF and need an e-invoice, ask the issuer for the structured original."
         }
       ]
     },

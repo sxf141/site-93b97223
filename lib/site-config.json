@@ -435,7 +435,7 @@
       ],
       "copyContractRef": "copy:c7d333c9050464738283ada54c6c3930dc22b6edddc3faa1fc0e8877f4dae2f4",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-26"
+      "lastModified": "2026-12-28"
     },
     {
       "path": "/e-rechnung-pflichten/",
@@ -1392,6 +1392,7 @@
     }
   ],
   "footerNote": "An independent invoice generator, not a government submission portal.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-LMNY443CNW",
     "clarity": "zpw3c6l4r9",

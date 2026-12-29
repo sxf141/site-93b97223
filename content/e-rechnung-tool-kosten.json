@@ -55,7 +55,7 @@
     {
       "id": "measure",
       "title": "Time one billing run",
-      "body": "Start the clock when you look up the order. Stop when the buyer’s file is ready to send, including the time you spent checking the download.",
+      "body": "Time the work from finding the order to checking the download. Track waiting separately. Suppose a public buyer requires a Leitweg-ID but left it off the order. Ask the buyer for the routing ID rather than using the order number. If you spend 3 minutes asking, wait 2 hours and spend 5 minutes preparing and checking the file, compare 8 minutes of work across tools. The 2-hour wait affects delivery, not the time saved by faster entry.",
       "steps": [
         {
           "title": "Mark repeated fields",
