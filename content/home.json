@@ -29,7 +29,7 @@
         },
         {
           "title": "Describe the work",
-          "body": "In Charges, enter a single item, the quantity delivered and the net price per unit. Include enough detail for someone who did not place the order to match the work to it."
+          "body": "In Charges, enter the approved hours as Quantity and the agreed net hourly rate as Unit price (€). For example, use “Design consultation, 1–4 December 2026, 6 hours” as the Description: 6 × €100 = €600 net. Different rates need separate lines. If the buyer requires an hour unit code, use another editor: this one exports pieces (H87) even when the description says “hours”."
         },
         {
           "title": "Account for advances",
