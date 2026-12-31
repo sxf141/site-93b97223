@@ -503,6 +503,12 @@ async function handleCheckout(request, env) {
     const session = await sessionFromRequest(env, request);
     const payment = billing(env, request, session);
     if (!valid || !Object.hasOwn(payment.products, tier)) return outcome('checkout_error',json({error:'unknown_plan'},400),'invalid_plan');
+    // The plan already encodes its cycle. Reject any conflicting explicit period.
+    for (const key of ['interval', 'period', 'billing_period']) {
+      if (url.searchParams.getAll(key).some(value => value !== PLAN_CATALOG[tier].billing_period)) {
+        return outcome('checkout_error',json({error:'wrong_interval'},400),'wrong_interval');
+      }
+    }
     if (!payment.status.ready) return unavailable('other');
     if (!session) {
       const next = safeReturn(url.pathname + url.search, url.origin);
