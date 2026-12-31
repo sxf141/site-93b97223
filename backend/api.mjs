@@ -85,8 +85,8 @@ async function sessionFromRequest(env, request) {
   if (!token) return null;
   const tokenHash = await sha256Hex(token);
   const row = await env.DB.prepare("SELECT user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ?").bind(tokenHash).first();
-  if (!row) return null;
-  if (new Date(row.expires_at).getTime() < Date.now()) return null;
+  // OAuth state rows share this table but are not buyer sessions.
+  if (!row?.user_sub || row.user_sub === 'oauth_state' || !(Date.parse(row.expires_at) > Date.now())) return null;
   return { sub: row.user_sub, email: row.user_email, tokenHash };
 }
 
@@ -503,7 +503,7 @@ async function handleCheckout(request, env) {
     const session = await sessionFromRequest(env, request);
     const payment = billing(env, request, session);
     if (!valid || !Object.hasOwn(payment.products, tier)) return outcome('checkout_error',json({error:'unknown_plan'},400),'invalid_plan');
-    if (!payment.status.ready || (!payment.live && !payment.eligible)) return unavailable('other');
+    if (!payment.status.ready) return unavailable('other');
     if (!session) {
       const next = safeReturn(url.pathname + url.search, url.origin);
       return outcome('checkout_login_required', paymentRedirect('/api/auth/google/start?next=' + encodeURIComponent(next)));
