@@ -503,7 +503,7 @@ async function handleCheckout(request, env) {
     const session = await sessionFromRequest(env, request);
     const payment = billing(env, request, session);
     if (!valid || !Object.hasOwn(payment.products, tier)) return outcome('checkout_error',json({error:'unknown_plan'},400),'invalid_plan');
-    if (!payment.status.ready) return unavailable('other');
+    if (!payment.status.ready || (!payment.live && !payment.eligible)) return unavailable('other');
     if (!session) {
       const next = safeReturn(url.pathname + url.search, url.origin);
       return outcome('checkout_login_required', paymentRedirect('/api/auth/google/start?next=' + encodeURIComponent(next)));
