@@ -85,8 +85,8 @@ async function sessionFromRequest(env, request) {
   if (!token) return null;
   const tokenHash = await sha256Hex(token);
   const row = await env.DB.prepare("SELECT user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ?").bind(tokenHash).first();
-  if (!row) return null;
-  if (new Date(row.expires_at).getTime() < Date.now()) return null;
+  // OAuth state rows share this table but are not buyer sessions.
+  if (!row?.user_sub || row.user_sub === 'oauth_state' || !(Date.parse(row.expires_at) > Date.now())) return null;
   return { sub: row.user_sub, email: row.user_email, tokenHash };
 }
 

@@ -2,7 +2,7 @@
   "title": "E-Rechnung Pflichten: German B2B | E Rechnung Erstellen",
   "description": "E-Rechnung Pflichten: check Germany’s B2B e-invoicing requirements and when the transition rules still allow an ordinary PDF.",
   "h1": "E-Rechnung Pflichten: E-Invoicing Requirements",
-  "heroText": "For E-Rechnung Pflichten, first distinguish receiving from issuing. A domestic business should be able to receive structured invoices, even if it can still issue other invoices under a transition rule. An ordinary PDF is not a structured invoice.",
+  "heroText": "Does Germany require e-invoicing for B2C sales? No. The domestic B2B mandate does not cover purchases made for private use. That does not rule out a duty to issue an invoice. For example, taxable work on a private home can still require one. Get the customer’s consent before sending an electronic invoice for a private purchase. For business purchases, check receiving and issuing obligations separately. An ordinary PDF is not a structured invoice.",
   "ctas": [
     {
       "label": "Create a structured invoice",
