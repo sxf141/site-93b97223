@@ -1,0 +1,55 @@
+Local only: node --experimental-test-module-mocks tests/offline-checkout.mjs
+Synthetic bindings and mocked provider. Hosted checkout and deployed sandbox bindings not tested.
+PASS reject /api/pay/checkout?plan=unknown  400 unknown_plan no order or provider call
+PASS reject /api/pay/checkout?plan=free  400 unknown_plan no order or provider call
+PASS reject /api/pay/checkout?plan=constructor  400 unknown_plan no order or provider call
+PASS reject /api/pay/checkout?plan=  400 unknown_plan no order or provider call
+PASS reject /api/pay/checkout  400 unknown_plan no order or provider call
+PASS click 390 month Get Repeat -> /api/pay/checkout?plan=regular&moment=page&offer=regular&variant=exp_price_ref_1218
+PASS mock regular month WAFFO_PRODUCT_REGULAR 900 USD cents standard
+PASS click 390 month Get Batch -> /api/pay/checkout?plan=batch&moment=page&offer=batch&variant=exp_price_ref_1218
+PASS mock batch month WAFFO_PRODUCT_BATCH 1500 USD cents standard
+PASS click 390 year Get Repeat yearly -> /api/pay/checkout?plan=regular-year&moment=page&offer=regular-year&variant=exp_price_ref_1218
+PASS mock regular-year year WAFFO_PRODUCT_REGULAR_YEAR 9000 USD cents standard
+PASS click 390 year Get Batch yearly -> /api/pay/checkout?plan=batch-year&moment=page&offer=batch-year&variant=exp_price_ref_1218
+PASS mock batch-year year WAFFO_PRODUCT_BATCH_YEAR 15000 USD cents standard
+PASS click 390 month Get Repeat -> /api/pay/checkout?plan=regular&moment=page&offer=regular&variant=exp_price_ref_1218
+PASS mock regular month WAFFO_PRODUCT_REGULAR 900 USD cents standard
+PASS click 390 month Get Batch -> /api/pay/checkout?plan=batch&moment=page&offer=batch&variant=exp_price_ref_1218
+PASS mock batch month WAFFO_PRODUCT_BATCH 1500 USD cents standard
+PASS click 1440 month Get Repeat -> /api/pay/checkout?plan=regular&moment=page&offer=regular&variant=exp_price_ref_1218
+PASS mock regular month WAFFO_PRODUCT_REGULAR 900 USD cents standard
+PASS click 1440 month Get Batch -> /api/pay/checkout?plan=batch&moment=page&offer=batch&variant=exp_price_ref_1218
+PASS mock batch month WAFFO_PRODUCT_BATCH 1500 USD cents standard
+PASS click 1440 year Get Repeat yearly -> /api/pay/checkout?plan=regular-year&moment=page&offer=regular-year&variant=exp_price_ref_1218
+PASS mock regular-year year WAFFO_PRODUCT_REGULAR_YEAR 9000 USD cents standard
+PASS click 1440 year Get Batch yearly -> /api/pay/checkout?plan=batch-year&moment=page&offer=batch-year&variant=exp_price_ref_1218
+PASS mock batch-year year WAFFO_PRODUCT_BATCH_YEAR 15000 USD cents standard
+PASS click 1440 month Get Repeat -> /api/pay/checkout?plan=regular&moment=page&offer=regular&variant=exp_price_ref_1218
+PASS mock regular month WAFFO_PRODUCT_REGULAR 900 USD cents standard
+PASS click 1440 month Get Batch -> /api/pay/checkout?plan=batch&moment=page&offer=batch&variant=exp_price_ref_1218
+PASS mock batch month WAFFO_PRODUCT_BATCH 1500 USD cents standard
+PASS mock regular month WAFFO_PRODUCT_REGULAR 450 USD cents intro
+PASS reject /api/pay/checkout?plan=regular&moment=page&offer=regular&variant=exp_price_ref_1218 without PAYMENT_TEST_MERCHANT_ID 302 unavailable no order or provider call
+PASS reject /api/pay/checkout?plan=regular&moment=page&offer=regular&variant=exp_price_ref_1218 without PAYMENT_TEST_PRIVATE_KEY 302 unavailable no order or provider call
+PASS reject /api/pay/checkout?plan=regular&moment=page&offer=regular&variant=exp_price_ref_1218 without WAFFO_PRODUCT_REGULAR 302 unavailable no order or provider call
+PASS reject /api/pay/checkout?plan=regular&moment=page&offer=regular&variant=exp_price_ref_1218&interval=year  400 wrong_interval no order or provider call
+PASS reject /api/pay/checkout?plan=regular&moment=page&offer=regular&variant=exp_price_ref_1218&period=year  400 wrong_interval no order or provider call
+PASS reject /api/pay/checkout?plan=regular&moment=page&offer=regular&variant=exp_price_ref_1218&billing_period=year  400 wrong_interval no order or provider call
+PASS reject /api/pay/checkout?plan=regular&moment=page&offer=regular&variant=exp_price_ref_1218&interval=month&interval=week  400 wrong_interval no order or provider call
+PASS reject /api/pay/checkout?plan=regular-year&moment=page&offer=regular-year&variant=exp_price_ref_1218 without WAFFO_PRODUCT_REGULAR_YEAR 302 unavailable no order or provider call
+PASS reject /api/pay/checkout?plan=regular-year&moment=page&offer=regular-year&variant=exp_price_ref_1218&interval=month  400 wrong_interval no order or provider call
+PASS reject /api/pay/checkout?plan=regular-year&moment=page&offer=regular-year&variant=exp_price_ref_1218&period=month  400 wrong_interval no order or provider call
+PASS reject /api/pay/checkout?plan=regular-year&moment=page&offer=regular-year&variant=exp_price_ref_1218&billing_period=month  400 wrong_interval no order or provider call
+PASS reject /api/pay/checkout?plan=regular-year&moment=page&offer=regular-year&variant=exp_price_ref_1218&interval=year&interval=week  400 wrong_interval no order or provider call
+PASS reject /api/pay/checkout?plan=batch&moment=page&offer=batch&variant=exp_price_ref_1218 without WAFFO_PRODUCT_BATCH 302 unavailable no order or provider call
+PASS reject /api/pay/checkout?plan=batch&moment=page&offer=batch&variant=exp_price_ref_1218&interval=year  400 wrong_interval no order or provider call
+PASS reject /api/pay/checkout?plan=batch&moment=page&offer=batch&variant=exp_price_ref_1218&period=year  400 wrong_interval no order or provider call
+PASS reject /api/pay/checkout?plan=batch&moment=page&offer=batch&variant=exp_price_ref_1218&billing_period=year  400 wrong_interval no order or provider call
+PASS reject /api/pay/checkout?plan=batch&moment=page&offer=batch&variant=exp_price_ref_1218&interval=month&interval=week  400 wrong_interval no order or provider call
+PASS reject /api/pay/checkout?plan=batch-year&moment=page&offer=batch-year&variant=exp_price_ref_1218 without WAFFO_PRODUCT_BATCH_YEAR 302 unavailable no order or provider call
+PASS reject /api/pay/checkout?plan=batch-year&moment=page&offer=batch-year&variant=exp_price_ref_1218&interval=month  400 wrong_interval no order or provider call
+PASS reject /api/pay/checkout?plan=batch-year&moment=page&offer=batch-year&variant=exp_price_ref_1218&period=month  400 wrong_interval no order or provider call
+PASS reject /api/pay/checkout?plan=batch-year&moment=page&offer=batch-year&variant=exp_price_ref_1218&billing_period=month  400 wrong_interval no order or provider call
+PASS reject /api/pay/checkout?plan=batch-year&moment=page&offer=batch-year&variant=exp_price_ref_1218&interval=year&interval=week  400 wrong_interval no order or provider call
+Offline checkout checks passed; zero network calls

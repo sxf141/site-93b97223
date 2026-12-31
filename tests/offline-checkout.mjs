@@ -43,10 +43,14 @@ async function reject(path,bindings=env,unavailable=false) {
   const response = await request(path,bindings);
   assert.deepEqual([calls.length,orders.length,clients.length],before,`Unexpected checkout: ${path}`);
   assert.equal(response.status,unavailable ? 302 : 400,path);
+  const reason = unavailable ? 'unavailable' : (await response.json()).error;
   if (unavailable) assert.equal(response.headers.get('location'),'/pricing/?checkout=unavailable');
+  else assert.equal(reason, /[?&](interval|period|billing_period)=/.test(path) ? 'wrong_interval' : 'unknown_plan');
+  const missing = Object.keys(env).find(key=>bindings[key]===undefined);
+  console.log('PASS reject',path,missing ? `without ${missing}` : '',response.status,reason,'no order or provider call');
 }
 for (const id of ['unknown','free','constructor','']) await reject('/api/pay/checkout?plan='+id);
-console.log('Unknown and non-paid plans rejected');
+await reject('/api/pay/checkout');
 if (plans.length) {
   const state = await status(env);
   assert.equal(state.mode,'test');
@@ -62,13 +66,15 @@ if (plans.length) {
       await page.route('**/*',route=>{
         const url = new URL(route.request().url());
         if (url.origin!==origin) return route.abort();
+        if (url.pathname==='/api/pay/checkout') return route.fulfill({status:204});
         if (url.pathname==='/api/pay/status') return route.fulfill({json:state});
         if (url.pathname==='/pricing/') return route.fulfill({path:'dist/pricing/index.html'});
         if (url.pathname.startsWith('/_next/static/')) return route.fulfill({path:'dist'+url.pathname});
         return route.abort();
       });
       await page.goto(origin+'/pricing/');
-      for (const period of ['month','year']) {
+      page.setDefaultTimeout(5000);
+      for (const period of ['month','year','month']) {
         await page.locator(`label:has(input[name=ss-billing][value=${period}])`).click({timeout:3000});
         const links = await page.locator('a[data-shipsite-checkout]:visible').evaluateAll(nodes=>nodes.map(a=>({id:a.dataset.product,href:a.href,period:a.closest('[data-billing]').dataset.billing})));
         assert.deepEqual(links.map(l=>l.id).sort(),plans.filter(p=>p.interval===period).map(p=>p.planId).sort());
@@ -79,9 +85,20 @@ if (plans.length) {
           assert.equal(url.pathname,'/api/pay/checkout');
           assert.deepEqual(url.searchParams.getAll('plan'),[link.id]);
           assert.equal(url.searchParams.get('offer'),link.id);
-          paths.set(link.id,url.pathname+url.search);
+          const plan = plans.find(p=>p.planId===link.id);
+          const label = `Get ${link.id.startsWith('regular')?'Repeat':'Batch'}${period==='year'?' yearly':''}`;
+          const button = page.getByRole('link',{name:label,exact:true});
+          assert.equal(await button.getAttribute('data-product'),link.id);
+          const [click] = await Promise.all([
+            page.waitForRequest(r=>r.isNavigationRequest() && r.url()===link.href),
+            button.click({noWaitAfter:true})
+          ]);
+          assert.equal(click.method(),'GET');
+          const target = new URL(click.url());
+          paths.set(link.id,target.pathname+target.search);
+          console.log('PASS click',width,period,label,'->',paths.get(link.id));
+          await verify(plan);
         }
-        console.log(width,period,links.map(l=>l.id));
       }
       await page.close();
     }
@@ -103,9 +120,9 @@ if (plans.length) {
     assert.equal(options.successUrl,origin+'/api/pay/return?ref='+options.orderMerchantExternalId);
     assert.equal(options.couponId,intro ? preview.WAFFO_COUPON_REGULAR : undefined);
     assert.deepEqual(orders[n].slice(0,10),[options.orderMerchantExternalId,preview.SHIPSITE_PROJECT_ID,preview.WAFFO_STORE_ID,'test','local',product,planId,interval,'USD',intro ? 450 : amountUsd*100]);
-    console.log('Mock redirect',planId,interval,orders[n][9],'USD cents');
+    assert.equal(orders.length,n+1);
+    console.log('PASS mock',planId,interval,productKey(planId),orders[n][9],'USD cents',intro?'intro':'standard');
   }
-  for (const plan of plans) await verify(plan);
   const regular = plans.find(p=>p.planId==='regular');
   if (regular) await verify(regular,true);
   for (const key of Object.keys(keys)) {
